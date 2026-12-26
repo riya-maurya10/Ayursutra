@@ -113,7 +113,7 @@ export default function InviteStaffModal({
                 Invite New {role.charAt(0) + role.slice(1).toLowerCase()}
               </h3>
               <p className="text-xs text-stone-500">
-                Generate an onboarding self-registration invitation link
+                Send an onboarding self-registration invitation email and link
               </p>
             </div>
           </div>
@@ -142,10 +142,11 @@ export default function InviteStaffModal({
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <h4 className="font-bold text-emerald-950 text-sm">
-                  Invitation Created Successfully!
+                  Invitation Sent Successfully!
                 </h4>
                 <p className="text-xs text-emerald-800 mt-1">
-                  Share this unique onboarding link with the candidate. They will fill out their credentials and submit for verification.
+                  An invitation email with the onboarding link has been sent to{" "}
+                  <strong>{createdInvitation.email}</strong>. You can also copy the link below if needed.
                 </p>
               </div>
 
@@ -294,12 +295,12 @@ export default function InviteStaffModal({
                   {loading ? (
                     <>
                       <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                      Creating...
+                      Sending...
                     </>
                   ) : (
                     <>
                       <Send className="w-3.5 h-3.5" />
-                      Generate Invitation Link
+                      Send Invitation
                     </>
                   )}
                 </button>

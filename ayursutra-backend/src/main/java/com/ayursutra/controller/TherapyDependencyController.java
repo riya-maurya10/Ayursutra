@@ -6,6 +6,7 @@ import com.ayursutra.service.TherapyDependencyService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,6 +19,7 @@ public class TherapyDependencyController {
     private final TherapyDependencyService dependencyService;
 
     @PostMapping
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR')")
     public ResponseEntity<?> createDependency(
             @Valid @RequestBody TherapyDependencyRequest request) {
 
@@ -56,6 +58,7 @@ public class TherapyDependencyController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR')")
     public ResponseEntity<TherapyDependencyResponse>
     updateDependency(
             @PathVariable String id,
@@ -66,7 +69,28 @@ public class TherapyDependencyController {
         );
     }
 
+    @PostMapping("/{id}/approve")
+    @PreAuthorize("hasRole('DOCTOR')")
+    public ResponseEntity<TherapyDependencyResponse>
+    approveDependency(@PathVariable String id) {
+
+        return ResponseEntity.ok(
+                dependencyService.approveDependency(id)
+        );
+    }
+
+    @PostMapping("/{id}/reject")
+    @PreAuthorize("hasRole('DOCTOR')")
+    public ResponseEntity<TherapyDependencyResponse>
+    rejectDependency(@PathVariable String id) {
+
+        return ResponseEntity.ok(
+                dependencyService.rejectDependency(id)
+        );
+    }
+
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR')")
     public ResponseEntity<?> deleteDependency(
             @PathVariable String id) {
 

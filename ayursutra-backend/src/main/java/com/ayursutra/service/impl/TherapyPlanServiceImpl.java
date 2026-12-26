@@ -46,18 +46,54 @@ public class TherapyPlanServiceImpl implements TherapyPlanService {
 
         validatePlanDates(request);
 
+        patientRepository.findById(request.getPatientId())
+                .orElseThrow(() -> new com.ayursutra.exception.BadRequestException(
+                        "Patient not found with ID: " + request.getPatientId()
+                ));
+
+        String verifiedDoctorId = resolveVerifiedDoctorIdForMutation(request.getDoctorId());
+
         TherapyPlan plan =
                 therapyPlanMapper.toEntity(request);
 
         /*
-         * New plan always starts as PLANNED.
+         * Always generate a fresh ID and start new plans in PLANNED status
+         * without automatically scheduling sessions.
          */
+        plan.setId(null);
+        plan.setDoctorId(verifiedDoctorId);
         plan.setStatus("PLANNED");
 
         TherapyPlan saved =
                 therapyPlanRepository.save(plan);
 
         return therapyPlanMapper.toResponse(saved);
+    }
+
+    private String resolveVerifiedDoctorIdForMutation(String requestedDoctorId) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null || !(authentication.getPrincipal() instanceof UserPrincipal principal)) {
+            return requestedDoctorId;
+        }
+        boolean isAdmin = principal.getAuthorities().stream()
+                .anyMatch(a -> "ROLE_ADMIN".equals(a.getAuthority()));
+        boolean isDoctor = principal.getAuthorities().stream()
+                .anyMatch(a -> "ROLE_DOCTOR".equals(a.getAuthority()));
+        if (!isDoctor || isAdmin) {
+            return requestedDoctorId;
+        }
+        String userId = principal.getUser().getId();
+        var doctor = doctorRepository.findByUserId(userId)
+                .orElseThrow(() -> new org.springframework.security.access.AccessDeniedException(
+                        "Access Denied: Doctor profile not found."
+                ));
+        if (requestedDoctorId != null && !requestedDoctorId.isBlank()
+                && !java.util.Objects.equals(requestedDoctorId, doctor.getId())) {
+            throw new org.springframework.security.access.AccessDeniedException(
+                    "Access Denied: Doctors can only create therapy plans under their own profile."
+            );
+        }
+        return doctor.getId();
     }
 
 
@@ -188,12 +224,36 @@ public class TherapyPlanServiceImpl implements TherapyPlanService {
                                 )
                         );
 
+        verifyPatientOwnershipIfPatient(plan.getPatientId());
+
         /*
          * Recalculate status before returning.
          */
         refreshPlanStatus(plan);
 
         return therapyPlanMapper.toResponse(plan);
+    }
+
+    private void verifyPatientOwnershipIfPatient(String planPatientId) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null || !(authentication.getPrincipal() instanceof UserPrincipal principal)) {
+            return;
+        }
+        boolean isPatient = principal.getAuthorities().stream()
+                .anyMatch(a -> "ROLE_PATIENT".equals(a.getAuthority()));
+        if (!isPatient) {
+            return;
+        }
+        String userId = principal.getUser().getId();
+        var patient = patientRepository.findByUserId(userId)
+                .orElseThrow(() -> new org.springframework.security.access.AccessDeniedException(
+                        "Access Denied: Patient profile not found."
+                ));
+        if (!java.util.Objects.equals(planPatientId, patient.getId())) {
+            throw new org.springframework.security.access.AccessDeniedException(
+                    "Access Denied: You can only view your own therapy plans."
+            );
+        }
     }
 
 
@@ -259,6 +319,38 @@ public class TherapyPlanServiceImpl implements TherapyPlanService {
 
         existingPlan.setTargetedMarmaPoints(
                 request.getTargetedMarmaPoints()
+        );
+
+        existingPlan.setChiefComplaints(
+                request.getChiefComplaints()
+        );
+
+        existingPlan.setTreatmentObjectives(
+                request.getTreatmentObjectives()
+        );
+
+        existingPlan.setClinicalNotes(
+                request.getClinicalNotes()
+        );
+
+        existingPlan.setAyurvedicAssessment(
+                request.getAyurvedicAssessment()
+        );
+
+        existingPlan.setDietaryRecommendations(
+                request.getDietaryRecommendations()
+        );
+
+        existingPlan.setLifestyleRecommendations(
+                request.getLifestyleRecommendations()
+        );
+
+        existingPlan.setSessionFrequency(
+                request.getSessionFrequency()
+        );
+
+        existingPlan.setPrescribedMedicines(
+                request.getPrescribedMedicines()
         );
 
         TherapyPlan saved =

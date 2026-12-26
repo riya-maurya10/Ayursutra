@@ -1,5 +1,6 @@
 package com.ayursutra.dto.response;
 
+import com.ayursutra.constant.VerificationStatus;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -42,6 +43,10 @@ public class TherapistResponse {
     private String clinicId;
 
     private boolean available;
+
+    private Boolean enabled;
+
+    private VerificationStatus verificationStatus;
 
     private String profilePictureUrl;
 

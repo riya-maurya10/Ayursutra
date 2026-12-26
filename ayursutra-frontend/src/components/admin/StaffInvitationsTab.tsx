@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   AlertCircle,
   Ban,
@@ -25,11 +25,13 @@ import type {
 
 interface StaffInvitationsTabProps {
   role?: Role;
+  refreshTrigger?: number;
   onOpenInviteModal?: () => void;
 }
 
 export default function StaffInvitationsTab({
   role,
+  refreshTrigger = 0,
   onOpenInviteModal,
 }: StaffInvitationsTabProps) {
   const [invitations, setInvitations] = useState<StaffInvitationResponse[]>([]);
@@ -41,24 +43,40 @@ export default function StaffInvitationsTab({
   const [search, setSearch] = useState("");
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const fetchInvitations = async () => {
+  const fetchInvitations = useCallback(async (silent = false) => {
     try {
-      setLoading(true);
+      if (!silent) setLoading(true);
       setError("");
       const statusParam =
         statusFilter !== "ALL" ? (statusFilter as InvitationStatus) : undefined;
       const data = await getAllStaffInvitations(role, statusParam);
       setInvitations(data);
     } catch (err: any) {
-      setError(err?.response?.data?.message || "Failed to load invitations.");
+      if (!silent) {
+        setError(err?.response?.data?.message || "Failed to load invitations.");
+      }
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
-  };
+  }, [role, statusFilter]);
 
   useEffect(() => {
     fetchInvitations();
-  }, [role, statusFilter]);
+  }, [fetchInvitations, refreshTrigger]);
+
+  useEffect(() => {
+    const handleFocusOrVisible = () => {
+      if (document.visibilityState === "visible") {
+        fetchInvitations(true);
+      }
+    };
+    window.addEventListener("focus", handleFocusOrVisible);
+    document.addEventListener("visibilitychange", handleFocusOrVisible);
+    return () => {
+      window.removeEventListener("focus", handleFocusOrVisible);
+      document.removeEventListener("visibilitychange", handleFocusOrVisible);
+    };
+  }, [fetchInvitations]);
 
   const filteredInvitations = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -157,7 +175,7 @@ export default function StaffInvitationsTab({
           </div>
 
           <button
-            onClick={fetchInvitations}
+            onClick={() => fetchInvitations()}
             className="p-2 rounded-xl border border-stone-300 bg-white text-stone-600 hover:bg-stone-50 transition"
             title="Refresh list"
           >
@@ -245,7 +263,7 @@ export default function StaffInvitationsTab({
                         : "—"}
                     </td>
                     <td className="py-3.5 px-4">
-                      {inv.status === "PENDING" ? (
+                      {inv.status === "PENDING" && !inv.registeredUserId ? (
                         <button
                           type="button"
                           onClick={() => handleCopy(inv.id, inv.invitationLink)}
@@ -273,7 +291,7 @@ export default function StaffInvitationsTab({
                     </td>
                     <td className="py-3.5 px-4 text-right">
                       <div className="flex items-center justify-end gap-1.5">
-                        {inv.status === "PENDING" && (
+                        {inv.status === "PENDING" && !inv.registeredUserId && (
                           <>
                             <button
                               type="button"
@@ -293,7 +311,7 @@ export default function StaffInvitationsTab({
                             </button>
                           </>
                         )}
-                        {inv.status === "EXPIRED" && (
+                        {inv.status === "EXPIRED" && !inv.registeredUserId && (
                           <button
                             type="button"
                             onClick={() => handleResend(inv.id)}

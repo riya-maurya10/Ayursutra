@@ -1,42 +1,161 @@
 package com.ayursutra.service.impl;
 
+import com.ayursutra.constant.Role;
+import com.ayursutra.constant.VerificationStatus;
+import com.ayursutra.dto.request.CreateDoctorWithAccountRequest;
 import com.ayursutra.dto.request.DoctorRequest;
 import com.ayursutra.dto.response.DoctorResponse;
 import com.ayursutra.entity.Doctor;
 import com.ayursutra.entity.User;
+import com.ayursutra.exception.BadRequestException;
 import com.ayursutra.mapper.DoctorMapper;
 import com.ayursutra.repository.DoctorRepository;
+import com.ayursutra.repository.ReceptionistRepository;
+import com.ayursutra.repository.TherapistRepository;
+import com.ayursutra.repository.UserRepository;
 import com.ayursutra.security.UserPrincipal;
 import com.ayursutra.service.DoctorService;
-import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Locale;
 
 @Service
-@RequiredArgsConstructor
 public class DoctorServiceImpl implements DoctorService {
 
     private final DoctorRepository doctorRepository;
-    private final com.ayursutra.repository.UserRepository userRepository;
+    private final UserRepository userRepository;
     private final DoctorMapper doctorMapper;
+    private final PasswordEncoder passwordEncoder;
+    private final TherapistRepository therapistRepository;
+    private final ReceptionistRepository receptionistRepository;
+
+    public DoctorServiceImpl(
+            DoctorRepository doctorRepository,
+            UserRepository userRepository,
+            DoctorMapper doctorMapper) {
+        this(doctorRepository, userRepository, doctorMapper, null, null, null);
+    }
+
+    @Autowired
+    public DoctorServiceImpl(
+            DoctorRepository doctorRepository,
+            UserRepository userRepository,
+            DoctorMapper doctorMapper,
+            PasswordEncoder passwordEncoder,
+            TherapistRepository therapistRepository,
+            ReceptionistRepository receptionistRepository) {
+        this.doctorRepository = doctorRepository;
+        this.userRepository = userRepository;
+        this.doctorMapper = doctorMapper;
+        this.passwordEncoder = passwordEncoder;
+        this.therapistRepository = therapistRepository;
+        this.receptionistRepository = receptionistRepository;
+    }
 
     @Override
     public DoctorResponse createDoctor(DoctorRequest request) {
 
-        if (doctorRepository.existsByLicenseNumber(request.getLicenseNumber())) {
-            throw new RuntimeException(
+        String licenseNumber = request.getLicenseNumber() != null ? request.getLicenseNumber().trim() : null;
+        if (licenseNumber == null || licenseNumber.isBlank()) {
+            throw new BadRequestException("License number is required.");
+        }
+        if (doctorRepository.existsByLicenseNumber(licenseNumber)) {
+            throw new BadRequestException(
                     "Doctor with this license number already exists"
             );
         }
 
+        String normalizedEmail = request.getEmail() != null && !request.getEmail().isBlank()
+                ? request.getEmail().trim().toLowerCase(Locale.ROOT)
+                : null;
+        if (normalizedEmail != null && (doctorRepository.existsByEmailIgnoreCase(normalizedEmail)
+                || (therapistRepository != null && therapistRepository.existsByEmailIgnoreCase(normalizedEmail))
+                || (receptionistRepository != null && receptionistRepository.existsByEmailIgnoreCase(normalizedEmail)))) {
+            throw new BadRequestException("A staff profile already exists with email: " + normalizedEmail);
+        }
+
+        if (request.getUserId() != null && !request.getUserId().isBlank()) {
+            if (doctorRepository.existsByUserId(request.getUserId())) {
+                throw new BadRequestException("A doctor profile already exists for this user.");
+            }
+            User linkedUser = userRepository.findById(request.getUserId())
+                    .orElseThrow(() -> new BadRequestException("User not found for ID: " + request.getUserId()));
+            if (linkedUser.getRole() != Role.DOCTOR) {
+                throw new BadRequestException("User account must have role DOCTOR.");
+            }
+        }
+
         Doctor doctor = doctorMapper.toEntity(request);
+        doctor.setLicenseNumber(licenseNumber);
+        if (normalizedEmail != null) {
+            doctor.setEmail(normalizedEmail);
+        }
 
         Doctor savedDoctor = doctorRepository.save(doctor);
 
         return doctorMapper.toResponse(savedDoctor);
+    }
+
+    @Override
+    @Transactional
+    public DoctorResponse createDoctorWithAccount(CreateDoctorWithAccountRequest request) {
+        if (passwordEncoder == null) {
+            throw new IllegalStateException("PasswordEncoder is required to create doctor accounts.");
+        }
+
+        String normalizedEmail = request.getEmail().trim().toLowerCase(Locale.ROOT);
+        String rawTrimmedEmail = request.getEmail().trim();
+        String licenseNumber = request.getLicenseNumber().trim();
+
+        if (userRepository.existsByEmailIgnoreCase(normalizedEmail)
+                || userRepository.existsByEmail(rawTrimmedEmail)
+                || doctorRepository.existsByEmailIgnoreCase(normalizedEmail)
+                || (therapistRepository != null && therapistRepository.existsByEmailIgnoreCase(normalizedEmail))
+                || (receptionistRepository != null && receptionistRepository.existsByEmailIgnoreCase(normalizedEmail))) {
+            throw new BadRequestException("An account or staff profile already exists with email: " + normalizedEmail);
+        }
+
+        if (doctorRepository.existsByLicenseNumber(licenseNumber)) {
+            throw new BadRequestException("Doctor with this license number already exists");
+        }
+
+        User user = new User();
+        user.setFullName(request.getFullName().trim());
+        user.setEmail(normalizedEmail);
+        user.setPhone(request.getPhone().trim());
+        user.setPassword(passwordEncoder.encode(request.getPassword()));
+        user.setRole(Role.DOCTOR);
+        user.setClinicId("CLINIC-MAIN");
+        user.setEnabled(true);
+        user.setVerificationStatus(VerificationStatus.APPROVED);
+
+        User savedUser = userRepository.save(user);
+
+        if (doctorRepository.existsByUserId(savedUser.getId())) {
+            throw new BadRequestException("A doctor profile already exists for this user.");
+        }
+
+        Doctor doctor = new Doctor();
+        doctor.setUserId(savedUser.getId());
+        doctor.setFullName(savedUser.getFullName());
+        doctor.setEmail(savedUser.getEmail());
+        doctor.setPhone(savedUser.getPhone());
+        doctor.setSpecialization(request.getSpecialization().trim());
+        doctor.setQualification(request.getQualification().trim());
+        doctor.setExperienceYears(request.getExperienceYears());
+        doctor.setLicenseNumber(licenseNumber);
+        doctor.setClinicId(savedUser.getClinicId() != null ? savedUser.getClinicId() : "CLINIC-MAIN");
+        doctor.setAvailable(request.isAvailable());
+
+        Doctor savedDoctor = doctorRepository.save(doctor);
+
+        return doctorMapper.toResponse(savedDoctor, savedUser);
     }
 
     @Override

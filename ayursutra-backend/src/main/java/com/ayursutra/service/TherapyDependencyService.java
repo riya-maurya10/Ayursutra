@@ -24,5 +24,9 @@ public interface TherapyDependencyService {
             TherapyDependencyRequest request
     );
 
+    TherapyDependencyResponse approveDependency(String id);
+
+    TherapyDependencyResponse rejectDependency(String id);
+
     void deleteDependency(String id);
 }

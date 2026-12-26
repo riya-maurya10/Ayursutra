@@ -13,6 +13,7 @@ import com.ayursutra.security.UserPrincipal;
 import com.ayursutra.service.NotificationService;
 import com.ayursutra.service.PatientService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -20,6 +21,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -86,17 +88,16 @@ public class PatientServiceImpl implements PatientService {
         Authentication authentication =
                 SecurityContextHolder.getContext().getAuthentication();
 
-        UserPrincipal principal =
-                (UserPrincipal) authentication.getPrincipal();
+        if (authentication != null && authentication.getPrincipal() instanceof UserPrincipal principal) {
+            String loggedInUserId = principal.getUser().getId();
 
-        String loggedInUserId = principal.getUser().getId();
+            // PATIENT can only access their own profile
+            if (principal.getAuthorities().stream()
+                    .anyMatch(a -> a.getAuthority().equals("ROLE_PATIENT"))) {
 
-        // PATIENT can only access their own profile
-        if (principal.getAuthorities().stream()
-                .anyMatch(a -> a.getAuthority().equals("ROLE_PATIENT"))) {
-
-            if (!patient.getUserId().equals(loggedInUserId)) {
-                throw new RuntimeException("Access Denied");
+                if (!Objects.equals(patient.getUserId(), loggedInUserId)) {
+                    throw new AccessDeniedException("Access Denied: You can only view your own patient record.");
+                }
             }
         }
 
@@ -171,26 +172,8 @@ public class PatientServiceImpl implements PatientService {
     public PatientResponse getMyProfile() {
 
         String userId = getLoggedInUserId();
-
         User user = userRepository.findById(userId).orElse(null);
-
-        Patient patient = patientRepository.findByUserId(userId)
-                .or(() -> patientRepository.findByEmail(user != null ? user.getEmail() : "").map(p -> {
-                    p.setUserId(userId);
-                    return patientRepository.save(p);
-                }))
-                .orElseGet(() -> {
-                    Patient p = new Patient();
-                    p.setUserId(userId);
-                    if (user != null) {
-                        p.setFullName(user.getFullName());
-                        p.setEmail(user.getEmail());
-                        p.setPhone(user.getPhone());
-                        p.setGender(user.getGender());
-                        p.setAddress(user.getAddress());
-                    }
-                    return patientRepository.save(p);
-                });
+        Patient patient = findOrCreateOwnedPatient(userId, user);
 
         return patientMapper.toResponse(patient, user);
     }
@@ -200,26 +183,8 @@ public class PatientServiceImpl implements PatientService {
             UpdatePatientRequest request) {
 
         String userId = getLoggedInUserId();
-
         User user = userRepository.findById(userId).orElse(null);
-
-        Patient patient = patientRepository.findByUserId(userId)
-                .or(() -> patientRepository.findByEmail(user != null ? user.getEmail() : "").map(p -> {
-                    p.setUserId(userId);
-                    return patientRepository.save(p);
-                }))
-                .orElseGet(() -> {
-                    Patient p = new Patient();
-                    p.setUserId(userId);
-                    if (user != null) {
-                        p.setFullName(user.getFullName());
-                        p.setEmail(user.getEmail());
-                        p.setPhone(user.getPhone());
-                        p.setGender(user.getGender());
-                        p.setAddress(user.getAddress());
-                    }
-                    return patientRepository.save(p);
-                });
+        Patient patient = findOrCreateOwnedPatient(userId, user);
 
         patientMapper.updateEntity(patient, request);
 
@@ -243,6 +208,32 @@ public class PatientServiceImpl implements PatientService {
         }
 
         return patientMapper.toResponse(updatedPatient, user);
+    }
+
+    /**
+     * Authoritative ownership is strictly by User.id. Never link or adopt an existing
+     * Patient document merely because email addresses match.
+     */
+    private Patient findOrCreateOwnedPatient(String userId, User user) {
+        return patientRepository.findByUserId(userId)
+                .orElseGet(() -> {
+                    String email = user != null ? user.getEmail() : null;
+                    if (email != null && !email.isBlank() && patientRepository.findByEmail(email).isPresent()) {
+                        throw new AccessDeniedException(
+                                "Access Denied: Patient profile is not linked to your account. Please contact clinic administration."
+                        );
+                    }
+                    Patient p = new Patient();
+                    p.setUserId(userId);
+                    if (user != null) {
+                        p.setFullName(user.getFullName());
+                        p.setEmail(user.getEmail());
+                        p.setPhone(user.getPhone());
+                        p.setGender(user.getGender());
+                        p.setAddress(user.getAddress());
+                    }
+                    return patientRepository.save(p);
+                });
     }
 
     private String getLoggedInUserId() {

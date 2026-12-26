@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   AlertCircle,
   CheckCircle,
@@ -45,24 +45,40 @@ export default function StaffPendingVerificationTab({
   const [rejectReason, setRejectReason] = useState("");
   const [showRejectBox, setShowRejectBox] = useState(false);
 
-  const fetchPending = async () => {
+  const fetchPending = useCallback(async (silent = false) => {
     try {
-      setLoading(true);
+      if (!silent) setLoading(true);
       setError("");
       const data = await getPendingApplications(role);
       setApplications(data);
     } catch (err: any) {
-      setError(
-        err?.response?.data?.message || "Failed to load pending applications."
-      );
+      if (!silent) {
+        setError(
+          err?.response?.data?.message || "Failed to load pending applications."
+        );
+      }
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
-  };
+  }, [role]);
 
   useEffect(() => {
     fetchPending();
-  }, [role]);
+  }, [fetchPending]);
+
+  useEffect(() => {
+    const handleFocusOrVisible = () => {
+      if (document.visibilityState === "visible") {
+        fetchPending(true);
+      }
+    };
+    window.addEventListener("focus", handleFocusOrVisible);
+    document.addEventListener("visibilitychange", handleFocusOrVisible);
+    return () => {
+      window.removeEventListener("focus", handleFocusOrVisible);
+      document.removeEventListener("visibilitychange", handleFocusOrVisible);
+    };
+  }, [fetchPending]);
 
   const filtered = applications.filter((app) => {
     const q = search.trim().toLowerCase();
@@ -153,7 +169,7 @@ export default function StaffPendingVerificationTab({
         </div>
 
         <button
-          onClick={fetchPending}
+          onClick={() => fetchPending()}
           className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-300 bg-white text-stone-700 text-xs font-medium hover:bg-stone-50"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />

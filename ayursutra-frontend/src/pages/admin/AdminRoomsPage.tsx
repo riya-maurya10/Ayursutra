@@ -176,24 +176,28 @@ function AdminRoomsPage() {
                             label="Total Rooms"
                             value={totalRooms}
                             icon={<Building2 size={21} />}
+                            variant="blue"
                         />
 
                         <StatCard
                             label="Active Rooms"
                             value={activeRooms}
                             icon={<CheckCircle2 size={21} />}
+                            variant="sage"
                         />
 
                         <StatCard
                             label="Inactive Rooms"
                             value={inactiveRooms}
                             icon={<XCircle size={21} />}
+                            variant="copper"
                         />
 
                         <StatCard
                             label="Total Capacity"
                             value={totalCapacity}
                             icon={<Users size={21} />}
+                            variant="lavender"
                         />
 
                     </div>
@@ -216,7 +220,7 @@ function AdminRoomsPage() {
                                         setSearch(e.target.value)
                                     }
                                     placeholder="Search by room number, name or type..."
-                                    className="w-full rounded-xl border border-[#DED9CE] bg-[#FCFBF8] py-3 pl-11 pr-4 text-sm text-[#183D32] outline-none transition focus:border-[#7B8068]"
+                                    className="w-full rounded-xl border border-[#DED9CE] bg-[#FCFBF8] py-3 pl-11 pr-4 text-sm text-[#183D32] outline-none transition focus:border-[#8EAF95]"
                                 />
                             </div>
 
@@ -226,7 +230,7 @@ function AdminRoomsPage() {
                                 onChange={(e) =>
                                     setTypeFilter(e.target.value)
                                 }
-                                className="rounded-xl border border-[#DED9CE] bg-[#FCFBF8] px-4 py-3 text-sm text-[#183D32] outline-none focus:border-[#7B8068]"
+                                className="rounded-xl border border-[#DED9CE] bg-[#FCFBF8] px-4 py-3 text-sm text-[#183D32] outline-none focus:border-[#8EAF95]"
                             >
                                 <option value="ALL">
                                     All Types
@@ -250,7 +254,7 @@ function AdminRoomsPage() {
                                 onChange={(e) =>
                                     setStatusFilter(e.target.value)
                                 }
-                                className="rounded-xl border border-[#DED9CE] bg-[#FCFBF8] px-4 py-3 text-sm text-[#183D32] outline-none focus:border-[#7B8068]"
+                                className="rounded-xl border border-[#DED9CE] bg-[#FCFBF8] px-4 py-3 text-sm text-[#183D32] outline-none focus:border-[#8EAF95]"
                             >
                                 <option value="ALL">
                                     All Status
@@ -335,21 +339,57 @@ function AdminRoomsPage() {
    STAT CARD
 ========================= */
 
+type StatCardVariant = "blue" | "sage" | "copper" | "lavender";
+
+const statCardVariantClasses: Record<
+    StatCardVariant,
+    {
+        card: string;
+        label: string;
+        iconContainer: string;
+    }
+> = {
+    blue: {
+        card: "border-[#D5E1F0] bg-[#EEF3FA]",
+        label: "text-[#4E6D94]",
+        iconContainer: "bg-[#DCE8F5] text-[#365F91]",
+    },
+    sage: {
+        card: "border-[#CFE4D9] bg-[#EAF3EF]",
+        label: "text-[#4A7565]",
+        iconContainer: "bg-[#DCECE3] text-[#34765E]",
+    },
+    copper: {
+        card: "border-[#EDD8CE] bg-[#FAEEE9]",
+        label: "text-[#8E5D44]",
+        iconContainer: "bg-[#F3DFD5] text-[#A46A4C]",
+    },
+    lavender: {
+        card: "border-[#DED6ED] bg-[#F0EDF7]",
+        label: "text-[#6E6089]",
+        iconContainer: "bg-[#E5DFF0] text-[#76649A]",
+    },
+};
+
 function StatCard({
     label,
     value,
     icon,
+    variant = "blue",
 }: {
     label: string;
     value: number;
     icon: React.ReactNode;
+    variant?: StatCardVariant;
 }) {
+    const styles = statCardVariantClasses[variant];
+
     return (
-        <div className="rounded-2xl border border-[#E7E1D5] bg-white p-5 shadow-sm">
+        <div className={`rounded-2xl border p-5 shadow-sm ${styles.card}`}>
             <div className="flex items-start justify-between">
 
                 <div>
-                    <p className="text-sm text-[#777D72]">
+                    <p className={`text-sm ${styles.label}`}>
                         {label}
                     </p>
 
@@ -358,7 +398,7 @@ function StatCard({
                     </p>
                 </div>
 
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF0E4] text-[#526C43]">
+                <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${styles.iconContainer}`}>
                     {icon}
                 </div>
 
@@ -379,14 +419,14 @@ function RoomCard({
     onView: () => void;
 }) {
     return (
-        <div className="rounded-2xl border border-[#E7E1D5] bg-white p-5 shadow-sm transition hover:shadow-md">
+        <div className="rounded-2xl border border-[#E7E1D5] bg-white p-5 shadow-sm transition hover:border-[#C8DCCB] hover:shadow-md">
 
             {/* Top */}
             <div className="flex items-start justify-between gap-3">
 
                 <div className="flex min-w-0 items-center gap-3">
 
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF0E4] text-[#526C43]">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#34765E]">
                         <BedDouble size={21} />
                     </div>
 
@@ -408,7 +448,7 @@ function RoomCard({
 
             {/* Type */}
             <div className="mt-5">
-                <span className="inline-flex rounded-full bg-[#F3ECDF] px-3 py-1 text-xs font-medium text-[#9A6D35]">
+                <span className="inline-flex rounded-full bg-[#F5EFE5] px-3 py-1 text-xs font-medium text-[#936B43]">
                     {roomTypeLabels[room.type]}
                 </span>
             </div>
@@ -422,7 +462,7 @@ function RoomCard({
             <div className="mt-5 flex items-center justify-between border-t border-[#EEE9DF] pt-4">
 
                 <div className="flex items-center gap-2 text-sm text-[#6D7469]">
-                    <Users size={17} />
+                    <Users size={17} className="text-[#81916F]" />
                     <span>
                         Capacity: {room.capacity}
                     </span>
@@ -431,7 +471,7 @@ function RoomCard({
                 <button
                     type="button"
                     onClick={onView}
-                    className="inline-flex items-center gap-1 text-sm font-medium text-[#657548] transition hover:text-[#244F3E]"
+                    className="inline-flex items-center gap-1 rounded-md border border-[#C8DCCB] bg-white px-2 py-1 text-[10px] font-medium text-[#53683D] transition hover:border-[#8EAF95] hover:bg-[#EEF1E6] hover:text-[#1F3D2E]"
                 >
                     View details
                     <span>→</span>
@@ -498,7 +538,7 @@ function RoomDetailsModal({
 
                     <div className="flex items-center gap-3">
 
-                        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#EAF0E4] text-[#526C43]">
+                        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#EAF3EF] text-[#34765E]">
                             <BedDouble size={21} />
                         </div>
 
@@ -557,7 +597,7 @@ function RoomDetailsModal({
                             Description
                         </p>
 
-                        <p className="mt-2 text-sm leading-6 text-[#555E55]">
+                        <p className="mt-2 text-sm leading-6 text-[#35483E]">
                             {room.description || "No description available."}
                         </p>
                     </div>
@@ -570,7 +610,7 @@ function RoomDetailsModal({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="rounded-xl border border-[#DDD8CD] px-5 py-2.5 text-sm font-medium text-[#455149] transition hover:bg-[#F7F5F0]"
+                        className="rounded-xl border border-[#C8DCCB] bg-white px-5 py-2.5 text-sm font-medium text-[#53683D] transition hover:border-[#8EAF95] hover:bg-[#EEF1E6]"
                     >
                         Close
                     </button>

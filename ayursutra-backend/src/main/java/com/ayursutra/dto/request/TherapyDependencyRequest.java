@@ -27,6 +27,17 @@ public class TherapyDependencyRequest {
     @Min(value = 0, message = "Minimum gap cannot be negative")
     private Integer minimumGapMinutes;
 
+    @Min(value = 0, message = "Minimum gap days cannot be negative")
+    private Integer minimumGapDays;
+
+    private Boolean sameDayOnly;
+
+    private TherapyDependency.RuleScope scope;
+
+    private Boolean mandatory;
+
+    private String protocolReference;
+
     private String description;
 
     private Boolean active;

@@ -160,11 +160,6 @@ const menuItems: Record<string, MenuItem[]> = {
       icon: LayoutDashboard,
     },
     {
-      label: "Appointments",
-      path: "/therapist/appointments",
-      icon: CalendarClock,
-    },
-    {
       label: "Assigned Patients",
       path: "/therapist/patients",
       icon: Users,

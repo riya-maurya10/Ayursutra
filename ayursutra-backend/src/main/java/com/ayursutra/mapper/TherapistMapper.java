@@ -54,6 +54,8 @@ public class TherapistMapper {
         res.setClinicId(therapist.getClinicId() != null ? therapist.getClinicId() : "CLINIC-MAIN");
 
         if (user != null) {
+            res.setEnabled(user.isEnabled());
+            res.setVerificationStatus(user.getEffectiveVerificationStatus());
             res.setProfilePictureUrl(user.getProfilePictureUrl());
             res.setGender(user.getGender());
             res.setDateOfBirth(user.getDateOfBirth());

@@ -34,6 +34,8 @@ export interface SchedulingRequest {
   therapistId?: string;
   roomId?: string;
   notes?: string;
+  dayNumber?: number;
+  sequenceOrder?: number;
 }
 
 // =====================================================
@@ -88,6 +90,8 @@ export interface MultiDaySessionRequest {
   therapistId?: string;
   roomId?: string;
   notes?: string;
+  dayNumber?: number;
+  sequenceOrder?: number;
 }
 
 export interface MultiDayScheduleRequest {
@@ -500,6 +504,18 @@ export const scheduleTherapy =
     return response.data;
   };
 
+
+export const getReceptionistSessionsByPlan =
+  async (
+    therapyPlanId: string
+  ): Promise<TherapySession[]> => {
+    const response =
+      await apiClient.get<
+        ApiResponse<TherapySession[]>
+      >(`/therapy-sessions/plan/${therapyPlanId}`);
+
+    return response.data.data;
+  };
 
 // =====================================================
 // THERAPY SESSIONS

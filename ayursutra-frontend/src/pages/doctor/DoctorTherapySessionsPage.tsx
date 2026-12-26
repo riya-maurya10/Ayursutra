@@ -69,7 +69,8 @@ type StatusFilter =
   | "SCHEDULED"
   | "IN_PROGRESS"
   | "COMPLETED"
-  | "CANCELLED";
+  | "CANCELLED"
+  | "SKIPPED";
 
 function toDateKey(date: Date): string {
   const year = date.getFullYear();
@@ -384,6 +385,8 @@ function DoctorTherapySessionsPage() {
         return "Completed";
       case "CANCELLED":
         return "Cancelled";
+      case "SKIPPED":
+        return "Skipped";
       default:
         return "Unknown";
     }
@@ -401,6 +404,8 @@ function DoctorTherapySessionsPage() {
         return "border-emerald-200 bg-emerald-50 text-emerald-700";
       case "CANCELLED":
         return "border-red-200 bg-red-50 text-red-700";
+      case "SKIPPED":
+        return "border-slate-200 bg-slate-100 text-slate-600";
       default:
         return "border-gray-200 bg-gray-50 text-gray-600";
     }
@@ -418,6 +423,8 @@ function DoctorTherapySessionsPage() {
         return "bg-emerald-500";
       case "CANCELLED":
         return "bg-red-500";
+      case "SKIPPED":
+        return "bg-slate-400";
       default:
         return "bg-gray-400";
     }
@@ -606,6 +613,7 @@ function DoctorTherapySessionsPage() {
                 ["IN_PROGRESS", "In Progress"],
                 ["COMPLETED", "Completed"],
                 ["CANCELLED", "Cancelled"],
+                ["SKIPPED", "Skipped"],
               ] as const
             ).map(([value, label]) => (
               <button

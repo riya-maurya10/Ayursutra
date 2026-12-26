@@ -6,6 +6,7 @@ import com.ayursutra.scheduler.MultiDayScheduleService;
 import com.ayursutra.util.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -16,6 +17,7 @@ public class MultiDayScheduleController {
     private final MultiDayScheduleService multiDayScheduleService;
 
     @PostMapping("/generate-multi-day")
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR','RECEPTIONIST')")
     public ApiResponse<MultiDayScheduleResponse>
     generateMultiDaySchedule(
             @Valid @RequestBody MultiDayScheduleRequest request) {

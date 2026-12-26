@@ -19,7 +19,6 @@ import apiClient from "../../services/api/client";
 
 import Sidebar from "../../components/dashboard/Sidebar";
 import Topbar from "../../components/dashboard/Topbar";
-import StatCard from "../../components/dashboard/StatCard";
 
 interface ApiResponse<T> {
   success: boolean;
@@ -470,40 +469,95 @@ function AdminDashboard() {
 
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-5">
 
-              <StatCard
-                title="Patients"
-                value={patientCount ?? 0}
-                icon={Users}
-                loading={loading}
-              />
+              <div className="rounded-2xl border border-[#D5E1F0] bg-[#EEF3FA] p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-[#365F91]">
+                      Patients
+                    </p>
 
-              <StatCard
-                title="Doctors"
-                value={doctorCount ?? 0}
-                icon={Stethoscope}
-                loading={loading}
-              />
+                    <p className="mt-2 text-3xl font-semibold text-[#365F91]">
+                      {loading ? "..." : patientCount ?? 0}
+                    </p>
+                  </div>
 
-              <StatCard
-                title="Therapists"
-                value={therapistCount ?? 0}
-                icon={HeartPulse}
-                loading={loading}
-              />
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#DCE8F5] text-[#365F91]">
+                    <Users size={21} />
+                  </div>
+                </div>
+              </div>
 
-              <StatCard
-                title="Therapies"
-                value={therapyCount ?? 0}
-                icon={Sparkles}
-                loading={loading}
-              />
+              <div className="rounded-2xl border border-[#E9DCC8] bg-[#F5EFE5] p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-[#936B43]">
+                      Doctors
+                    </p>
 
-              <StatCard
-                title="Rooms"
-                value={roomCount ?? 0}
-                icon={BedDouble}
-                loading={loading}
-              />
+                    <p className="mt-2 text-3xl font-semibold text-[#936B43]">
+                      {loading ? "..." : doctorCount ?? 0}
+                    </p>
+                  </div>
+
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EDE1CF] text-[#936B43]">
+                    <Stethoscope size={21} />
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-[#CFE4D9] bg-[#EAF3EF] p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-[#34765E]">
+                      Therapists
+                    </p>
+
+                    <p className="mt-2 text-3xl font-semibold text-[#34765E]">
+                      {loading ? "..." : therapistCount ?? 0}
+                    </p>
+                  </div>
+
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#DCECE3] text-[#34765E]">
+                    <HeartPulse size={21} />
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-[#DED6ED] bg-[#F0EDF7] p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-[#76649A]">
+                      Therapies
+                    </p>
+
+                    <p className="mt-2 text-3xl font-semibold text-[#76649A]">
+                      {loading ? "..." : therapyCount ?? 0}
+                    </p>
+                  </div>
+
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E5DFF0] text-[#76649A]">
+                    <Sparkles size={21} />
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-[#EDD8CE] bg-[#FAEEE9] p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-[#A46A4C]">
+                      Rooms
+                    </p>
+
+                    <p className="mt-2 text-3xl font-semibold text-[#A46A4C]">
+                      {loading ? "..." : roomCount ?? 0}
+                    </p>
+                  </div>
+
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F3DFD5] text-[#A46A4C]">
+                    <BedDouble size={21} />
+                  </div>
+                </div>
+              </div>
 
             </div>
 
@@ -525,33 +579,77 @@ function AdminDashboard() {
 
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
 
-              <StatCard
-                title="Active Plans"
-                value={activePlanCount ?? 0}
-                icon={ClipboardList}
-                loading={loading}
-              />
+              <div className="rounded-2xl border border-[#D5E1F0] bg-[#EEF3FA] p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-[#365F91]">
+                      Active Plans
+                    </p>
 
-              <StatCard
-                title="Today's Sessions"
-                value={todaySessions.length}
-                icon={CalendarClock}
-                loading={loading}
-              />
+                    <p className="mt-2 text-3xl font-semibold text-[#365F91]">
+                      {loading ? "..." : activePlanCount ?? 0}
+                    </p>
+                  </div>
 
-              <StatCard
-                title="Completed"
-                value={completedSessions}
-                icon={CheckCircle2}
-                loading={loading}
-              />
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#DCE8F5] text-[#365F91]">
+                    <ClipboardList size={21} />
+                  </div>
+                </div>
+              </div>
 
-              <StatCard
-                title="Upcoming"
-                value={upcomingSessions}
-                icon={Clock3}
-                loading={loading}
-              />
+              <div className="rounded-2xl border border-[#E9DCC8] bg-[#F5EFE5] p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-[#936B43]">
+                      Today's Sessions
+                    </p>
+
+                    <p className="mt-2 text-3xl font-semibold text-[#936B43]">
+                      {loading ? "..." : todaySessions.length}
+                    </p>
+                  </div>
+
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EDE1CF] text-[#936B43]">
+                    <CalendarClock size={21} />
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-[#CFE4D9] bg-[#EAF3EF] p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-[#34765E]">
+                      Completed
+                    </p>
+
+                    <p className="mt-2 text-3xl font-semibold text-[#34765E]">
+                      {loading ? "..." : completedSessions}
+                    </p>
+                  </div>
+
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#DCECE3] text-[#34765E]">
+                    <CheckCircle2 size={21} />
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-[#DED6ED] bg-[#F0EDF7] p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-[#76649A]">
+                      Upcoming
+                    </p>
+
+                    <p className="mt-2 text-3xl font-semibold text-[#76649A]">
+                      {loading ? "..." : upcomingSessions}
+                    </p>
+                  </div>
+
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E5DFF0] text-[#76649A]">
+                    <Clock3 size={21} />
+                  </div>
+                </div>
+              </div>
 
             </div>
 
@@ -622,12 +720,12 @@ function AdminDashboard() {
                       .map((therapy) => (
                         <div
                           key={therapy.id}
-                          className="rounded-xl border border-[#EEF0EA] bg-[#FCFCF9] px-4 py-4"
+                          className="rounded-xl border border-[#C8DCCB] bg-[#FCFBF8] px-4 py-4"
                         >
                           <div className="flex items-center justify-between gap-4">
 
                             <div className="flex min-w-0 items-center gap-3">
-                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E9EFE4] text-[#1F3D2E]">
+                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#34765E]">
                                 <Sparkles size={18} />
                               </div>
 
@@ -657,7 +755,7 @@ function AdminDashboard() {
                               <span
                                 className={`rounded-full px-3 py-1 text-[10px] font-semibold ${therapy.active === false
                                     ? "bg-[#F3E8E5] text-[#8B4A42]"
-                                    : "bg-[#E5F0E7] text-[#356044]"
+                                    : "bg-[#EAF3EF] text-[#34765E]"
                                   }`}
                               >
                                 {therapy.active === false
@@ -743,12 +841,12 @@ function AdminDashboard() {
 
                       <div
                         key={room.id}
-                        className="flex items-center justify-between rounded-xl border border-[#EEF0EA] bg-[#FCFCF9] px-4 py-3"
+                        className="flex items-center justify-between rounded-xl border border-[#C8DCCB] bg-[#FCFBF8] px-4 py-3"
                       >
 
                         <div className="flex min-w-0 items-center gap-3">
 
-                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E9EFE4] text-[#1F3D2E]">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EEF3FA] text-[#365F91]">
                             <BedDouble size={17} />
                           </div>
 
@@ -768,7 +866,7 @@ function AdminDashboard() {
 
                         <span
                           className={`ml-3 shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold ${room.active
-                              ? "bg-[#E5F0E7] text-[#356044]"
+                              ? "bg-[#EAF3EF] text-[#34765E]"
                               : "bg-[#F3E5E2] text-[#8B4A42]"
                             }`}
                         >
@@ -814,12 +912,12 @@ function AdminDashboard() {
                     "/admin/patients"
                   )
                 }
-                className="group flex items-center justify-between rounded-2xl border border-[#E1E4DB] bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#C9D4C2] hover:shadow-md"
+                className="group flex items-center justify-between rounded-2xl border border-[#C8DCCB] bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#8EAF95] hover:bg-[#F7FAF5] hover:shadow-md"
               >
 
                 <div className="flex items-center gap-3">
 
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E9EFE4] text-[#1F3D2E]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF3FA] text-[#365F91]">
                     <Users size={19} />
                   </div>
 
@@ -843,12 +941,12 @@ function AdminDashboard() {
                     "/admin/doctors"
                   )
                 }
-                className="group flex items-center justify-between rounded-2xl border border-[#E1E4DB] bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#C9D4C2] hover:shadow-md"
+                className="group flex items-center justify-between rounded-2xl border border-[#C8DCCB] bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#8EAF95] hover:bg-[#F7FAF5] hover:shadow-md"
               >
 
                 <div className="flex items-center gap-3">
 
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E9EFE4] text-[#1F3D2E]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5EFE5] text-[#936B43]">
                     <Stethoscope size={19} />
                   </div>
 
@@ -872,12 +970,12 @@ function AdminDashboard() {
                     "/admin/therapists"
                   )
                 }
-                className="group flex items-center justify-between rounded-2xl border border-[#E1E4DB] bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#C9D4C2] hover:shadow-md"
+                className="group flex items-center justify-between rounded-2xl border border-[#C8DCCB] bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#8EAF95] hover:bg-[#F7FAF5] hover:shadow-md"
               >
 
                 <div className="flex items-center gap-3">
 
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E9EFE4] text-[#1F3D2E]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#34765E]">
                     <HeartPulse size={19} />
                   </div>
 
@@ -901,12 +999,12 @@ function AdminDashboard() {
                     "/admin/therapies"
                   )
                 }
-                className="group flex items-center justify-between rounded-2xl border border-[#E1E4DB] bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#C9D4C2] hover:shadow-md"
+                className="group flex items-center justify-between rounded-2xl border border-[#C8DCCB] bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#8EAF95] hover:bg-[#F7FAF5] hover:shadow-md"
               >
 
                 <div className="flex items-center gap-3">
 
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E9EFE4] text-[#1F3D2E]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0EDF7] text-[#76649A]">
                     <Sparkles size={19} />
                   </div>
 

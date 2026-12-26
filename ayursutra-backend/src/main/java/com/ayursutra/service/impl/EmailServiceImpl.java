@@ -1,5 +1,7 @@
 package com.ayursutra.service.impl;
 
+import com.ayursutra.constant.Role;
+import com.ayursutra.exception.EmailDeliveryException;
 import com.ayursutra.service.EmailService;
 import jakarta.mail.internet.MimeMessage;
 import lombok.extern.slf4j.Slf4j;
@@ -9,6 +11,7 @@ import org.springframework.mail.MailException;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
+import org.springframework.web.util.HtmlUtils;
 
 @Slf4j
 @Service
@@ -31,8 +34,13 @@ public class EmailServiceImpl implements EmailService {
     @Value("${spring.mail.username:}")
     private String mailUsername;
 
+    @Value("${spring.mail.password:}")
+    private String mailPassword;
+
     @Value("${spring.profiles.active:dev}")
     private String activeProfile;
+
+    private static final String INVITATION_SUBJECT = "You're Invited to Join AyurSutra";
 
     @Override
     public void sendPasswordResetOtp(String toEmail, String otp) {
@@ -81,6 +89,157 @@ public class EmailServiceImpl implements EmailService {
             log.error("Unexpected error creating password reset email for {}: {}", toEmail, e.getMessage());
             throw new RuntimeException("An error occurred while dispatching the password reset email. Please try again.", e);
         }
+    }
+
+    @Override
+    public void sendStaffInvitationEmail(String toEmail, String fullName, Role role, String invitationUrl) {
+        if (toEmail == null || toEmail.isBlank()) {
+            throw new EmailDeliveryException("Recipient email address is required to send the invitation.");
+        }
+        if (invitationUrl == null || invitationUrl.isBlank()) {
+            throw new EmailDeliveryException("Invitation registration URL is missing.");
+        }
+
+        String cleanEmail = toEmail.trim();
+        String staffName = (fullName != null && !fullName.isBlank()) ? fullName.trim() : "Candidate";
+        String staffRole = formatRoleDisplayName(role);
+
+        if (mailSender == null
+                || mailUsername == null || mailUsername.isBlank()
+                || mailPassword == null || mailPassword.isBlank()) {
+            log.error("Staff invitation email delivery failed for {} (role={}): SMTP credentials are not configured.",
+                    cleanEmail, staffRole);
+            throw new EmailDeliveryException(
+                    "Unable to send invitation email because SMTP credentials (MAIL_USERNAME / MAIL_PASSWORD) are not configured."
+            );
+        }
+
+        try {
+            MimeMessage message = mailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+
+            String sender = (fromAddress != null && !fromAddress.isBlank()) ? fromAddress : mailUsername;
+            helper.setFrom(sender, "AyurSutra Team");
+            helper.setTo(cleanEmail);
+            helper.setSubject(INVITATION_SUBJECT);
+
+            String plainText = buildStaffInvitationPlainText(staffName, staffRole, invitationUrl);
+            String htmlBody = buildStaffInvitationHtml(staffName, staffRole, invitationUrl);
+
+            helper.setText(plainText, htmlBody);
+
+            log.info("Dispatching staff invitation email to {} for role {}", cleanEmail, staffRole);
+            mailSender.send(message);
+            log.info("Staff invitation email successfully sent to {} for role {}", cleanEmail, staffRole);
+        } catch (MailException e) {
+            log.error("SMTP failure while sending staff invitation email to {} for role {}: {}",
+                    cleanEmail, staffRole, sanitizeErrorMessage(e.getMessage()));
+            throw new EmailDeliveryException(
+                    "Failed to send invitation email to " + cleanEmail + ". Please verify the email address and SMTP configuration.",
+                    e
+            );
+        } catch (Exception e) {
+            log.error("Unexpected error while sending staff invitation email to {} for role {}: {}",
+                    cleanEmail, staffRole, sanitizeErrorMessage(e.getMessage()));
+            throw new EmailDeliveryException(
+                    "An unexpected error occurred while sending the invitation email to " + cleanEmail + ". Please try again.",
+                    e
+            );
+        }
+    }
+
+    private String formatRoleDisplayName(Role role) {
+        if (role == null) {
+            return "Staff Member";
+        }
+        return switch (role) {
+            case DOCTOR -> "Doctor";
+            case THERAPIST -> "Therapist";
+            case RECEPTIONIST -> "Receptionist";
+            case ADMIN -> "Administrator";
+            case PATIENT -> "Patient";
+        };
+    }
+
+    private String sanitizeErrorMessage(String message) {
+        if (message == null || message.isBlank()) {
+            return "Unknown SMTP error";
+        }
+        return message.replaceAll("(?i)(token=)[^&\\s\"']+", "$1[REDACTED]");
+    }
+
+    private String buildStaffInvitationHtml(String staffName, String staffRole, String invitationUrl) {
+        String safeName = HtmlUtils.htmlEscape(staffName);
+        String safeRole = HtmlUtils.htmlEscape(staffRole);
+        String safeUrl = HtmlUtils.htmlEscape(invitationUrl);
+
+        return "<!DOCTYPE html>"
+                + "<html lang=\"en\">"
+                + "<head>"
+                + "<meta charset=\"utf-8\">"
+                + "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">"
+                + "<title>" + INVITATION_SUBJECT + "</title>"
+                + "</head>"
+                + "<body style=\"margin:0;padding:0;background-color:#F8F6F0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1F3D2E;\">"
+                + "<table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" style=\"background-color:#F8F6F0;padding:28px 14px;\">"
+                + "<tr>"
+                + "<td align=\"center\">"
+                + "<table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" style=\"max-width:580px;background-color:#FFFFFF;border-radius:18px;border:1px solid #E2DDD0;overflow:hidden;\">"
+                + "<tr>"
+                + "<td style=\"background-color:#1F3D2E;padding:30px 28px;text-align:center;border-bottom:4px solid #A46A4C;\">"
+                + "<p style=\"margin:0 0 6px 0;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#DFD5BE;font-weight:600;\">Staff Onboarding</p>"
+                + "<h1 style=\"margin:0;font-size:26px;letter-spacing:2px;font-weight:700;color:#FFFFFF;\">AYURSUTRA</h1>"
+                + "</td>"
+                + "</tr>"
+                + "<tr>"
+                + "<td style=\"padding:34px 30px 28px 30px;\">"
+                + "<p style=\"margin:0 0 18px 0;font-size:16px;font-weight:600;color:#1F3D2E;\">Dear " + safeName + ",</p>"
+                + "<p style=\"margin:0 0 16px 0;font-size:15px;line-height:1.65;color:#2E4337;\">"
+                + "You have been invited to join AyurSutra as a <strong style=\"color:#A46A4C;\">" + safeRole + "</strong>."
+                + "</p>"
+                + "<p style=\"margin:0 0 28px 0;font-size:15px;line-height:1.65;color:#44584C;\">"
+                + "Please complete your registration by clicking the button below. You will be asked to provide your details and upload the required documents."
+                + "</p>"
+                + "<table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\">"
+                + "<tr>"
+                + "<td align=\"center\" style=\"padding:4px 0 28px 0;\">"
+                + "<a href=\"" + safeUrl + "\" target=\"_blank\" rel=\"noopener noreferrer\" "
+                + "style=\"display:inline-block;background-color:#1F3D2E;color:#FFFFFF;text-decoration:none;font-size:15px;font-weight:600;padding:14px 30px;border-radius:10px;border:1px solid #1F3D2E;\">"
+                + "Complete Your Registration"
+                + "</a>"
+                + "</td>"
+                + "</tr>"
+                + "</table>"
+                + "<div style=\"background-color:#F8F6F0;border-left:3px solid #A46A4C;padding:12px 16px;border-radius:6px;margin-bottom:24px;\">"
+                + "<p style=\"margin:0;font-size:12px;line-height:1.5;color:#5C5248;\">"
+                + "If you have any questions regarding onboarding or document verification, please contact your clinic administrator."
+                + "</p>"
+                + "</div>"
+                + "<p style=\"margin:0;font-size:14px;line-height:1.6;color:#1F3D2E;\">"
+                + "Regards,<br><strong>AyurSutra Team</strong>"
+                + "</p>"
+                + "</td>"
+                + "</tr>"
+                + "<tr>"
+                + "<td style=\"background-color:#F8F6F0;border-top:1px solid #E8E3D7;padding:18px 28px;text-align:center;font-size:11px;line-height:1.5;color:#7C8277;\">"
+                + "AyurSutra Classical Ayurvedic Care &bull; Clinic Administration Portal"
+                + "</td>"
+                + "</tr>"
+                + "</table>"
+                + "</td>"
+                + "</tr>"
+                + "</table>"
+                + "</body>"
+                + "</html>";
+    }
+
+    private String buildStaffInvitationPlainText(String staffName, String staffRole, String invitationUrl) {
+        return "Dear " + staffName + ",\n\n"
+                + "You have been invited to join AyurSutra as a " + staffRole + ".\n\n"
+                + "Please complete your registration by clicking the button below. You will be asked to provide your details and upload the required documents.\n\n"
+                + "Complete Your Registration: " + invitationUrl + "\n\n"
+                + "Regards,\n"
+                + "AyurSutra Team";
     }
 
     private String buildHtmlEmail(String otp) {

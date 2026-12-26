@@ -1,5 +1,6 @@
 package com.ayursutra.service;
 
+import com.ayursutra.dto.request.CreateDoctorWithAccountRequest;
 import com.ayursutra.dto.request.DoctorRequest;
 import com.ayursutra.dto.response.DoctorResponse;
 
@@ -8,6 +9,8 @@ import java.util.List;
 public interface DoctorService {
 
     DoctorResponse createDoctor(DoctorRequest request);
+
+    DoctorResponse createDoctorWithAccount(CreateDoctorWithAccountRequest request);
 
     List<DoctorResponse> getAllDoctors();
 

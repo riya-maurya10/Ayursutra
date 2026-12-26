@@ -9,6 +9,7 @@ import com.ayursutra.entity.*;
 import com.ayursutra.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
@@ -19,6 +20,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Component
+@Profile("!scheduler-test")
 @RequiredArgsConstructor
 public class AyurSutraDataInitializer implements CommandLineRunner {
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, UserPlus } from "lucide-react";
+import { ArrowLeft, HeartPulse, UserCheck, UserPlus } from "lucide-react";
 
 import { register } from "../../services/auth/authService";
 import { createPatient } from "../../services/doctor/doctorService";
@@ -89,58 +89,64 @@ function ReceptionistRegisterPatientPage() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className="mx-auto max-w-5xl space-y-7 py-2">
       {/* Header */}
-      <div className="mb-8 flex items-center justify-between gap-4">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <button
-            type="button"
-            onClick={() => navigate("/receptionist/patients")}
-            className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-[#6B7568] transition hover:text-[#1F3D2E]"
-          >
-            <ArrowLeft size={16} />
-            Back to Patients
-          </button>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#71834F]">
+            PATIENT MANAGEMENT
+          </p>
 
-          <h1 className="text-2xl font-semibold tracking-tight text-[#1F3D2E]">
+          <h1 className="mt-1.5 text-3xl font-semibold tracking-tight text-[#1F3D2E]">
             Register New Patient
           </h1>
 
-          <p className="mt-1 text-sm text-[#7A806F]">
+          <p className="mt-1.5 text-sm text-[#7A806F]">
             Create the patient's account and healthcare profile.
           </p>
         </div>
 
-        <div className="hidden h-12 w-12 items-center justify-center rounded-2xl bg-[#E7EFE8] text-[#1F3D2E] sm:flex">
-          <UserPlus size={22} />
-        </div>
+        <button
+          type="button"
+          onClick={() => navigate("/receptionist/patients")}
+          className="inline-flex w-fit shrink-0 items-center gap-2 rounded-xl border border-[#1F3D2E]/20 bg-white px-3.5 py-2 text-xs font-medium text-[#1F3D2E] shadow-xs transition hover:border-[#1F3D2E]/40 hover:bg-[#F2F6F0]"
+        >
+          <ArrowLeft size={15} />
+          Back to Patients
+        </button>
       </div>
 
       {/* Success */}
       {success && (
-        <div className="mb-6 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-700">
+        <div className="rounded-2xl border border-[#BFE0CE] bg-[#EAF3EF] px-5 py-3.5 text-sm font-medium text-[#286349]">
           {success}
         </div>
       )}
 
       {/* Error */}
       {error && (
-        <div className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+        <div className="rounded-2xl border border-red-200 bg-red-50 px-5 py-3.5 text-sm font-medium text-red-700">
           {error}
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Account Information */}
-        <section className="rounded-2xl border border-[#E7E4D8] bg-white p-6 shadow-sm">
-          <div className="mb-6">
-            <h2 className="text-lg font-semibold text-[#1F3D2E]">
-              Account Information
-            </h2>
+        <section className="rounded-2xl border border-[#DCE5D5] bg-white p-6 shadow-sm sm:p-7">
+          <div className="mb-6 flex items-start gap-3.5 border-b border-[#ECEFE6] pb-5">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF1F8] text-[#365F91]">
+              <UserCheck size={20} />
+            </div>
 
-            <p className="mt-1 text-sm text-[#7A806F]">
-              These details will be used for the patient's login account.
-            </p>
+            <div>
+              <h2 className="text-lg font-semibold text-[#1F3D2E]">
+                Account Information
+              </h2>
+
+              <p className="mt-1 text-sm text-[#7A806F]">
+                These details will be used for the patient's login account.
+              </p>
+            </div>
           </div>
 
           <div className="grid gap-5 md:grid-cols-2">
@@ -161,7 +167,7 @@ function ReceptionistRegisterPatientPage() {
                 onChange={handleChange}
                 required
                 placeholder="Enter full name"
-                className="w-full rounded-xl border border-[#DCD9CD] bg-[#FCFBF7] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#A3A69B] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/15"
+                className="w-full rounded-xl border border-[#DCD9CD] bg-[#FCFBF7] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#8E9588] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
               />
             </div>
 
@@ -182,7 +188,7 @@ function ReceptionistRegisterPatientPage() {
                 onChange={handleChange}
                 required
                 placeholder="Enter email address"
-                className="w-full rounded-xl border border-[#DCD9CD] bg-[#FCFBF7] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#A3A69B] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/15"
+                className="w-full rounded-xl border border-[#DCD9CD] bg-[#FCFBF7] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#8E9588] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
               />
             </div>
 
@@ -203,7 +209,7 @@ function ReceptionistRegisterPatientPage() {
                 onChange={handleChange}
                 required
                 placeholder="Enter phone number"
-                className="w-full rounded-xl border border-[#DCD9CD] bg-[#FCFBF7] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#A3A69B] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/15"
+                className="w-full rounded-xl border border-[#DCD9CD] bg-[#FCFBF7] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#8E9588] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
               />
             </div>
 
@@ -224,22 +230,28 @@ function ReceptionistRegisterPatientPage() {
                 onChange={handleChange}
                 required
                 placeholder="Create login password"
-                className="w-full rounded-xl border border-[#DCD9CD] bg-[#FCFBF7] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#A3A69B] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/15"
+                className="w-full rounded-xl border border-[#DCD9CD] bg-[#FCFBF7] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#8E9588] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
               />
             </div>
           </div>
         </section>
 
         {/* Patient Information */}
-        <section className="rounded-2xl border border-[#E7E4D8] bg-white p-6 shadow-sm">
-          <div className="mb-6">
-            <h2 className="text-lg font-semibold text-[#1F3D2E]">
-              Patient Information
-            </h2>
+        <section className="rounded-2xl border border-[#DCE5D5] bg-white p-6 shadow-sm sm:p-7">
+          <div className="mb-6 flex items-start gap-3.5 border-b border-[#ECEFE6] pb-5">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F4E6D8] text-[#A46A4C]">
+              <HeartPulse size={20} />
+            </div>
 
-            <p className="mt-1 text-sm text-[#7A806F]">
-              Add the patient's basic healthcare profile information.
-            </p>
+            <div>
+              <h2 className="text-lg font-semibold text-[#1F3D2E]">
+                Patient Information
+              </h2>
+
+              <p className="mt-1 text-sm text-[#7A806F]">
+                Add the patient's basic healthcare profile information.
+              </p>
+            </div>
           </div>
 
           <div className="grid gap-5 md:grid-cols-2">
@@ -261,7 +273,7 @@ function ReceptionistRegisterPatientPage() {
                 onChange={handleChange}
                 required
                 placeholder="Enter age"
-                className="w-full rounded-xl border border-[#DCD9CD] bg-[#FCFBF7] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#A3A69B] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/15"
+                className="w-full rounded-xl border border-[#DCD9CD] bg-[#FCFBF7] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#8E9588] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
               />
             </div>
 
@@ -280,7 +292,7 @@ function ReceptionistRegisterPatientPage() {
                 value={formData.gender}
                 onChange={handleChange}
                 required
-                className="w-full rounded-xl border border-[#DCD9CD] bg-[#FCFBF7] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/15"
+                className="w-full rounded-xl border border-[#DCD9CD] bg-[#FCFBF7] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
               >
                 <option value="">Select gender</option>
                 <option value="Male">Male</option>
@@ -305,12 +317,12 @@ function ReceptionistRegisterPatientPage() {
                 onChange={handleChange}
                 rows={3}
                 placeholder="Enter patient's address"
-                className="w-full resize-none rounded-xl border border-[#DCD9CD] bg-[#FCFBF7] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#A3A69B] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/15"
+                className="w-full resize-none rounded-xl border border-[#DCD9CD] bg-[#FCFBF7] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#8E9588] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
               />
             </div>
 
             {/* Medical History */}
-            <div className="md:col-span-2">
+            <div className="rounded-2xl border border-[#DCE5D5] bg-[#F8F6F0]/80 p-4 sm:p-5 md:col-span-2">
               <label
                 htmlFor="medicalHistory"
                 className="mb-2 block text-sm font-medium text-[#374338]"
@@ -325,19 +337,19 @@ function ReceptionistRegisterPatientPage() {
                 onChange={handleChange}
                 rows={5}
                 placeholder="Enter relevant medical history, conditions, allergies, previous treatments, etc."
-                className="w-full resize-none rounded-xl border border-[#DCD9CD] bg-[#FCFBF7] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#A3A69B] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/15"
+                className="w-full resize-none rounded-xl border border-[#DCD9CD] bg-[#FCFBF7] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#8E9588] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
               />
             </div>
           </div>
         </section>
 
         {/* Actions */}
-        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+        <div className="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:justify-end">
           <button
             type="button"
             onClick={() => navigate("/receptionist/patients")}
             disabled={loading}
-            className="rounded-xl border border-[#DCD9CD] bg-white px-6 py-3 text-sm font-medium text-[#536054] transition hover:bg-[#F7F6F0] disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-xl border border-[#D4DCCE] bg-white px-6 py-3 text-sm font-medium text-[#374338] shadow-xs transition hover:border-[#B6C5B0] hover:bg-[#F5F7F2] disabled:cursor-not-allowed disabled:opacity-60"
           >
             Cancel
           </button>
@@ -345,7 +357,7 @@ function ReceptionistRegisterPatientPage() {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F3D2E] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#294C3A] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F3D2E] px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[#294C3A] disabled:cursor-not-allowed disabled:opacity-60"
           >
             <UserPlus size={17} />
 

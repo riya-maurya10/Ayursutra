@@ -48,13 +48,24 @@ public class UserResponse {
     private java.time.LocalDateTime createdAt;
 
     public UserResponse(String id, String fullName, String email, String phone, Role role, boolean enabled) {
+        this(id, fullName, email, phone, role, enabled, null);
+    }
+
+    public UserResponse(String id, String fullName, String email, String phone, Role role, boolean enabled,
+                        VerificationStatus verificationStatus) {
         this.id = id;
         this.fullName = fullName;
         this.email = email;
         this.phone = phone;
         this.role = role;
         this.enabled = enabled;
-        this.verificationStatus = enabled ? VerificationStatus.APPROVED : VerificationStatus.PENDING_VERIFICATION;
+        if (verificationStatus != null) {
+            this.verificationStatus = verificationStatus;
+        } else if (role == Role.PATIENT || role == Role.ADMIN || enabled) {
+            this.verificationStatus = VerificationStatus.APPROVED;
+        } else {
+            this.verificationStatus = null;
+        }
         this.clinicId = "CLINIC-MAIN";
     }
 }

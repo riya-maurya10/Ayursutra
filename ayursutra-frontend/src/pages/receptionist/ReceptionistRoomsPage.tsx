@@ -31,7 +31,7 @@ import {
 function ReceptionistRoomsPage() {
   const [rooms, setRooms] = useState<RoomResponse[]>([]);
   const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
+  const [, setRefreshing] = useState(false);
   const [error, setError] = useState("");
 
   const [search, setSearch] = useState("");
@@ -337,52 +337,35 @@ function ReceptionistRoomsPage() {
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] p-6 md:p-8">
+      <div className="mx-auto max-w-7xl">
       {/* =====================================================
           HEADER
       ===================================================== */}
 
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-[#6B7F4E]">
-            AyurSutra
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#71834F]">
+            ROOM MANAGEMENT
           </p>
 
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#1F3D2E]">
+          <h1 className="mt-1.5 text-3xl font-semibold tracking-tight text-[#1F3D2E]">
             Rooms
           </h1>
 
-          <p className="mt-2 max-w-2xl text-sm text-[#6A6258] md:text-base">
+          <p className="mt-1.5 max-w-2xl text-sm text-[#6A6258] md:text-base">
             Manage treatment rooms, their capacity
             and current availability.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center">
           <button
             type="button"
             onClick={openAddForm}
-            className="flex items-center gap-2 rounded-xl bg-[#1F3D2E] px-4 py-3 text-sm font-medium text-white transition hover:bg-[#6B7F4E]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#1F3D2E] px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[#294C3A]"
           >
             <Plus size={18} />
             Add Room
-          </button>
-
-          <button
-            type="button"
-            onClick={() => loadRooms(true)}
-            disabled={loading || refreshing}
-            title="Refresh"
-            aria-label="Refresh"
-            className="flex items-center justify-center rounded-xl border border-[#DCC8A3] bg-white p-3 text-[#1F3D2E] transition hover:bg-[#F4F0E7] disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            <RefreshCw
-              size={18}
-              className={
-                refreshing
-                  ? "animate-spin"
-                  : ""
-              }
-            />
           </button>
         </div>
       </div>
@@ -392,13 +375,13 @@ function ReceptionistRoomsPage() {
       ===================================================== */}
 
       {error && (
-        <div className="mt-6 flex items-center justify-between rounded-xl border border-[#E6C7C1] bg-[#FDF0ED] px-4 py-3 text-sm text-[#914D43]">
+        <div className="mt-6 flex items-center justify-between rounded-2xl border border-[#E6C7C1] bg-[#FDF0ED] px-5 py-3.5 text-sm font-medium text-[#914D43]">
           <span>{error}</span>
 
           <button
             type="button"
             onClick={() => setError("")}
-            className="rounded-lg p-1 hover:bg-[#F6DDD8]"
+            className="rounded-lg p-1 transition hover:bg-[#F6DDD8]"
           >
             <X size={16} />
           </button>
@@ -409,105 +392,93 @@ function ReceptionistRoomsPage() {
           SUMMARY
       ===================================================== */}
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {/* TOTAL */}
 
-        <div className="rounded-2xl border border-[#E8E2D5] bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
+        <div className="h-full rounded-2xl border border-[#D5E1F0] bg-[#EEF3FA] p-6 shadow-sm transition duration-200 hover:border-[#C2D4EB] hover:bg-[#E7EFF9] hover:shadow-md">
+          <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm text-[#7A806F]">
+              <p className="text-sm font-medium text-[#365F91]">
                 Total Rooms
               </p>
 
-              <p className="mt-2 text-2xl font-semibold text-[#1F3D2E]">
+              <p className="mt-2.5 text-3xl font-semibold tracking-tight text-[#365F91]">
                 {loading ? "—" : rooms.length}
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#EEF1E6] p-3">
-              <Building2
-                size={20}
-                className="text-[#53683D]"
-              />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DCE8F5] text-[#365F91]">
+              <Building2 size={20} />
             </div>
           </div>
         </div>
 
         {/* ACTIVE */}
 
-        <div className="rounded-2xl border border-[#E8E2D5] bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
+        <div className="h-full rounded-2xl border border-[#CFE4D9] bg-[#EAF3EF] p-6 shadow-sm transition duration-200 hover:border-[#BCD9CB] hover:bg-[#E2EFE9] hover:shadow-md">
+          <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm text-[#7A806F]">
+              <p className="text-sm font-medium text-[#34765E]">
                 Active Rooms
               </p>
 
-              <p className="mt-2 text-2xl font-semibold text-[#1F3D2E]">
+              <p className="mt-2.5 text-3xl font-semibold tracking-tight text-[#34765E]">
                 {loading
                   ? "—"
                   : activeRooms.length}
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#EEF1E6] p-3">
-              <CheckCircle2
-                size={20}
-                className="text-[#53683D]"
-              />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DCECE3] text-[#34765E]">
+              <CheckCircle2 size={20} />
             </div>
           </div>
         </div>
 
         {/* INACTIVE */}
 
-        <div className="rounded-2xl border border-[#E8E2D5] bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
+        <div className="h-full rounded-2xl border border-[#E9DCC8] bg-[#F5EFE5] p-6 shadow-sm transition duration-200 hover:border-[#DEC9AA] hover:bg-[#EFE7DA] hover:shadow-md">
+          <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm text-[#7A806F]">
+              <p className="text-sm font-medium text-[#936B3D]">
                 Inactive Rooms
               </p>
 
-              <p className="mt-2 text-2xl font-semibold text-[#1F3D2E]">
+              <p className="mt-2.5 text-3xl font-semibold tracking-tight text-[#936B3D]">
                 {loading
                   ? "—"
                   : inactiveRooms}
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#F1EBDD] p-3">
-              <X
-                size={20}
-                className="text-[#8A6A3F]"
-              />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EDE1CF] text-[#936B3D]">
+              <X size={20} />
             </div>
           </div>
         </div>
 
         {/* CAPACITY */}
 
-        <div className="rounded-2xl border border-[#E8E2D5] bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
+        <div className="h-full rounded-2xl border border-[#DED6ED] bg-[#F0EDF7] p-6 shadow-sm transition duration-200 hover:border-[#CFC4E4] hover:bg-[#EAE5F5] hover:shadow-md">
+          <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm text-[#7A806F]">
+              <p className="text-sm font-medium text-[#76649A]">
                 Total Capacity
               </p>
 
-              <p className="mt-2 text-2xl font-semibold text-[#1F3D2E]">
+              <p className="mt-2.5 text-3xl font-semibold tracking-tight text-[#76649A]">
                 {loading
                   ? "—"
                   : totalCapacity}
               </p>
 
-              <p className="mt-1 text-xs text-[#8A8174]">
+              <p className="mt-1 text-xs text-[#6E6089]">
                 Across all rooms
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#EEF1E6] p-3">
-              <Users
-                size={20}
-                className="text-[#53683D]"
-              />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E5DFF0] text-[#76649A]">
+              <Users size={20} />
             </div>
           </div>
         </div>
@@ -517,12 +488,12 @@ function ReceptionistRoomsPage() {
           SEARCH + FILTERS
       ===================================================== */}
 
-      <div className="mt-6 rounded-2xl border border-[#E8E2D5] bg-white p-5 shadow-sm">
-        <div className="flex flex-col gap-4 lg:flex-row">
+      <div className="mt-7 rounded-2xl border border-[#DCE5D5] bg-white p-5 shadow-sm">
+        <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center">
           <div className="relative flex-1">
             <Search
               size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8A8174]"
+              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#71834F]"
             />
 
             <input
@@ -532,7 +503,7 @@ function ReceptionistRoomsPage() {
                 setSearch(event.target.value)
               }
               placeholder="Search by room number, name or type..."
-              className="w-full rounded-xl border border-[#DED8CB] bg-[#FCFBF8] py-3 pl-11 pr-4 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#A39B8E] focus:border-[#9AA88A] focus:ring-2 focus:ring-[#EEF1E6]"
+              className="h-12 w-full rounded-xl border border-[#DCD9CD] bg-[#FCFBF8] pl-11 pr-4 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#8E9588] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
             />
           </div>
 
@@ -541,7 +512,7 @@ function ReceptionistRoomsPage() {
             onChange={(event) =>
               setTypeFilter(event.target.value)
             }
-            className="rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none focus:border-[#9AA88A] focus:ring-2 focus:ring-[#EEF1E6]"
+            className="h-12 rounded-xl border border-[#DCD9CD] bg-[#FCFBF8] px-4 text-sm text-[#1F3D2E] outline-none transition focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
           >
             <option value="ALL">
               All Types
@@ -562,7 +533,7 @@ function ReceptionistRoomsPage() {
             onChange={(event) =>
               setStatusFilter(event.target.value)
             }
-            className="rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none focus:border-[#9AA88A] focus:ring-2 focus:ring-[#EEF1E6]"
+            className="h-12 rounded-xl border border-[#DCD9CD] bg-[#FCFBF8] px-4 text-sm text-[#1F3D2E] outline-none transition focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
           >
             <option value="ALL">
               All Status
@@ -579,7 +550,7 @@ function ReceptionistRoomsPage() {
             <button
               type="button"
               onClick={clearFilters}
-              className="flex items-center justify-center gap-2 rounded-xl border border-[#DED8CB] px-4 py-3 text-sm font-medium text-[#6A6258] transition hover:bg-[#F4F0E7]"
+              className="inline-flex h-12 items-center justify-center gap-1.5 rounded-xl border border-[#DCE5D5] bg-[#F7F6F0] px-4 text-sm font-medium text-[#5F6F5C] transition hover:border-[#C5D2BD] hover:bg-[#EEF3EA] hover:text-[#1F3D2E]"
             >
               <X size={16} />
               Clear
@@ -592,30 +563,31 @@ function ReceptionistRoomsPage() {
           ROOMS
       ===================================================== */}
 
-      <div className="mt-6">
+      <div className="mt-7">
         {loading ? (
-          <div className="rounded-2xl border border-[#E8E2D5] bg-white px-6 py-16 text-center shadow-sm">
-            <RefreshCw
-              size={24}
-              className="mx-auto animate-spin text-[#6B7F4E]"
-            />
+          <div className="rounded-2xl border border-[#DCE5D5] bg-white px-6 py-16 text-center shadow-sm">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF3EA]">
+              <RefreshCw
+                size={22}
+                className="animate-spin text-[#4F6B43]"
+              />
+            </div>
 
-            <p className="mt-4 text-sm text-[#7A806F]">
+            <p className="mt-4 text-sm font-medium text-[#5F6F5C]">
               Loading rooms...
             </p>
           </div>
         ) : filteredRooms.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#D8D0C1] bg-white px-6 py-16 text-center shadow-sm">
-            <BedDouble
-              size={30}
-              className="mx-auto text-[#9AA08D]"
-            />
+          <div className="rounded-2xl border border-dashed border-[#CFD9C8] bg-white px-6 py-16 text-center shadow-sm">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EEF3EA] text-[#53683D]">
+              <BedDouble size={24} />
+            </div>
 
             <h2 className="mt-4 text-base font-semibold text-[#1F3D2E]">
               No rooms found
             </h2>
 
-            <p className="mt-1 text-sm text-[#8A8174]">
+            <p className="mt-1.5 text-sm text-[#7A806F]">
               Try changing your search or filters.
             </p>
 
@@ -623,7 +595,7 @@ function ReceptionistRoomsPage() {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="mt-4 rounded-xl bg-[#1F3D2E] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#6B7F4E]"
+                className="mt-5 rounded-xl bg-[#1F3D2E] px-5 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-[#294C3A]"
               >
                 Clear Filters
               </button>
@@ -634,27 +606,24 @@ function ReceptionistRoomsPage() {
             {filteredRooms.map((room) => (
               <div
                 key={room.id}
-                className="group h-full rounded-2xl border border-[#E8E2D5] bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-[#D8C9AC] hover:shadow-md"
+                className="group flex h-full flex-col rounded-2xl border border-[#C8DCCB] bg-white p-6 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-[#8EAF95] hover:shadow-sm"
               >
                 {/* HEADER */}
 
-                <div className="flex items-start justify-between gap-4">
+                <div className="flex items-start justify-between gap-3">
                   <button
                     type="button"
                     onClick={() =>
                       setSelectedRoom(room)
                     }
-                    className="flex min-w-0 items-start gap-3 text-left"
+                    className="flex min-w-0 items-start gap-3.5 text-left"
                   >
-                    <div className="rounded-xl bg-[#EEF1E6] p-3">
-                      <BedDouble
-                        size={20}
-                        className="text-[#53683D]"
-                      />
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#1F3D2E]">
+                      <BedDouble size={20} />
                     </div>
 
                     <div className="min-w-0">
-                      <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#8A8174]">
+                      <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#7A806F]">
                         Room {room.roomNumber}
                       </p>
 
@@ -666,8 +635,8 @@ function ReceptionistRoomsPage() {
 
                   <span
                     className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium ${room.active
-                        ? "bg-[#E8F2E8] text-[#3F6B45]"
-                        : "bg-[#F1EDE7] text-[#81786C]"
+                        ? "border border-[#CFE4D9] bg-[#EAF3EF] text-[#2F684E]"
+                        : "border border-[#E9DCC8] bg-[#F5EFE5] text-[#936B3D]"
                       }`}
                   >
                     {room.active
@@ -678,8 +647,8 @@ function ReceptionistRoomsPage() {
 
                 {/* TYPE */}
 
-                <div className="mt-5">
-                  <span className="rounded-full bg-[#F1EBDD] px-3 py-1.5 text-xs font-medium text-[#8A6A3F]">
+                <div className="mt-4">
+                  <span className="inline-flex items-center rounded-full border border-[#E9DCC8] bg-[#F5EFE5] px-3 py-1 text-xs font-medium text-[#936B3D]">
                     {formatRoomType(
                       room.type
                     )}
@@ -693,9 +662,9 @@ function ReceptionistRoomsPage() {
                   onClick={() =>
                     setSelectedRoom(room)
                   }
-                  className="mt-5 min-h-[72px] text-left"
+                  className="mt-4 min-h-[72px] text-left"
                 >
-                  <p className="line-clamp-3 text-sm leading-6 text-[#6A6258]">
+                  <p className="line-clamp-3 text-sm leading-relaxed text-[#5F665D]">
                     {room.description ||
                       "No description available for this room."}
                   </p>
@@ -703,9 +672,9 @@ function ReceptionistRoomsPage() {
 
                 {/* FOOTER */}
 
-                <div className="mt-5 flex items-center justify-between border-t border-[#EEE9DE] pt-4">
-                  <div className="flex items-center gap-2 text-sm text-[#7A806F]">
-                    <Users size={16} />
+                <div className="mt-auto flex items-center justify-between pt-5">
+                  <div className="inline-flex items-center gap-2 rounded-xl border border-[#DCE5D5] bg-[#EAF3EF]/75 px-3 py-1.5 text-xs font-medium text-[#2F5A45]">
+                    <Users size={15} className="text-[#34765E]" />
 
                     <span>
                       Capacity: {room.capacity}
@@ -717,7 +686,7 @@ function ReceptionistRoomsPage() {
                     onClick={() =>
                       setSelectedRoom(room)
                     }
-                    className="text-xs font-medium text-[#6B7F4E] transition hover:text-[#1F3D2E]"
+                    className="text-xs font-semibold text-[#4F6B43] transition hover:text-[#1F3D2E]"
                   >
                     View details →
                   </button>
@@ -725,11 +694,11 @@ function ReceptionistRoomsPage() {
 
                 {/* ACTIONS */}
 
-                <div className="mt-4 flex items-center gap-2 border-t border-[#EEE9DE] pt-4">
+                <div className="mt-4 flex items-center gap-2 border-t border-[#ECEFE6] pt-4">
                   <button
                     type="button"
                     onClick={() => openEditForm(room)}
-                    className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#DCC8A3] px-2.5 py-2 text-xs font-medium text-[#1F3D2E] transition hover:bg-[#F4F0E7]"
+                    className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#C7D7C2] bg-white px-3 text-xs font-medium text-[#1F3D2E] transition hover:border-[#9EB89B] hover:bg-[#F3F7F1]"
                   >
                     <Edit size={14} />
                     Edit
@@ -738,9 +707,9 @@ function ReceptionistRoomsPage() {
                   <button
                     type="button"
                     onClick={() => toggleRoomStatus(room)}
-                    className={`flex-1 rounded-lg px-2.5 py-2 text-xs font-medium transition ${room.active
-                        ? "border border-[#E6C7C1] text-[#914D43] hover:bg-[#FDF0ED]"
-                        : "border border-[#C9D6BD] text-[#53683D] hover:bg-[#EEF1E6]"
+                    className={`inline-flex h-10 flex-1 items-center justify-center rounded-xl px-3 text-xs font-medium transition ${room.active
+                        ? "border border-[#C7D7C2] bg-[#F4F7F2] text-[#37513D] hover:border-[#9EB89B] hover:bg-[#EAF1E6]"
+                        : "bg-[#1F3D2E] text-white hover:bg-[#294C3A]"
                       }`}
                   >
                     {room.active
@@ -753,9 +722,9 @@ function ReceptionistRoomsPage() {
                     onClick={() => handleDelete(room)}
                     title="Delete Room"
                     aria-label="Delete Room"
-                    className="rounded-lg border border-[#E6C7C1] p-2 text-[#914D43] transition hover:bg-[#FDF0ED]"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E6C7C1] bg-[#FDF6F5] text-[#A05249] transition hover:bg-[#FAE9E6] hover:text-[#873E36]"
                   >
-                    <Trash2 size={14} />
+                    <Trash2 size={15} />
                   </button>
                 </div>
               </div>
@@ -770,28 +739,28 @@ function ReceptionistRoomsPage() {
 
       {selectedRoom && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-4 backdrop-blur-[2px]"
           onClick={() =>
             setSelectedRoom(null)
           }
         >
           <div
-            className="w-full max-w-xl rounded-2xl bg-white shadow-xl"
+            className="w-full max-w-xl overflow-hidden rounded-2xl border border-[#DCE5D5] bg-white shadow-2xl"
             onClick={(event) =>
               event.stopPropagation()
             }
           >
-            <div className="flex items-start justify-between border-b border-[#EEE9DE] px-6 py-5">
+            <div className="flex items-start justify-between gap-4 border-b border-[#ECE6D8] bg-[#FAF8F2] px-6 py-5">
               <div>
-                <p className="text-xs font-medium uppercase tracking-[0.15em] text-[#6B7F4E]">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#71834F]">
                   Room Details
                 </p>
 
-                <h2 className="mt-2 text-xl font-semibold text-[#1F3D2E]">
+                <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#1F3D2E]">
                   {selectedRoom.name}
                 </h2>
 
-                <p className="mt-1 text-sm text-[#8A8174]">
+                <p className="mt-1 text-sm text-[#7A806F]">
                   Room{" "}
                   {selectedRoom.roomNumber}
                 </p>
@@ -802,15 +771,15 @@ function ReceptionistRoomsPage() {
                 onClick={() =>
                   setSelectedRoom(null)
                 }
-                className="rounded-lg p-2 text-[#7A806F] transition hover:bg-[#F4F0E7] hover:text-[#1F3D2E]"
+                className="rounded-xl p-2 text-[#7A806F] transition hover:bg-[#EFECE3] hover:text-[#1F3D2E]"
               >
                 <X size={19} />
               </button>
             </div>
 
             <div className="space-y-5 px-6 py-6">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="rounded-full bg-[#F1EBDD] px-3 py-1.5 text-xs font-medium text-[#8A6A3F]">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="rounded-full border border-[#E9DCC8] bg-[#F5EFE5] px-3 py-1.5 text-xs font-medium text-[#936B3D]">
                   {formatRoomType(
                     selectedRoom.type
                   )}
@@ -818,8 +787,8 @@ function ReceptionistRoomsPage() {
 
                 <span
                   className={`rounded-full px-3 py-1.5 text-xs font-medium ${selectedRoom.active
-                      ? "bg-[#E8F2E8] text-[#3F6B45]"
-                      : "bg-[#F1EDE7] text-[#81786C]"
+                      ? "border border-[#CFE4D9] bg-[#EAF3EF] text-[#34765E]"
+                      : "border border-[#E9DCC8] bg-[#F5EFE5] text-[#936B3D]"
                     }`}
                 >
                   {selectedRoom.active
@@ -829,8 +798,8 @@ function ReceptionistRoomsPage() {
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-xl bg-[#F8F6F0] px-4 py-3">
-                  <p className="text-xs text-[#8A8174]">
+                <div className="rounded-xl border border-[#D4E1CD] bg-[#EEF3EA]/70 px-4 py-3.5">
+                  <p className="text-xs font-medium text-[#53683D]">
                     Room Number
                   </p>
 
@@ -839,8 +808,8 @@ function ReceptionistRoomsPage() {
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-[#F8F6F0] px-4 py-3">
-                  <p className="text-xs text-[#8A8174]">
+                <div className="rounded-xl border border-[#D4E1CD] bg-[#EEF3EA]/70 px-4 py-3.5">
+                  <p className="text-xs font-medium text-[#53683D]">
                     Capacity
                   </p>
 
@@ -853,19 +822,19 @@ function ReceptionistRoomsPage() {
                 </div>
               </div>
 
-              <div>
-                <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#8A8174]">
+              <div className="rounded-xl border border-[#DCE5D5] bg-[#FAFBF8] px-4 py-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7A806F]">
                   Description
                 </p>
 
-                <p className="mt-2 text-sm leading-7 text-[#5F584F]">
+                <p className="mt-2 text-sm leading-7 text-[#4E574E]">
                   {selectedRoom.description ||
                     "No description available for this room."}
                 </p>
               </div>
             </div>
 
-            <div className="flex gap-3 border-t border-[#EEE9DE] px-6 py-4">
+            <div className="flex flex-wrap items-center gap-3 border-t border-[#ECE6D8] bg-[#FAF8F2] px-6 py-4">
               <button
                 type="button"
                 onClick={() =>
@@ -873,7 +842,7 @@ function ReceptionistRoomsPage() {
                     selectedRoom
                   )
                 }
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#DCC8A3] px-4 py-3 text-sm font-medium text-[#1F3D2E] transition hover:bg-[#F4F0E7]"
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#C7D7C2] bg-white px-4 py-3 text-sm font-medium text-[#1F3D2E] transition hover:border-[#9EB89B] hover:bg-[#F3F7F1]"
               >
                 <Edit size={16} />
                 Edit
@@ -886,7 +855,11 @@ function ReceptionistRoomsPage() {
                     selectedRoom
                   )
                 }
-                className="flex-1 rounded-xl border border-[#DCC8A3] px-4 py-3 text-sm font-medium text-[#53683D] transition hover:bg-[#EEF1E6]"
+                className={`flex-1 rounded-xl px-4 py-3 text-sm font-medium transition ${
+                  selectedRoom.active
+                    ? "border border-[#C7D7C2] bg-[#F4F7F2] text-[#37513D] hover:border-[#9EB89B] hover:bg-[#EAF1E6]"
+                    : "bg-[#1F3D2E] text-white hover:bg-[#294C3A]"
+                }`}
               >
                 {selectedRoom.active
                   ? "Mark Inactive"
@@ -902,7 +875,7 @@ function ReceptionistRoomsPage() {
                 }
                 title="Delete Room"
                 aria-label="Delete Room"
-                className="rounded-xl border border-[#E6C7C1] px-4 py-3 text-[#914D43] transition hover:bg-[#FDF0ED]"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E6C7C1] bg-[#FDF6F5] text-[#A05249] transition hover:bg-[#FAE9E6] hover:text-[#873E36]"
               >
                 <Trash2 size={17} />
               </button>
@@ -917,7 +890,7 @@ function ReceptionistRoomsPage() {
 
       {showForm && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/30 p-4"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-4 backdrop-blur-[2px]"
           onClick={closeForm}
         >
           <form
@@ -925,31 +898,37 @@ function ReceptionistRoomsPage() {
             onClick={(event) =>
               event.stopPropagation()
             }
-            className="w-full max-w-2xl rounded-2xl bg-white shadow-xl"
+            className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#DCE5D5] bg-white shadow-2xl"
           >
             {/* HEADER */}
 
-            <div className="flex items-start justify-between border-b border-[#EEE9DE] px-6 py-5">
-              <div>
-                <p className="text-xs font-medium uppercase tracking-[0.15em] text-[#6B7F4E]">
-                  Room Management
-                </p>
+            <div className="flex items-start justify-between gap-4 border-b border-[#ECE6D8] bg-[#FAF8F2] px-6 py-5">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#1F3D2E]">
+                  <BedDouble size={20} />
+                </div>
 
-                <h2 className="mt-2 text-xl font-semibold text-[#1F3D2E]">
-                  {editingRoom
-                    ? "Edit Room"
-                    : "Add Room"}
-                </h2>
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#71834F]">
+                    Room Management
+                  </p>
 
-                <p className="mt-1 text-sm text-[#8A8174]">
-                  Enter the room details below.
-                </p>
+                  <h2 className="mt-1 text-xl font-semibold text-[#1F3D2E]">
+                    {editingRoom
+                      ? "Edit Room"
+                      : "Add Room"}
+                  </h2>
+
+                  <p className="mt-0.5 text-xs text-[#7A806F]">
+                    Enter the room details below.
+                  </p>
+                </div>
               </div>
 
               <button
                 type="button"
                 onClick={closeForm}
-                className="rounded-lg p-2 text-[#7A806F] transition hover:bg-[#F4F0E7]"
+                className="rounded-xl p-2 text-[#7A806F] transition hover:bg-[#EFECE3] hover:text-[#1F3D2E]"
               >
                 <X size={19} />
               </button>
@@ -957,123 +936,134 @@ function ReceptionistRoomsPage() {
 
             {/* BODY */}
 
-            <div className="space-y-5 px-6 py-6">
-              <div className="grid gap-5 sm:grid-cols-2">
-                {/* ROOM NUMBER */}
-
-                <div>
-                  <label className="mb-2 block text-sm font-medium text-[#1F3D2E]">
-                    Room Number
-                  </label>
-
-                  <input
-                    type="text"
-                    value={form.roomNumber}
-                    onChange={(event) =>
-                      setForm({
-                        ...form,
-                        roomNumber:
-                          event.target.value,
-                      })
-                    }
-                    placeholder="e.g. R-101"
-                    className="w-full rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none focus:border-[#9AA88A] focus:ring-2 focus:ring-[#EEF1E6]"
-                  />
+            <div className="overflow-y-auto px-6 py-6">
+              <div>
+                <div className="mb-4">
+                  <h3 className="text-sm font-semibold text-[#1F3D2E]">
+                    Room Specifications
+                  </h3>
+                  <p className="mt-0.5 text-xs text-[#7A806F]">
+                    Configure room identifier, category, and patient capacity.
+                  </p>
                 </div>
 
-                {/* NAME */}
+                <div className="grid gap-5 sm:grid-cols-2">
+                  {/* ROOM NUMBER */}
 
-                <div>
-                  <label className="mb-2 block text-sm font-medium text-[#1F3D2E]">
-                    Room Name
-                  </label>
+                  <div>
+                    <label className="mb-2 block text-xs font-semibold text-[#374338]">
+                      Room Number
+                    </label>
 
-                  <input
-                    type="text"
-                    value={form.name}
-                    onChange={(event) =>
-                      setForm({
-                        ...form,
-                        name: event.target.value,
-                      })
-                    }
-                    placeholder="e.g. Panchakarma Room 1"
-                    className="w-full rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none focus:border-[#9AA88A] focus:ring-2 focus:ring-[#EEF1E6]"
-                  />
-                </div>
+                    <input
+                      type="text"
+                      value={form.roomNumber}
+                      onChange={(event) =>
+                        setForm({
+                          ...form,
+                          roomNumber:
+                            event.target.value,
+                        })
+                      }
+                      placeholder="e.g. R-101"
+                      className="w-full rounded-xl border border-[#DCD9CD] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#8E9588] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
+                    />
+                  </div>
 
-                {/* TYPE */}
+                  {/* NAME */}
 
-                <div>
-                  <label className="mb-2 block text-sm font-medium text-[#1F3D2E]">
-                    Room Type
-                  </label>
+                  <div>
+                    <label className="mb-2 block text-xs font-semibold text-[#374338]">
+                      Room Name
+                    </label>
 
-                  <select
-                    value={form.type}
-                    onChange={(event) =>
-                      setForm({
-                        ...form,
-                        type: event.target
-                          .value as RoomType,
-                      })
-                    }
-                    className="w-full rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none focus:border-[#9AA88A] focus:ring-2 focus:ring-[#EEF1E6]"
-                  >
-                    <option value="THERAPY_ROOM">
-                      Therapy Room
-                    </option>
+                    <input
+                      type="text"
+                      value={form.name}
+                      onChange={(event) =>
+                        setForm({
+                          ...form,
+                          name: event.target.value,
+                        })
+                      }
+                      placeholder="e.g. Panchakarma Room 1"
+                      className="w-full rounded-xl border border-[#DCD9CD] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#8E9588] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
+                    />
+                  </div>
 
-                    <option value="PANCHAKARMA_ROOM">
-                      Panchakarma Room
-                    </option>
+                  {/* TYPE */}
 
-                    <option value="CONSULTATION_ROOM">
-                      Consultation Room
-                    </option>
+                  <div>
+                    <label className="mb-2 block text-xs font-semibold text-[#374338]">
+                      Room Type
+                    </label>
 
-                    <option value="STEAM_ROOM">
-                      Steam Room
-                    </option>
+                    <select
+                      value={form.type}
+                      onChange={(event) =>
+                        setForm({
+                          ...form,
+                          type: event.target
+                            .value as RoomType,
+                        })
+                      }
+                      className="w-full rounded-xl border border-[#DCD9CD] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
+                    >
+                      <option value="THERAPY_ROOM">
+                        Therapy Room
+                      </option>
 
-                    <option value="SHIRODHARA_ROOM">
-                      Shirodhara Room
-                    </option>
+                      <option value="PANCHAKARMA_ROOM">
+                        Panchakarma Room
+                      </option>
 
-                    <option value="RECOVERY_ROOM">
-                      Recovery Room
-                    </option>
-                  </select>
-                </div>
+                      <option value="CONSULTATION_ROOM">
+                        Consultation Room
+                      </option>
 
-                {/* CAPACITY */}
+                      <option value="STEAM_ROOM">
+                        Steam Room
+                      </option>
 
-                <div>
-                  <label className="mb-2 block text-sm font-medium text-[#1F3D2E]">
-                    Capacity
-                  </label>
+                      <option value="SHIRODHARA_ROOM">
+                        Shirodhara Room
+                      </option>
 
-                  <input
-                    type="number"
-                    min="1"
-                    value={form.capacity}
-                    onChange={(event) =>
-                      setForm({
-                        ...form,
-                        capacity: Number(
-                          event.target.value
-                        ),
-                      })
-                    }
-                    className="w-full rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none focus:border-[#9AA88A] focus:ring-2 focus:ring-[#EEF1E6]"
-                  />
+                      <option value="RECOVERY_ROOM">
+                        Recovery Room
+                      </option>
+                    </select>
+                  </div>
+
+                  {/* CAPACITY */}
+
+                  <div>
+                    <label className="mb-2 block text-xs font-semibold text-[#374338]">
+                      Capacity
+                    </label>
+
+                    <input
+                      type="number"
+                      min="1"
+                      value={form.capacity}
+                      onChange={(event) =>
+                        setForm({
+                          ...form,
+                          capacity: Number(
+                            event.target.value
+                          ),
+                        })
+                      }
+                      className="w-full rounded-xl border border-[#DCD9CD] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
+                    />
+                  </div>
                 </div>
               </div>
 
               {/* DESCRIPTION */}
 
-              <div>
-                <label className="mb-2 block text-sm font-medium text-[#1F3D2E]">
+              <div className="mt-6 border-t border-[#ECEFE6] pt-6">
+                <label className="mb-2 block text-xs font-semibold text-[#374338]">
                   Description
                 </label>
 
@@ -1088,47 +1078,49 @@ function ReceptionistRoomsPage() {
                     })
                   }
                   placeholder="Describe the room..."
-                  className="w-full resize-none rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none focus:border-[#9AA88A] focus:ring-2 focus:ring-[#EEF1E6]"
+                  className="w-full resize-none rounded-xl border border-[#DCD9CD] bg-[#FCFBF8] px-4 py-3 text-sm leading-6 text-[#1F3D2E] outline-none transition placeholder:text-[#8E9588] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
                 />
               </div>
 
               {/* ACTIVE */}
 
-              <label className="flex cursor-pointer items-center gap-3 rounded-xl bg-[#F8F6F0] px-4 py-3">
-                <input
-                  type="checkbox"
-                  checked={form.active}
-                  onChange={(event) =>
-                    setForm({
-                      ...form,
-                      active:
-                        event.target.checked,
-                    })
-                  }
-                  className="h-4 w-4 accent-[#1F3D2E]"
-                />
+              <div className="mt-6 border-t border-[#ECEFE6] pt-6">
+                <label className="flex cursor-pointer items-center gap-3.5 rounded-xl border border-[#CFE4D9] bg-[#EAF3EF]/75 px-4 py-3.5">
+                  <input
+                    type="checkbox"
+                    checked={form.active}
+                    onChange={(event) =>
+                      setForm({
+                        ...form,
+                        active:
+                          event.target.checked,
+                      })
+                    }
+                    className="h-4 w-4 accent-[#1F3D2E]"
+                  />
 
-                <div>
-                  <p className="text-sm font-medium text-[#1F3D2E]">
-                    Active Room
-                  </p>
+                  <div>
+                    <p className="text-sm font-semibold text-[#1F3D2E]">
+                      Active Room
+                    </p>
 
-                  <p className="text-xs text-[#8A8174]">
-                    This room can be used for
-                    scheduling.
-                  </p>
-                </div>
-              </label>
+                    <p className="text-xs text-[#4A7565]">
+                      This room can be used for
+                      scheduling.
+                    </p>
+                  </div>
+                </label>
+              </div>
             </div>
 
             {/* FOOTER */}
 
-            <div className="flex justify-end gap-3 border-t border-[#EEE9DE] px-6 py-4">
+            <div className="flex justify-end gap-3 border-t border-[#ECE6D8] bg-[#FAF8F2] px-6 py-4">
               <button
                 type="button"
                 onClick={closeForm}
                 disabled={saving}
-                className="rounded-xl border border-[#DCC8A3] px-5 py-3 text-sm font-medium text-[#6A6258] transition hover:bg-[#F4F0E7] disabled:opacity-50"
+                className="rounded-xl border border-[#D4DCCE] bg-white px-5 py-2.5 text-sm font-medium text-[#374338] transition hover:border-[#B6C5B0] hover:bg-[#F5F7F2] disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -1136,7 +1128,7 @@ function ReceptionistRoomsPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="flex items-center gap-2 rounded-xl bg-[#1F3D2E] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#6B7F4E] disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex items-center gap-2 rounded-xl bg-[#1F3D2E] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#294C3A] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {saving && (
                   <RefreshCw
@@ -1153,6 +1145,7 @@ function ReceptionistRoomsPage() {
           </form>
         </div>
       )}
+      </div>
     </div>
   );
 }

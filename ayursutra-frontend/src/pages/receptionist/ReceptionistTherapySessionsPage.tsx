@@ -32,7 +32,7 @@ function ReceptionistTherapySessionsPage() {
   const [rooms, setRooms] = useState<RoomResponse[]>([]);
 
   const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
+  const [, setRefreshing] = useState(false);
   const [error, setError] = useState("");
 
   const [search, setSearch] = useState("");
@@ -441,44 +441,27 @@ function ReceptionistTherapySessionsPage() {
     statusFilter !== "ALL";
 
   return (
-    <div className="min-h-screen bg-[#F8F6F0] p-5 md:p-7">
+    <div className="min-h-screen bg-[#F8F6F0] p-6 md:p-8">
+      <div className="mx-auto max-w-7xl">
       {/* =====================================================
           HEADER
       ===================================================== */}
 
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-[#6B7F4E]">
-            AyurSutra
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#71834F]">
+            SESSION MANAGEMENT
           </p>
 
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#1F3D2E]">
+          <h1 className="mt-1.5 text-3xl font-semibold tracking-tight text-[#1F3D2E]">
             Therapy Sessions
           </h1>
 
-          <p className="mt-2 max-w-2xl text-sm text-[#6A6258] md:text-base">
+          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#6A6258] md:text-base">
             Monitor scheduled therapies, patient appointments,
             therapists and treatment rooms.
           </p>
         </div>
-
-        <button
-          type="button"
-          onClick={() => loadSessions(true)}
-          disabled={loading || refreshing}
-          title="Refresh"
-          aria-label="Refresh"
-          className="flex w-fit items-center justify-center rounded-xl border border-[#DCC8A3] bg-white p-3 text-[#1F3D2E] transition hover:bg-[#F4F0E7] disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          <RefreshCw
-            size={18}
-            className={
-              refreshing
-                ? "animate-spin"
-                : ""
-            }
-          />
-        </button>
       </div>
 
       {/* =====================================================
@@ -486,7 +469,7 @@ function ReceptionistTherapySessionsPage() {
       ===================================================== */}
 
       {error && (
-        <div className="mt-6 rounded-xl border border-[#E6C7C1] bg-[#FDF0ED] px-4 py-3 text-sm text-[#914D43]">
+        <div className="mt-6 rounded-2xl border border-[#E6C7C1] bg-[#FDF0ED] px-5 py-3.5 text-sm font-medium text-[#914D43]">
           {error}
         </div>
       )}
@@ -495,95 +478,83 @@ function ReceptionistTherapySessionsPage() {
           SUMMARY
       ===================================================== */}
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-xl border border-[#E8E2D5] bg-white p-4 shadow-sm transition hover:shadow-md">
-          <div className="flex items-center justify-between">
+      <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="h-full rounded-2xl border border-[#D5E1F0] bg-[#EEF3FA] p-6 shadow-sm transition duration-200 hover:border-[#C2D4EB] hover:bg-[#E7EFF9] hover:shadow-md">
+          <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm text-[#7A806F]">
+              <p className="text-sm font-medium text-[#365F91]">
                 Today's Sessions
               </p>
 
-              <p className="mt-2 text-2xl font-semibold text-[#1F3D2E]">
+              <p className="mt-2.5 text-3xl font-semibold tracking-tight text-[#365F91]">
                 {loading
                   ? "—"
                   : todaySessions.length}
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#EEF1E6] p-3">
-              <CalendarDays
-                size={20}
-                className="text-[#53683D]"
-              />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DCE8F5] text-[#365F91]">
+              <CalendarDays size={20} />
             </div>
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#E8E2D5] bg-white p-4 shadow-sm transition hover:shadow-md">
-          <div className="flex items-center justify-between">
+        <div className="h-full rounded-2xl border border-[#CFE4D9] bg-[#EAF3EF] p-6 shadow-sm transition duration-200 hover:border-[#BCD9CB] hover:bg-[#E2EFE9] hover:shadow-md">
+          <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm text-[#7A806F]">
+              <p className="text-sm font-medium text-[#34765E]">
                 Active Sessions
               </p>
 
-              <p className="mt-2 text-2xl font-semibold text-[#1F3D2E]">
+              <p className="mt-2.5 text-3xl font-semibold tracking-tight text-[#34765E]">
                 {loading
                   ? "—"
                   : activeCount}
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#EEF1E6] p-3">
-              <Clock3
-                size={20}
-                className="text-[#53683D]"
-              />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DCECE3] text-[#34765E]">
+              <Clock3 size={20} />
             </div>
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#E8E2D5] bg-white p-4 shadow-sm transition hover:shadow-md">
-          <div className="flex items-center justify-between">
+        <div className="h-full rounded-2xl border border-[#DED6ED] bg-[#F0EDF7] p-6 shadow-sm transition duration-200 hover:border-[#CFC4E4] hover:bg-[#EAE5F5] hover:shadow-md">
+          <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm text-[#7A806F]">
+              <p className="text-sm font-medium text-[#76649A]">
                 Completed
               </p>
 
-              <p className="mt-2 text-2xl font-semibold text-[#1F3D2E]">
+              <p className="mt-2.5 text-3xl font-semibold tracking-tight text-[#76649A]">
                 {loading
                   ? "—"
                   : completedCount}
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#EEF1E6] p-3">
-              <CheckCircle2
-                size={20}
-                className="text-[#53683D]"
-              />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E5DFF0] text-[#76649A]">
+              <CheckCircle2 size={20} />
             </div>
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#E8E2D5] bg-white p-4 shadow-sm transition hover:shadow-md">
-          <div className="flex items-center justify-between">
+        <div className="h-full rounded-2xl border border-[#E9DCC8] bg-[#F5EFE5] p-6 shadow-sm transition duration-200 hover:border-[#DEC9AA] hover:bg-[#EFE7DA] hover:shadow-md">
+          <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm text-[#7A806F]">
+              <p className="text-sm font-medium text-[#936B43]">
                 Cancelled / Skipped
               </p>
 
-              <p className="mt-2 text-2xl font-semibold text-[#1F3D2E]">
+              <p className="mt-2.5 text-3xl font-semibold tracking-tight text-[#936B43]">
                 {loading
                   ? "—"
                   : cancelledCount}
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#F1EBDD] p-3">
-              <X
-                size={20}
-                className="text-[#8A6A3F]"
-              />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EDE1CF] text-[#936B43]">
+              <X size={20} />
             </div>
           </div>
         </div>
@@ -593,14 +564,14 @@ function ReceptionistTherapySessionsPage() {
           FILTERS
       ===================================================== */}
 
-      <div className="mt-5 rounded-xl border border-[#E8E2D5] bg-white p-4 shadow-sm">
-        <div className="flex flex-col gap-4 xl:flex-row">
+      <div className="mt-7 rounded-2xl border border-[#C8DCCB] bg-white p-5 shadow-sm">
+        <div className="flex flex-col gap-3.5 xl:flex-row xl:items-center">
           {/* SEARCH */}
 
           <div className="relative flex-1">
             <Search
               size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8A8174]"
+              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#71834F]"
             />
 
             <input
@@ -610,7 +581,7 @@ function ReceptionistTherapySessionsPage() {
                 setSearch(event.target.value)
               }
               placeholder="Search patient, therapy, therapist or room..."
-              className="w-full rounded-xl border border-[#DED8CB] bg-[#FCFBF8] py-3 pl-11 pr-4 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#A39B8E] focus:border-[#9AA88A] focus:ring-2 focus:ring-[#EEF1E6]"
+              className="h-12 w-full rounded-xl border border-[#DED8CB] bg-[#FCFBF8] pl-11 pr-4 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#8E9588] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
             />
           </div>
 
@@ -622,7 +593,7 @@ function ReceptionistTherapySessionsPage() {
             onChange={(event) =>
               setDateFilter(event.target.value)
             }
-            className="rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none focus:border-[#9AA88A] focus:ring-2 focus:ring-[#EEF1E6]"
+            className="h-12 rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 text-sm text-[#1F3D2E] outline-none transition focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
           />
 
           {/* STATUS */}
@@ -632,7 +603,7 @@ function ReceptionistTherapySessionsPage() {
             onChange={(event) =>
               setStatusFilter(event.target.value)
             }
-            className="rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none focus:border-[#9AA88A] focus:ring-2 focus:ring-[#EEF1E6]"
+            className="h-12 rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 text-sm text-[#1F3D2E] outline-none transition focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
           >
             <option value="ALL">
               All Status
@@ -667,7 +638,7 @@ function ReceptionistTherapySessionsPage() {
             <button
               type="button"
               onClick={clearFilters}
-              className="flex items-center justify-center gap-2 rounded-xl border border-[#DED8CB] px-4 py-3 text-sm font-medium text-[#6A6258] transition hover:bg-[#F4F0E7]"
+              className="inline-flex h-12 items-center justify-center gap-1.5 rounded-xl border border-[#DCE5D5] bg-[#F7F6F0] px-4 text-sm font-medium text-[#5F6F5C] transition hover:border-[#C5D2BD] hover:bg-[#EEF3EA] hover:text-[#1F3D2E]"
             >
               <X size={16} />
               Clear
@@ -680,30 +651,31 @@ function ReceptionistTherapySessionsPage() {
           SESSION TABLE
       ===================================================== */}
 
-      <div className="mt-5 overflow-hidden rounded-xl border border-[#E8E2D5] bg-white shadow-sm">
+      <div className="mt-7 overflow-hidden rounded-2xl border border-[#DCE5D5] bg-white shadow-sm">
         {loading ? (
-          <div className="px-6 py-12 text-center">
-            <RefreshCw
-              size={24}
-              className="mx-auto animate-spin text-[#6B7F4E]"
-            />
+          <div className="px-6 py-16 text-center">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF3EA]">
+              <RefreshCw
+                size={22}
+                className="animate-spin text-[#4F6B43]"
+              />
+            </div>
 
-            <p className="mt-4 text-sm text-[#7A806F]">
+            <p className="mt-4 text-sm font-medium text-[#5F6F5C]">
               Loading therapy sessions...
             </p>
           </div>
         ) : filteredSessions.length === 0 ? (
-          <div className="px-6 py-12 text-center">
-            <CalendarDays
-              size={30}
-              className="mx-auto text-[#9AA08D]"
-            />
+          <div className="px-6 py-16 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EEF3EA] text-[#53683D]">
+              <CalendarDays size={24} />
+            </div>
 
             <h2 className="mt-4 text-base font-semibold text-[#1F3D2E]">
               No therapy sessions found
             </h2>
 
-            <p className="mt-1 text-sm text-[#8A8174]">
+            <p className="mt-1.5 text-sm text-[#7A806F]">
               Try changing your search or filters.
             </p>
 
@@ -711,7 +683,7 @@ function ReceptionistTherapySessionsPage() {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="mt-4 rounded-xl bg-[#1F3D2E] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#6B7F4E]"
+                className="mt-5 rounded-xl bg-[#1F3D2E] px-5 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-[#294C3A]"
               >
                 Clear Filters
               </button>
@@ -724,32 +696,32 @@ function ReceptionistTherapySessionsPage() {
             <div className="hidden overflow-x-auto lg:block">
               <table className="w-full min-w-[1050px]">
                 <thead>
-                  <tr className="border-b border-[#EEE9DE] bg-[#FCFBF8] text-left">
-                    <th className="px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8A8174]">
+                  <tr className="border-b border-[#ECE6D8] bg-[#FCFBF8] text-left">
+                    <th className="px-5 py-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7A806F]">
                       Therapy
                     </th>
 
-                    <th className="px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8A8174]">
+                    <th className="px-5 py-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7A806F]">
                       Patient
                     </th>
 
-                    <th className="px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8A8174]">
+                    <th className="px-5 py-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7A806F]">
                       Therapist
                     </th>
 
-                    <th className="px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8A8174]">
+                    <th className="px-5 py-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7A806F]">
                       Room
                     </th>
 
-                    <th className="px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8A8174]">
+                    <th className="px-5 py-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7A806F]">
                       Date & Time
                     </th>
 
-                    <th className="px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8A8174]">
+                    <th className="px-5 py-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7A806F]">
                       Status
                     </th>
 
-                    <th className="px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8A8174]">
+                    <th className="px-5 py-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7A806F]">
                       Action
                     </th>
                   </tr>
@@ -760,17 +732,17 @@ function ReceptionistTherapySessionsPage() {
                     (session) => (
                       <tr
                         key={session.id}
-                        className="border-b border-[#F0ECE3] last:border-b-0 hover:bg-[#FCFBF8]"
+                        className="border-b border-[#ECEFE6] transition last:border-b-0 hover:bg-[#F4F8F2]"
                       >
                         {/* THERAPY */}
 
-                        <td className="px-4 py-3">
+                        <td className="px-5 py-4 align-middle">
                           <div>
-                            <p className="font-semibold text-[#1F3D2E]">
+                            <p className="text-sm font-semibold text-[#1F3D2E]">
                               {session.therapyName}
                             </p>
 
-                            <p className="mt-1 text-xs text-[#8A8174]">
+                            <p className="mt-1 text-xs text-[#7A806F]">
                               Day{" "}
                               {
                                 session.dayNumber
@@ -785,14 +757,14 @@ function ReceptionistTherapySessionsPage() {
 
                         {/* PATIENT */}
 
-                        <td className="px-4 py-3">
-                          <div className="flex items-center gap-2">
+                        <td className="px-5 py-4 align-middle">
+                          <div className="flex items-center gap-2.5">
                             <UserRound
                               size={16}
-                              className="text-[#6B7F4E]"
+                              className="shrink-0 text-[#4F6B43]"
                             />
 
-                            <span className="text-sm text-[#5F584F]">
+                            <span className="text-sm font-medium text-[#2F4A3B]">
                               {getPatientName(
                                 session.patientId
                               )}
@@ -802,8 +774,8 @@ function ReceptionistTherapySessionsPage() {
 
                         {/* THERAPIST */}
 
-                        <td className="px-4 py-3">
-                          <span className="text-sm text-[#5F584F]">
+                        <td className="px-5 py-4 align-middle">
+                          <span className="text-sm text-[#4E574E]">
                             {getTherapistName(
                               session.therapistId
                             )}
@@ -812,14 +784,14 @@ function ReceptionistTherapySessionsPage() {
 
                         {/* ROOM */}
 
-                        <td className="px-4 py-3">
-                          <div className="flex items-center gap-2">
+                        <td className="px-5 py-4 align-middle">
+                          <div className="flex items-center gap-2.5">
                             <BedDouble
                               size={16}
-                              className="text-[#8A6A3F]"
+                              className="shrink-0 text-[#A46A4C]"
                             />
 
-                            <span className="text-sm text-[#5F584F]">
+                            <span className="text-sm text-[#4E574E]">
                               {getRoomName(
                                 session.roomId
                               )}
@@ -829,14 +801,14 @@ function ReceptionistTherapySessionsPage() {
 
                         {/* DATE / TIME */}
 
-                        <td className="px-4 py-3">
+                        <td className="px-5 py-4 align-middle">
                           <p className="text-sm font-medium text-[#1F3D2E]">
                             {formatDate(
                               session.sessionDate
                             )}
                           </p>
 
-                          <p className="mt-1 text-xs text-[#8A8174]">
+                          <p className="mt-1 text-xs text-[#7A806F]">
                             {formatTime(
                               session.startTime
                             )}
@@ -851,7 +823,7 @@ function ReceptionistTherapySessionsPage() {
 
                         {/* STATUS */}
 
-                        <td className="px-4 py-3">
+                        <td className="px-5 py-4 align-middle">
                           <select
                             value={
                               session.status
@@ -869,9 +841,9 @@ function ReceptionistTherapySessionsPage() {
                                   .value as TherapySession["status"]
                               )
                             }
-                            className={`rounded-full border-0 px-3 py-1.5 text-xs font-medium outline-none ${getStatusClass(
+                            className={`cursor-pointer rounded-full border-0 px-3 py-1.5 text-xs font-medium outline-none transition ${getStatusClass(
                               session.status
-                            )} disabled:opacity-60`}
+                            )} disabled:cursor-not-allowed disabled:opacity-60`}
                           >
                             <option value="PLANNED">
                               Planned
@@ -901,7 +873,7 @@ function ReceptionistTherapySessionsPage() {
 
                         {/* ACTION */}
 
-                        <td className="px-4 py-3">
+                        <td className="px-5 py-4 align-middle">
                           <button
                             type="button"
                             onClick={() =>
@@ -909,7 +881,7 @@ function ReceptionistTherapySessionsPage() {
                                 session
                               )
                             }
-                            className="inline-flex items-center rounded-lg border border-[#DCC8A3] bg-white px-3 py-1.5 text-xs font-medium text-[#53683D] transition hover:bg-[#EEF1E6] hover:text-[#1F3D2E]"
+                            className="inline-flex items-center rounded-md border border-[#C8DCCB] bg-white px-2 py-1 text-[10px] font-medium text-[#53683D] transition hover:bg-[#EEF1E6] hover:text-[#1F3D2E]"
                           >
                             View details →
                           </button>
@@ -923,20 +895,20 @@ function ReceptionistTherapySessionsPage() {
 
             {/* MOBILE / TABLET CARDS */}
 
-            <div className="grid gap-3 p-3 lg:hidden">
+            <div className="grid gap-4 p-4 lg:hidden">
               {filteredSessions.map(
                 (session) => (
                   <div
                     key={session.id}
-                    className="rounded-xl border border-[#ECE7DB] bg-white p-4 shadow-sm transition hover:border-[#DCC8A3] hover:shadow-md"
+                    className="rounded-2xl border border-[#C8DCCB] bg-white p-5 shadow-xs transition duration-200 hover:border-[#8EAF95] hover:shadow-sm"
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <p className="font-semibold text-[#1F3D2E]">
+                      <div className="min-w-0">
+                        <p className="text-base font-semibold text-[#1F3D2E]">
                           {session.therapyName}
                         </p>
 
-                        <p className="mt-1 text-xs text-[#8A8174]">
+                        <p className="mt-1 text-xs text-[#7A806F]">
                           Day{" "}
                           {session.dayNumber}{" "}
                           · Session{" "}
@@ -963,9 +935,9 @@ function ReceptionistTherapySessionsPage() {
                               .value as TherapySession["status"]
                           )
                         }
-                        className={`rounded-full border-0 px-3 py-1.5 text-xs font-medium outline-none ${getStatusClass(
+                        className={`shrink-0 cursor-pointer rounded-full border-0 px-3 py-1.5 text-xs font-medium outline-none ${getStatusClass(
                           session.status
-                        )}`}
+                        )} disabled:opacity-60`}
                       >
                         <option value="PLANNED">
                           Planned
@@ -993,19 +965,18 @@ function ReceptionistTherapySessionsPage() {
                       </select>
                     </div>
 
-                    <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-                      <div className="flex items-center gap-2">
-                        <UserRound
-                          size={16}
-                          className="text-[#6B7F4E]"
-                        />
+                    <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                      <div className="flex items-center gap-3 rounded-xl border border-[#ECEFE6] bg-[#FAFBF8] px-3.5 py-2.5">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EAF3EF] text-[#34765E]">
+                          <UserRound size={16} />
+                        </div>
 
-                        <div>
-                          <p className="text-[11px] text-[#8A8174]">
+                        <div className="min-w-0">
+                          <p className="text-[11px] font-medium text-[#7A806F]">
                             Patient
                           </p>
 
-                          <p className="text-sm text-[#5F584F]">
+                          <p className="truncate text-sm font-medium text-[#1F3D2E]">
                             {getPatientName(
                               session.patientId
                             )}
@@ -1013,18 +984,17 @@ function ReceptionistTherapySessionsPage() {
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2">
-                        <BedDouble
-                          size={16}
-                          className="text-[#8A6A3F]"
-                        />
+                      <div className="flex items-center gap-3 rounded-xl border border-[#ECEFE6] bg-[#FAFBF8] px-3.5 py-2.5">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F5EFE5] text-[#936B43]">
+                          <BedDouble size={16} />
+                        </div>
 
-                        <div>
-                          <p className="text-[11px] text-[#8A8174]">
+                        <div className="min-w-0">
+                          <p className="text-[11px] font-medium text-[#7A806F]">
                             Room
                           </p>
 
-                          <p className="text-sm text-[#5F584F]">
+                          <p className="truncate text-sm font-medium text-[#1F3D2E]">
                             {getRoomName(
                               session.roomId
                             )}
@@ -1033,15 +1003,15 @@ function ReceptionistTherapySessionsPage() {
                       </div>
                     </div>
 
-                    <div className="mt-3 flex items-center justify-between border-t border-[#EEE9DE] pt-3">
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#ECEFE6] pt-4">
                       <div>
-                        <p className="text-xs font-medium text-[#1F3D2E]">
+                        <p className="text-xs font-semibold text-[#1F3D2E]">
                           {formatDate(
                             session.sessionDate
                           )}
                         </p>
 
-                        <p className="mt-1 text-xs text-[#8A8174]">
+                        <p className="mt-0.5 text-xs text-[#7A806F]">
                           {formatTime(
                             session.startTime
                           )}
@@ -1061,7 +1031,7 @@ function ReceptionistTherapySessionsPage() {
                             session
                           )
                         }
-                        className="inline-flex items-center rounded-lg border border-[#DCC8A3] bg-white px-3 py-1.5 text-xs font-medium text-[#53683D] transition hover:bg-[#EEF1E6]"
+                        className="inline-flex items-center rounded-md border border-[#C8DCCB] bg-white px-2 py-1 text-[10px] font-medium text-[#53683D] transition hover:bg-[#EEF1E6] hover:text-[#1F3D2E]"
                       >
                         View details →
                       </button>
@@ -1080,24 +1050,24 @@ function ReceptionistTherapySessionsPage() {
 
       {selectedSession && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-[2px]"
           onClick={() =>
             setSelectedSession(null)
           }
         >
           <div
-            className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+            className="w-full max-w-2xl overflow-hidden rounded-2xl border border-[#DCE5D5] bg-white shadow-2xl"
             onClick={(event) =>
               event.stopPropagation()
             }
           >
-            <div className="flex items-start justify-between border-b border-[#EEE9DE] bg-[#FCFBF8] px-6 py-4">
+            <div className="flex items-start justify-between gap-4 border-b border-[#ECE6D8] bg-[#FAF8F2] px-6 py-5">
               <div>
-                <p className="text-xs font-medium uppercase tracking-[0.15em] text-[#6B7F4E]">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#71834F]">
                   Session Details
                 </p>
 
-                <h2 className="mt-2 text-xl font-semibold text-[#1F3D2E]">
+                <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#1F3D2E]">
                   {
                     selectedSession.therapyName
                   }
@@ -1109,14 +1079,14 @@ function ReceptionistTherapySessionsPage() {
                 onClick={() =>
                   setSelectedSession(null)
                 }
-                className="rounded-lg p-2 text-[#7A806F] transition hover:bg-[#F4F0E7] hover:text-[#1F3D2E]"
+                className="rounded-xl p-2 text-[#7A806F] transition hover:bg-[#EFECE3] hover:text-[#1F3D2E]"
               >
                 <X size={19} />
               </button>
             </div>
 
-            <div className="max-h-[70vh] space-y-4 overflow-y-auto px-6 py-5">
-              <div className="flex flex-wrap items-center gap-3">
+            <div className="max-h-[70vh] space-y-5 overflow-y-auto px-6 py-6">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <span
                   className={`rounded-full px-3 py-1.5 text-xs font-medium ${getStatusClass(
                     selectedSession.status
@@ -1127,14 +1097,14 @@ function ReceptionistTherapySessionsPage() {
                   )}
                 </span>
 
-                <span className="rounded-full bg-[#F1EBDD] px-3 py-1.5 text-xs font-medium text-[#8A6A3F]">
+                <span className="rounded-full border border-[#E9DCC8] bg-[#F5EFE5] px-3 py-1.5 text-xs font-medium text-[#936B43]">
                   Day{" "}
                   {
                     selectedSession.dayNumber
                   }
                 </span>
 
-                <span className="rounded-full bg-[#EEF1E6] px-3 py-1.5 text-xs font-medium text-[#53683D]">
+                <span className="rounded-full border border-[#CFE4D9] bg-[#EAF3EF] px-3 py-1.5 text-xs font-medium text-[#34765E]">
                   Session{" "}
                   {
                     selectedSession.sequenceOrder
@@ -1142,9 +1112,9 @@ function ReceptionistTherapySessionsPage() {
                 </span>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-[#EEE9DE] bg-[#FCFBF8] px-4 py-3">
-                  <p className="text-xs text-[#8A8174]">
+              <div className="grid gap-3.5 sm:grid-cols-2">
+                <div className="rounded-xl border border-[#D5E1F0] bg-[#EEF3FA] px-4 py-3.5">
+                  <p className="text-xs font-medium text-[#4E6D94]">
                     Patient
                   </p>
 
@@ -1155,8 +1125,8 @@ function ReceptionistTherapySessionsPage() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#EEE9DE] bg-[#FCFBF8] px-4 py-3">
-                  <p className="text-xs text-[#8A8174]">
+                <div className="rounded-xl border border-[#CFE4D9] bg-[#EAF3EF] px-4 py-3.5">
+                  <p className="text-xs font-medium text-[#4A7565]">
                     Therapist
                   </p>
 
@@ -1167,8 +1137,8 @@ function ReceptionistTherapySessionsPage() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#EEE9DE] bg-[#FCFBF8] px-4 py-3">
-                  <p className="text-xs text-[#8A8174]">
+                <div className="rounded-xl border border-[#E9DCC8] bg-[#F5EFE5] px-4 py-3.5">
+                  <p className="text-xs font-medium text-[#7E613E]">
                     Room
                   </p>
 
@@ -1179,8 +1149,8 @@ function ReceptionistTherapySessionsPage() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#EEE9DE] bg-[#FCFBF8] px-4 py-3">
-                  <p className="text-xs text-[#8A8174]">
+                <div className="rounded-xl border border-[#DED6ED] bg-[#F0EDF7] px-4 py-3.5">
+                  <p className="text-xs font-medium text-[#6E6089]">
                     Date
                   </p>
 
@@ -1192,19 +1162,18 @@ function ReceptionistTherapySessionsPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[#EEE9DE] px-4 py-4">
-                <div className="flex items-center gap-2">
-                  <Clock3
-                    size={17}
-                    className="text-[#6B7F4E]"
-                  />
+              <div className="rounded-xl border border-[#C8DCCB] bg-[#F8FAF6] px-4 py-4">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EAF3EF] text-[#34765E]">
+                    <Clock3 size={17} />
+                  </div>
 
-                  <p className="text-sm font-medium text-[#1F3D2E]">
+                  <p className="text-sm font-semibold text-[#1F3D2E]">
                     Session Timing
                   </p>
                 </div>
 
-                <p className="mt-2 text-sm text-[#6A6258]">
+                <p className="mt-3 text-sm font-medium text-[#374B3E]">
                   {formatTime(
                     selectedSession.startTime
                   )}
@@ -1216,7 +1185,7 @@ function ReceptionistTherapySessionsPage() {
                     : ""}
                 </p>
 
-                <p className="mt-1 text-xs text-[#8A8174]">
+                <p className="mt-1 text-xs text-[#6A756B]">
                   Planned duration:{" "}
                   {
                     selectedSession.plannedDurationMinutes
@@ -1226,7 +1195,7 @@ function ReceptionistTherapySessionsPage() {
 
                 {selectedSession.actualDurationMinutes !==
                   null && (
-                  <p className="mt-1 text-xs text-[#8A8174]">
+                  <p className="mt-1 text-xs text-[#6A756B]">
                     Actual duration:{" "}
                     {
                       selectedSession.actualDurationMinutes
@@ -1237,25 +1206,25 @@ function ReceptionistTherapySessionsPage() {
               </div>
 
               {selectedSession.notes && (
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#8A8174]">
+                <div className="rounded-xl border border-[#E5DEC9] bg-[#FAF8F2] px-4 py-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7A806F]">
                     Notes
                   </p>
 
-                  <p className="mt-2 text-sm leading-6 text-[#5F584F]">
+                  <p className="mt-2 text-sm leading-6 text-[#4E574E]">
                     {selectedSession.notes}
                   </p>
                 </div>
               )}
             </div>
 
-            <div className="border-t border-[#EEE9DE] bg-[#FCFBF8] px-6 py-4">
+            <div className="border-t border-[#ECE6D8] bg-[#FAF8F2] px-6 py-4">
               <button
                 type="button"
                 onClick={() =>
                   setSelectedSession(null)
                 }
-                className="w-full rounded-xl bg-[#1F3D2E] px-4 py-3 text-sm font-medium text-white transition hover:bg-[#6B7F4E]"
+                className="w-full rounded-xl bg-[#1F3D2E] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#294C3A]"
               >
                 Close
               </button>
@@ -1263,6 +1232,7 @@ function ReceptionistTherapySessionsPage() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

@@ -14,8 +14,10 @@ import {
     getReceptionistTherapists,
     getReceptionistActiveRooms,
     getReceptionistTherapyPlans,
+    getReceptionistSessionsByPlan,
     scheduleTherapy,
     generateMultiDaySchedule,
+    type TherapySession,
 } from "../../services/receptionist/receptionistService";
 
 import type {
@@ -51,8 +53,11 @@ function ReceptionistSchedulerPage() {
     const [selectedPlanId, setSelectedPlanId] =
         useState("");
 
-    const [selectedTherapyId, setSelectedTherapyId] =
+    const [selectedTherapyKey, setSelectedTherapyKey] =
         useState("");
+
+    const [existingPlanSessions, setExistingPlanSessions] =
+        useState<TherapySession[]>([]);
 
     const [sessionDate, setSessionDate] =
         useState(getTodayDate());
@@ -88,6 +93,7 @@ function ReceptionistSchedulerPage() {
         useState<"single" | "multi">("single");
 
     const [error, setError] = useState("");
+    const [errorTitle, setErrorTitle] = useState("");
     const [successMessage, setSuccessMessage] = useState("");
 
     // =====================================================
@@ -153,6 +159,71 @@ function ReceptionistSchedulerPage() {
         };
     }, []);
 
+    const clearFeedback = () => {
+        setError("");
+        setErrorTitle("");
+        setSuccessMessage("");
+    };
+
+    const parseTimeToMinutes = (time?: string | null): number | null => {
+        if (!time || !time.includes(":")) return null;
+        const [hStr, mStr] = time.split(":");
+        const hours = Number(hStr);
+        const mins = Number(mStr);
+        if (Number.isNaN(hours) || Number.isNaN(mins)) return null;
+        return hours * 60 + mins;
+    };
+
+    const formatMinutesToTime = (totalMinutes: number): string => {
+        const clamped = Math.max(0, Math.min(totalMinutes, 23 * 60 + 45));
+        const hours = String(Math.floor(clamped / 60)).padStart(2, "0");
+        const mins = String(clamped % 60).padStart(2, "0");
+        return `${hours}:${mins}`;
+    };
+
+    const formatSchedulerError = (err: any, fallback: string) => {
+        const code = err?.response?.data?.data?.errorCode as string | undefined;
+        const status = err?.response?.status as number | undefined;
+        const msg = err?.response?.data?.message || fallback;
+        const titleMap: Record<string, string> = {
+            CLINICAL_DEPENDENCY_VIOLATION: "Clinical Dependency Error",
+            MISSING_THERAPIST_SPECIALIZATION: "Missing Therapist Specialization",
+            THERAPIST_UNAVAILABLE: "Therapist Unavailable",
+            ROOM_UNAVAILABLE: "Room Conflict / Unavailable",
+            PATIENT_TIME_CONFLICT: "Patient Time Conflict",
+            DUPLICATE_SESSION: "Duplicate Session Blocked",
+            INVALID_SEQUENCE: "Invalid Schedule Sequence",
+            SCHEDULER_BUSY: "Scheduler Busy — Please Retry",
+            TRANSACTIONS_UNAVAILABLE: "Scheduling Service Unavailable",
+            TRANSACTION_FAILED: "Scheduling Transaction Failed",
+        };
+        if (code && titleMap[code]) {
+            setErrorTitle(titleMap[code]);
+        } else if (status === 409) {
+            setErrorTitle("Scheduler Busy — Please Retry");
+        } else {
+            setErrorTitle("Scheduling Validation Error");
+        }
+        setError(msg);
+    };
+
+    const loadPlanSessions = async (planId: string) => {
+        if (!planId) {
+            setExistingPlanSessions([]);
+            return;
+        }
+        try {
+            const list = await getReceptionistSessionsByPlan(planId);
+            setExistingPlanSessions(
+                (list ?? []).filter(
+                    (s) => s.status !== "CANCELLED" && s.status !== "SKIPPED"
+                )
+            );
+        } catch {
+            setExistingPlanSessions([]);
+        }
+    };
+
     // =====================================================
     // FILTER PLANS FOR SELECTED PATIENT
     // =====================================================
@@ -164,7 +235,8 @@ function ReceptionistSchedulerPage() {
 
         return therapyPlans.filter(
             (plan) =>
-                plan.patientId === selectedPatientId
+                plan.patientId === selectedPatientId &&
+                plan.status?.toUpperCase() !== "CANCELLED"
         );
     }, [therapyPlans, selectedPatientId]);
 
@@ -200,6 +272,22 @@ function ReceptionistSchedulerPage() {
         );
     }, [selectedPlan]);
 
+    const getPlanItemKey = (therapy: TherapyPlanItem) =>
+        `${therapy.therapyId}::${therapy.day}::${therapy.sequenceOrder}`;
+
+    const findScheduledSession = (therapy: TherapyPlanItem): TherapySession | undefined => {
+        return existingPlanSessions.find(
+            (s) =>
+                s.therapyId === therapy.therapyId &&
+                s.dayNumber === therapy.day &&
+                s.sequenceOrder === therapy.sequenceOrder
+        );
+    };
+
+    const unscheduledPlanTherapies = useMemo(() => {
+        return planTherapies.filter((t) => !findScheduledSession(t));
+    }, [planTherapies, existingPlanSessions]);
+
     // =====================================================
     // SELECTED THERAPY
     // =====================================================
@@ -207,9 +295,9 @@ function ReceptionistSchedulerPage() {
     const selectedTherapy = useMemo(() => {
         return planTherapies.find(
             (therapy) =>
-                therapy.therapyId === selectedTherapyId
+                getPlanItemKey(therapy) === selectedTherapyKey
         );
-    }, [planTherapies, selectedTherapyId]);
+    }, [planTherapies, selectedTherapyKey]);
 
     // =====================================================
     // DATE LIMITS
@@ -231,11 +319,13 @@ function ReceptionistSchedulerPage() {
         setSelectedPatientId(patientId);
 
         setSelectedPlanId("");
-        setSelectedTherapyId("");
+        setSelectedTherapyKey("");
+        setExistingPlanSessions([]);
         setSelectedTherapistId("");
         setSelectedRoomId("");
         setSuccessMessage("");
         setError("");
+        setErrorTitle("");
     };
 
     // =====================================================
@@ -246,11 +336,15 @@ function ReceptionistSchedulerPage() {
         planId: string
     ) => {
         setSelectedPlanId(planId);
-        setSelectedTherapyId("");
+        setSelectedTherapyKey("");
         setSelectedTherapistId("");
         setSelectedRoomId("");
+        setMultiDaySessions({});
         setSuccessMessage("");
         setError("");
+        setErrorTitle("");
+
+        loadPlanSessions(planId);
 
         const plan = therapyPlans.find(
             (item) => item.id === planId
@@ -277,6 +371,7 @@ function ReceptionistSchedulerPage() {
         event.preventDefault();
 
         setError("");
+        setErrorTitle("");
         setSuccessMessage("");
 
         if (!selectedPatientId) {
@@ -289,8 +384,16 @@ function ReceptionistSchedulerPage() {
             return;
         }
 
-        if (!selectedTherapyId) {
+        if (!selectedTherapy) {
             setError("Please select a therapy.");
+            return;
+        }
+
+        if (findScheduledSession(selectedTherapy)) {
+            setErrorTitle("Duplicate Session Blocked");
+            setError(
+                `Day ${selectedTherapy.day} Sequence ${selectedTherapy.sequenceOrder} (${selectedTherapy.therapyName}) is already scheduled.`
+            );
             return;
         }
 
@@ -322,7 +425,9 @@ function ReceptionistSchedulerPage() {
 
             const response = await scheduleTherapy({
                 therapyPlanId: selectedPlanId,
-                therapyId: selectedTherapyId,
+                therapyId: selectedTherapy.therapyId,
+                dayNumber: selectedTherapy.day,
+                sequenceOrder: selectedTherapy.sequenceOrder,
                 sessionDate,
                 startTime,
                 ...(selectedTherapistId
@@ -349,13 +454,12 @@ function ReceptionistSchedulerPage() {
             );
 
             setNotes("");
+            setSelectedTherapyKey("");
             setSelectedTherapistId("");
             setSelectedRoomId("");
+            await loadPlanSessions(selectedPlanId);
         } catch (err: any) {
-            setError(
-                err?.response?.data?.message ||
-                "Unable to schedule the therapy."
-            );
+            formatSchedulerError(err, "Unable to schedule the therapy.");
         } finally {
             setSubmitting(false);
         }
@@ -391,6 +495,61 @@ function ReceptionistSchedulerPage() {
         return `${year}-${month}-${day}`;
     };
 
+    const getDefaultMultiDayStartTime = (
+        therapy: TherapyPlanItem,
+        overrideDate?: string
+    ): string => {
+        const targetDate = overrideDate || getDefaultMultiDayDate(therapy);
+        const sameDayItems = planTherapies.filter((item) => item.day === therapy.day);
+        const currentDur =
+            therapy.durationMinutes && therapy.durationMinutes > 0
+                ? therapy.durationMinutes
+                : 60;
+
+        let minutesFromMidnight = 9 * 60; // 09:00
+
+        for (const item of sameDayItems) {
+            if (getPlanItemKey(item) === getPlanItemKey(therapy)) {
+                break;
+            }
+            const dur = item.durationMinutes && item.durationMinutes > 0 ? item.durationMinutes : 60;
+            const scheduled = findScheduledSession(item);
+            if (scheduled) {
+                const startMins = parseTimeToMinutes(scheduled.startTime);
+                const endMins =
+                    parseTimeToMinutes(scheduled.endTime) ??
+                    (startMins !== null ? startMins + (scheduled.plannedDurationMinutes || dur) : null);
+                if (endMins !== null && scheduled.sessionDate === targetDate) {
+                    minutesFromMidnight = Math.max(minutesFromMidnight, endMins + 15);
+                    continue;
+                }
+            }
+            minutesFromMidnight += dur + 15;
+        }
+
+        // Also advance past any active existing bookings on the same date
+        const sameDateBookings = existingPlanSessions
+            .filter((s) => s.sessionDate === targetDate)
+            .map((s) => {
+                const start = parseTimeToMinutes(s.startTime);
+                const end =
+                    parseTimeToMinutes(s.endTime) ??
+                    (start !== null ? start + (s.plannedDurationMinutes || 60) : null);
+                return start !== null && end !== null ? { start, end } : null;
+            })
+            .filter((slot): slot is { start: number; end: number } => slot !== null)
+            .sort((a, b) => a.start - b.start);
+
+        for (const booking of sameDateBookings) {
+            const proposedEnd = minutesFromMidnight + currentDur;
+            if (booking.start < proposedEnd && booking.end > minutesFromMidnight) {
+                minutesFromMidnight = Math.max(minutesFromMidnight, booking.end + 15);
+            }
+        }
+
+        return formatMinutesToTime(Math.min(minutesFromMidnight, 21 * 60));
+    };
+
     const getMultiDaySessionConfig = (
         therapy: TherapyPlanItem
     ) => {
@@ -399,7 +558,7 @@ function ReceptionistSchedulerPage() {
                 `${therapy.therapyId}-${therapy.day}-${therapy.sequenceOrder}`
             ] ?? {
                 sessionDate: getDefaultMultiDayDate(therapy),
-                startTime: "09:00",
+                startTime: getDefaultMultiDayStartTime(therapy),
                 therapistId: "",
                 roomId: "",
                 notes: "",
@@ -428,12 +587,12 @@ function ReceptionistSchedulerPage() {
             },
         }));
 
-        setError("");
-        setSuccessMessage("");
+        clearFeedback();
     };
 
     const handleMultiDaySchedule = async () => {
         setError("");
+        setErrorTitle("");
         setSuccessMessage("");
 
         if (!selectedPatientId) {
@@ -456,12 +615,20 @@ function ReceptionistSchedulerPage() {
             return;
         }
 
-        const sessions = planTherapies.map((therapy) => {
+        if (unscheduledPlanTherapies.length === 0) {
+            setErrorTitle("Already Scheduled");
+            setError("All planned sessions in this therapy plan are already scheduled.");
+            return;
+        }
+
+        const sessions = unscheduledPlanTherapies.map((therapy) => {
             const config =
                 getMultiDaySessionConfig(therapy);
 
             return {
                 therapyId: therapy.therapyId,
+                dayNumber: therapy.day,
+                sequenceOrder: therapy.sequenceOrder,
                 sessionDate: config.sessionDate,
                 startTime: config.startTime,
                 ...(config.therapistId
@@ -490,7 +657,7 @@ function ReceptionistSchedulerPage() {
         }
 
         const confirmed = window.confirm(
-            `Schedule all ${sessions.length} sessions for "${selectedPlan.planName}"?`
+            `Schedule ${sessions.length} pending session(s) for "${selectedPlan.planName}"?`
         );
 
         if (!confirmed) {
@@ -512,17 +679,13 @@ function ReceptionistSchedulerPage() {
             );
 
             setMultiDaySessions({});
-            setSelectedPatientId("");
-            setSelectedPlanId("");
-            setSelectedTherapyId("");
+            setSelectedTherapyKey("");
             setSelectedTherapistId("");
             setSelectedRoomId("");
             setNotes("");
+            await loadPlanSessions(selectedPlanId);
         } catch (err: any) {
-            setError(
-                err?.response?.data?.message ||
-                "Unable to generate the multi-day schedule."
-            );
+            formatSchedulerError(err, "Unable to generate the multi-day schedule.");
         } finally {
             setMultiDaySubmitting(false);
         }
@@ -579,7 +742,14 @@ function ReceptionistSchedulerPage() {
                         !
                     </span>
 
-                    <p>{error}</p>
+                    <div>
+                        {errorTitle && (
+                            <p className="font-semibold text-red-800">
+                                {errorTitle}
+                            </p>
+                        )}
+                        <p className={errorTitle ? "mt-0.5" : ""}>{error}</p>
+                    </div>
                 </div>
             )}
 
@@ -616,8 +786,7 @@ function ReceptionistSchedulerPage() {
                         type="button"
                         onClick={() => {
                             setScheduleMode("single");
-                            setError("");
-                            setSuccessMessage("");
+                            clearFeedback();
                         }}
                         className={`rounded-xl px-4 py-3 text-sm font-medium transition ${
                             scheduleMode === "single"
@@ -632,8 +801,7 @@ function ReceptionistSchedulerPage() {
                         type="button"
                         onClick={() => {
                             setScheduleMode("multi");
-                            setError("");
-                            setSuccessMessage("");
+                            clearFeedback();
                         }}
                         className={`rounded-xl px-4 py-3 text-sm font-medium transition ${
                             scheduleMode === "multi"
@@ -762,16 +930,17 @@ function ReceptionistSchedulerPage() {
 
                         <select
                             id="therapy"
-                            value={selectedTherapyId}
+                            value={selectedTherapyKey}
                             onChange={(event) => {
-                                const therapyId = event.target.value;
+                                const therapyKey = event.target.value;
 
-                                setSelectedTherapyId(therapyId);
+                                setSelectedTherapyKey(therapyKey);
                                 setError("");
+                                setErrorTitle("");
                                 setSuccessMessage("");
 
                                 const therapy = planTherapies.find(
-                                    (item) => item.therapyId === therapyId
+                                    (item) => getPlanItemKey(item) === therapyKey
                                 );
 
                                 if (!therapy || !selectedPlan) {
@@ -784,6 +953,7 @@ function ReceptionistSchedulerPage() {
                                     sessionDate < selectedPlan.startDate ||
                                     sessionDate > selectedPlan.endDate;
 
+                                let resolvedDate = sessionDate;
                                 if (isOutsidePlanPeriod) {
                                     const planStart = new Date(
                                         `${selectedPlan.startDate}T00:00:00`
@@ -804,15 +974,15 @@ function ReceptionistSchedulerPage() {
                                     const calculatedDate =
                                         `${year}-${month}-${day}`;
 
-                                    if (
+                                    resolvedDate =
                                         calculatedDate >= selectedPlan.startDate &&
                                         calculatedDate <= selectedPlan.endDate
-                                    ) {
-                                        setSessionDate(calculatedDate);
-                                    } else {
-                                        setSessionDate(selectedPlan.startDate);
-                                    }
+                                            ? calculatedDate
+                                            : selectedPlan.startDate;
+                                    setSessionDate(resolvedDate);
                                 }
+
+                                setStartTime(getDefaultMultiDayStartTime(therapy, resolvedDate));
                             }}
                             disabled={!selectedPlanId}
                             className="w-full rounded-xl border border-[#DCC8A3] bg-[#FCFBF7] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition focus:border-[#6B7F4E] focus:ring-2 focus:ring-[#6B7F4E]/10 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-400"
@@ -826,16 +996,23 @@ function ReceptionistSchedulerPage() {
                             </option>
 
                             {planTherapies.map(
-                                (therapy, index) => (
-                                    <option
-                                        key={`${therapy.therapyId}-${therapy.day}-${therapy.sequenceOrder}-${index}`}
-                                        value={therapy.therapyId}
-                                    >
-                                        Day {therapy.day} —{" "}
-                                        {therapy.therapyName} (
-                                        {therapy.durationMinutes} min)
-                                    </option>
-                                )
+                                (therapy, index) => {
+                                    const itemKey = getPlanItemKey(therapy);
+                                    const existingSession = findScheduledSession(therapy);
+                                    return (
+                                        <option
+                                            key={`${itemKey}-${index}`}
+                                            value={itemKey}
+                                            disabled={Boolean(existingSession)}
+                                        >
+                                            Day {therapy.day} (Seq {therapy.sequenceOrder}) —{" "}
+                                            {therapy.therapyName} ({therapy.durationMinutes} min)
+                                            {existingSession
+                                                ? ` [Already Scheduled: ${existingSession.sessionDate} ${existingSession.startTime ?? ""}]`
+                                                : ""}
+                                        </option>
+                                    );
+                                }
                             )}
                         </select>
                     </div>
@@ -921,8 +1098,7 @@ function ReceptionistSchedulerPage() {
                                         setSessionDate(
                                             event.target.value
                                         );
-                                        setError("");
-                                        setSuccessMessage("");
+                                        clearFeedback();
                                     }}
                                     className="w-full rounded-xl border border-[#DCC8A3] bg-[#FCFBF7] py-3 pl-10 pr-4 text-sm text-[#1F3D2E] outline-none transition focus:border-[#6B7F4E] focus:ring-2 focus:ring-[#6B7F4E]/10"
                                 />
@@ -961,8 +1137,7 @@ function ReceptionistSchedulerPage() {
                                         setStartTime(
                                             event.target.value
                                         );
-                                        setError("");
-                                        setSuccessMessage("");
+                                        clearFeedback();
                                     }}
                                     className="w-full rounded-xl border border-[#DCC8A3] bg-[#FCFBF7] py-3 pl-10 pr-4 text-sm text-[#1F3D2E] outline-none transition focus:border-[#6B7F4E] focus:ring-2 focus:ring-[#6B7F4E]/10"
                                 />
@@ -1001,8 +1176,7 @@ function ReceptionistSchedulerPage() {
                                     setSelectedTherapistId(
                                         event.target.value
                                     );
-                                    setError("");
-                                    setSuccessMessage("");
+                                    clearFeedback();
                                 }}
                                 className="w-full rounded-xl border border-[#DCC8A3] bg-[#FCFBF7] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition focus:border-[#6B7F4E] focus:ring-2 focus:ring-[#6B7F4E]/10"
                             >
@@ -1050,8 +1224,7 @@ function ReceptionistSchedulerPage() {
                                     setSelectedRoomId(
                                         event.target.value
                                     );
-                                    setError("");
-                                    setSuccessMessage("");
+                                    clearFeedback();
                                 }}
                                 className="w-full rounded-xl border border-[#DCC8A3] bg-[#FCFBF7] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition focus:border-[#6B7F4E] focus:ring-2 focus:ring-[#6B7F4E]/10"
                             >
@@ -1097,8 +1270,7 @@ function ReceptionistSchedulerPage() {
                             value={notes}
                             onChange={(event) => {
                                 setNotes(event.target.value);
-                                setError("");
-                                setSuccessMessage("");
+                                clearFeedback();
                             }}
                             rows={4}
                             placeholder="Add any scheduling notes..."
@@ -1262,11 +1434,17 @@ function ReceptionistSchedulerPage() {
                                                 getMultiDaySessionConfig(
                                                     therapy
                                                 );
+                                            const existingSession =
+                                                findScheduledSession(therapy);
 
                                             return (
                                                 <div
                                                     key={`${therapy.therapyId}-${therapy.day}-${therapy.sequenceOrder}-${index}`}
-                                                    className="rounded-2xl border border-[#E6DDCC] bg-[#FCFBF7] p-5"
+                                                    className={`rounded-2xl border p-5 ${
+                                                        existingSession
+                                                            ? "border-[#BACBB0] bg-[#F1F5EE]"
+                                                            : "border-[#E6DDCC] bg-[#FCFBF7]"
+                                                    }`}
                                                 >
                                                     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                                                         <div>
@@ -1282,12 +1460,26 @@ function ReceptionistSchedulerPage() {
                                                             </p>
                                                         </div>
 
-                                                        <div className="text-xs text-[#7A806F]">
-                                                            {therapy.durationMinutes}{" "}
-                                                            min
+                                                        <div className="flex items-center gap-2 text-xs text-[#7A806F]">
+                                                            {existingSession ? (
+                                                                <span className="inline-flex items-center gap-1 rounded-full bg-[#E1ECE0] px-3 py-1 font-semibold text-[#1F3D2E]">
+                                                                    <CheckCircle2 size={13} />
+                                                                    Already Scheduled ({existingSession.sessionDate} {existingSession.startTime ?? ""})
+                                                                </span>
+                                                            ) : (
+                                                                <span className="rounded-full bg-[#FBF6EA] px-3 py-1 font-medium text-[#8C6A2B]">
+                                                                    Pending
+                                                                </span>
+                                                            )}
+                                                            <span>
+                                                                {therapy.durationMinutes}{" "}
+                                                                min
+                                                            </span>
                                                         </div>
                                                     </div>
 
+                                                    {!existingSession && (
+                                                    <>
                                                     <div className="mt-5 grid gap-4 md:grid-cols-2">
                                                         <div>
                                                             <label className="mb-2 block text-xs font-medium text-[#1F3D2E]">
@@ -1435,6 +1627,8 @@ function ReceptionistSchedulerPage() {
                                                             className="w-full resize-none rounded-xl border border-[#DCC8A3] bg-white px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#A4A493] focus:border-[#6B7F4E] focus:ring-2 focus:ring-[#6B7F4E]/10"
                                                         />
                                                     </div>
+                                                    </>
+                                                    )}
                                                 </div>
                                             );
                                         }
@@ -1443,14 +1637,22 @@ function ReceptionistSchedulerPage() {
                             </div>
                         )}
 
-                        <div className="mt-8 flex justify-end border-t border-[#EEE7D9] pt-6">
+                        <div className="mt-8 flex items-center justify-between border-t border-[#EEE7D9] pt-6">
+                            {selectedPlan && unscheduledPlanTherapies.length === 0 ? (
+                                <p className="text-xs font-medium text-[#315A46]">
+                                    All sessions in this therapy plan are already scheduled.
+                                </p>
+                            ) : (
+                                <span />
+                            )}
                             <button
                                 type="button"
                                 onClick={handleMultiDaySchedule}
                                 disabled={
                                     multiDaySubmitting ||
                                     !selectedPatientId ||
-                                    !selectedPlanId
+                                    !selectedPlanId ||
+                                    unscheduledPlanTherapies.length === 0
                                 }
                                 className="inline-flex items-center gap-2 rounded-xl bg-[#1F3D2E] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#6B7F4E] disabled:cursor-not-allowed disabled:opacity-60"
                             >
@@ -1465,7 +1667,7 @@ function ReceptionistSchedulerPage() {
                                 ) : (
                                     <>
                                         <CalendarDays size={17} />
-                                        Schedule All Sessions
+                                        Schedule {unscheduledPlanTherapies.length > 0 ? `${unscheduledPlanTherapies.length} Pending ` : "All "}Sessions
                                     </>
                                 )}
                             </button>

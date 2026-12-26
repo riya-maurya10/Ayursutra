@@ -190,10 +190,10 @@ function AdminTherapiesPage() {
 
           <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {/* Total */}
-            <div className="rounded-2xl border border-[#E3E0D5] bg-white p-5 shadow-sm">
+            <div className="rounded-2xl border border-[#D5E1F0] bg-[#EEF3FA] p-5 shadow-sm">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-[#7B8068]">
+                  <p className="text-sm text-[#4E6D94]">
                     Total Therapies
                   </p>
 
@@ -202,17 +202,17 @@ function AdminTherapiesPage() {
                   </p>
                 </div>
 
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF2E7] text-[#617341]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#DCE8F5] text-[#365F91]">
                   <Sparkles size={21} />
                 </div>
               </div>
             </div>
 
             {/* Active */}
-            <div className="rounded-2xl border border-[#E3E0D5] bg-white p-5 shadow-sm">
+            <div className="rounded-2xl border border-[#CFE4D9] bg-[#EAF3EF] p-5 shadow-sm">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-[#7B8068]">
+                  <p className="text-sm text-[#4A7565]">
                     Active Therapies
                   </p>
 
@@ -221,17 +221,17 @@ function AdminTherapiesPage() {
                   </p>
                 </div>
 
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF5EA] text-[#55733D]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#DCECE3] text-[#34765E]">
                   <CheckCircle2 size={21} />
                 </div>
               </div>
             </div>
 
             {/* Inactive */}
-            <div className="rounded-2xl border border-[#E3E0D5] bg-white p-5 shadow-sm">
+            <div className="rounded-2xl border border-[#EDD8CE] bg-[#FAEEE9] p-5 shadow-sm">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-[#7B8068]">
+                  <p className="text-sm text-[#8E5D44]">
                     Inactive Therapies
                   </p>
 
@@ -240,7 +240,7 @@ function AdminTherapiesPage() {
                   </p>
                 </div>
 
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F5EEE8] text-[#8A6247]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F3DFD5] text-[#A46A4C]">
                   <XCircle size={21} />
                 </div>
               </div>
@@ -251,13 +251,13 @@ function AdminTherapiesPage() {
               SEARCH + FILTERS
           ===================================================== */}
 
-          <div className="mb-6 rounded-2xl border border-[#E3E0D5] bg-white p-4 shadow-sm">
+          <div className="mb-6 rounded-2xl border border-[#E7E1D5] bg-white p-4 shadow-sm">
             <div className="grid grid-cols-1 gap-3 md:grid-cols-[1fr_200px_180px]">
               {/* Search */}
               <div className="relative">
                 <Search
                   size={18}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-[#8A8F7A]"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-[#8C9185]"
                 />
 
                 <input
@@ -267,7 +267,7 @@ function AdminTherapiesPage() {
                     setSearch(event.target.value)
                   }
                   placeholder="Search therapies..."
-                  className="h-11 w-full rounded-xl border border-[#DEDCCF] bg-[#FBFAF6] pl-10 pr-4 text-sm text-[#263A2E] outline-none transition placeholder:text-[#9A9D91] focus:border-[#8A9A6B] focus:ring-2 focus:ring-[#8A9A6B]/10"
+                  className="h-11 w-full rounded-xl border border-[#DED9CE] bg-[#FCFBF8] pl-10 pr-4 text-sm text-[#183D32] outline-none transition placeholder:text-[#9A9D91] focus:border-[#8EAF95] focus:ring-2 focus:ring-[#8EAF95]/15"
                 />
               </div>
 
@@ -277,7 +277,7 @@ function AdminTherapiesPage() {
                 onChange={(event) =>
                   setStageFilter(event.target.value)
                 }
-                className="h-11 rounded-xl border border-[#DEDCCF] bg-[#FBFAF6] px-3 text-sm text-[#3F4A40] outline-none focus:border-[#8A9A6B]"
+                className="h-11 rounded-xl border border-[#DED9CE] bg-[#FCFBF8] px-3 text-sm text-[#183D32] outline-none focus:border-[#8EAF95] focus:ring-2 focus:ring-[#8EAF95]/15"
               >
                 <option value="ALL">
                   All Stages
@@ -296,7 +296,7 @@ function AdminTherapiesPage() {
                 onChange={(event) =>
                   setStatusFilter(event.target.value)
                 }
-                className="h-11 rounded-xl border border-[#DEDCCF] bg-[#FBFAF6] px-3 text-sm text-[#3F4A40] outline-none focus:border-[#8A9A6B]"
+                className="h-11 rounded-xl border border-[#DED9CE] bg-[#FCFBF8] px-3 text-sm text-[#183D32] outline-none focus:border-[#8EAF95] focus:ring-2 focus:ring-[#8EAF95]/15"
               >
                 <option value="ALL">
                   All Status
@@ -316,7 +316,7 @@ function AdminTherapiesPage() {
           ===================================================== */}
 
           {loading ? (
-            <div className="rounded-2xl border border-[#E3E0D5] bg-white p-12 text-center shadow-sm">
+            <div className="rounded-2xl border border-[#E7E1D5] bg-white p-12 text-center shadow-sm">
               <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-[#D9DDCC] border-t-[#617341]" />
 
               <p className="text-sm text-[#777C6E]">
@@ -335,7 +335,7 @@ function AdminTherapiesPage() {
               </p>
             </div>
           ) : filteredTherapies.length === 0 ? (
-            <div className="rounded-2xl border border-[#E3E0D5] bg-white p-12 text-center shadow-sm">
+            <div className="rounded-2xl border border-[#E7E1D5] bg-white p-12 text-center shadow-sm">
               <Sparkles
                 size={34}
                 className="mx-auto mb-4 text-[#A5AC91]"
@@ -354,12 +354,12 @@ function AdminTherapiesPage() {
               {filteredTherapies.map((therapy) => (
                 <div
                   key={therapy.id}
-                  className="group rounded-2xl border border-[#E3E0D5] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                  className="group rounded-2xl border border-[#E7E1D5] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#C8DCCB] hover:shadow-md"
                 >
                   {/* Card Header */}
                   <div className="mb-4 flex items-start justify-between gap-3">
                     <div className="flex min-w-0 items-start gap-3">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF2E7] text-[#617341]">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F0EDF7] text-[#76649A]">
                         <Sparkles size={20} />
                       </div>
 
@@ -377,8 +377,8 @@ function AdminTherapiesPage() {
                     <span
                       className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${
                         therapy.active
-                          ? "bg-[#EAF3E5] text-[#55733D]"
-                          : "bg-[#F1EEE9] text-[#7A766D]"
+                          ? "bg-[#E6F3E9] text-[#39724D]"
+                          : "bg-[#FBEAEA] text-[#A64B4B]"
                       }`}
                     >
                       {therapy.active
@@ -394,8 +394,8 @@ function AdminTherapiesPage() {
                   </p>
 
                   {/* Duration */}
-                  <div className="mb-5 flex items-center gap-2 border-t border-[#EEECE4] pt-4 text-sm text-[#6B705C]">
-                    <Clock3 size={16} />
+                  <div className="mb-5 flex items-center gap-2 border-t border-[#EEE9DF] pt-4 text-sm text-[#6B705C]">
+                    <Clock3 size={16} className="text-[#81916F]" />
 
                     <span>
                       Duration:{" "}
@@ -413,9 +413,9 @@ function AdminTherapiesPage() {
                     onClick={() =>
                       setSelectedTherapy(therapy)
                     }
-                    className="flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-[#D9DDCC] bg-[#F8F9F4] text-sm font-medium text-[#617341] transition hover:bg-[#EEF2E7]"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-md border border-[#C8DCCB] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#53683D] transition hover:border-[#8EAF95] hover:bg-[#EEF1E6] hover:text-[#1F3D2E]"
                   >
-                    <Eye size={16} />
+                    <Eye size={13} />
                     View Details
                   </button>
                 </div>
@@ -433,12 +433,12 @@ function AdminTherapiesPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F3D2E]/30 p-4 backdrop-blur-sm">
           <div className="w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl">
             {/* Modal Header */}
-            <div className="flex items-start justify-between border-b border-[#E8E6DE] px-6 py-5">
+            <div className="flex items-start justify-between border-b border-[#EEE9DF] px-6 py-5">
               <div>
                 <div className="mb-2 flex items-center gap-2">
                   <Sparkles
                     size={19}
-                    className="text-[#617341]"
+                    className="text-[#76649A]"
                   />
 
                   <span className="text-xs uppercase tracking-[0.16em] text-[#7B8068]">
@@ -456,7 +456,7 @@ function AdminTherapiesPage() {
                 onClick={() =>
                   setSelectedTherapy(null)
                 }
-                className="rounded-lg p-2 text-[#777C6E] transition hover:bg-[#F3F2EC] hover:text-[#1F3D2E]"
+                className="rounded-lg p-2 text-[#777C6E] transition hover:bg-[#EEF1E6] hover:text-[#1F3D2E]"
                 aria-label="Close"
               >
                 <X size={19} />
@@ -466,24 +466,24 @@ function AdminTherapiesPage() {
             {/* Modal Body */}
             <div className="space-y-5 px-6 py-6">
               <div className="grid grid-cols-2 gap-4">
-                <div className="rounded-xl bg-[#F8F9F4] p-4">
-                  <p className="mb-1 text-xs text-[#7B8068]">
+                <div className="rounded-xl bg-[#FAF9F6] p-4">
+                  <p className="mb-1 text-xs text-[#969B91]">
                     Stage
                   </p>
 
-                  <p className="text-sm font-medium text-[#314237]">
+                  <p className="text-sm font-medium text-[#35483E]">
                     {formatStage(
                       selectedTherapy.stage
                     )}
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-[#F8F9F4] p-4">
-                  <p className="mb-1 text-xs text-[#7B8068]">
+                <div className="rounded-xl bg-[#FAF9F6] p-4">
+                  <p className="mb-1 text-xs text-[#969B91]">
                     Duration
                   </p>
 
-                  <p className="text-sm font-medium text-[#314237]">
+                  <p className="text-sm font-medium text-[#35483E]">
                     {formatDuration(
                       selectedTherapy.durationMinutes
                     )}
@@ -499,8 +499,8 @@ function AdminTherapiesPage() {
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${
                     selectedTherapy.active
-                      ? "bg-[#EAF3E5] text-[#55733D]"
-                      : "bg-[#F1EEE9] text-[#7A766D]"
+                      ? "bg-[#E6F3E9] text-[#39724D]"
+                      : "bg-[#FBEAEA] text-[#A64B4B]"
                   }`}
                 >
                   {selectedTherapy.active ? (
@@ -528,7 +528,7 @@ function AdminTherapiesPage() {
             </div>
 
             {/* Modal Footer */}
-            <div className="flex justify-end border-t border-[#E8E6DE] px-6 py-4">
+            <div className="flex justify-end border-t border-[#EEE9DF] px-6 py-4">
               <button
                 type="button"
                 onClick={() =>

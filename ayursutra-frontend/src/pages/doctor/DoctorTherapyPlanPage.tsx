@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams, useSearchParams, useLocation } from "react-router-dom";
 
 import {
@@ -18,39 +18,17 @@ import type {
   Therapy,
 } from "../../services/therapy/therapyService";
 
-import apiClient from "../../services/api/client";
+import {
+  createTherapyPlan,
+  getTherapyPlanById,
+  updateTherapyPlan,
+  type CreateTherapyPlanRequest,
+  type TherapyPlanItem,
+} from "../../services/therapyPlan/therapyPlanService";
+import type { PrescribedMedicineItem } from "../../types/emr";
 import BodyMapSelector from "../../components/common/BodyMapSelector";
 
-// =====================================================
-// TYPES
-// =====================================================
-
-interface TherapyPlanItem {
-  day: number;
-  therapyId: string;
-  therapyName: string;
-  durationMinutes: number;
-  sequenceOrder: number;
-}
-
-interface TherapyPlanRequest {
-  patientId: string;
-  doctorId: string;
-  planName: string;
-  diagnosis: string;
-  startDate: string;
-  endDate: string;
-  status: string;
-  therapies: TherapyPlanItem[];
-  targetedBodyRegions?: string[];
-  targetedMarmaPoints?: string[];
-}
-
-interface ApiResponse<T> {
-  success: boolean;
-  message: string;
-  data: T;
-}
+type FrequencyMode = "SINGLE_DAY" | "EVERY_DAY" | "ALTERNATE_DAYS" | "CUSTOM_SESSIONS";
 
 // =====================================================
 // COMPONENT
@@ -93,8 +71,29 @@ function DoctorTherapyPlanPage() {
   const [planName, setPlanName] =
     useState("");
 
+  const [chiefComplaints, setChiefComplaints] =
+    useState("");
+
   const [diagnosis, setDiagnosis] =
     useState("");
+
+  const [treatmentObjectives, setTreatmentObjectives] =
+    useState("");
+
+  const [clinicalNotes, setClinicalNotes] =
+    useState("");
+
+  const [ayurvedicAssessment, setAyurvedicAssessment] =
+    useState("");
+
+  const [dietaryRecommendations, setDietaryRecommendations] =
+    useState("");
+
+  const [lifestyleRecommendations, setLifestyleRecommendations] =
+    useState("");
+
+  const [prescribedMedicines, setPrescribedMedicines] =
+    useState<PrescribedMedicineItem[]>([]);
 
   const [startDate, setStartDate] =
     useState("");
@@ -115,7 +114,7 @@ function DoctorTherapyPlanPage() {
   );
 
   // ---------------------------------------------------
-  // DAY-WISE THERAPIES
+  // DAY-WISE THERAPIES & CONFIGURATION
   // ---------------------------------------------------
 
   const [selectedDay, setSelectedDay] =
@@ -124,12 +123,26 @@ function DoctorTherapyPlanPage() {
   const [selectedTherapyId, setSelectedTherapyId] =
     useState("");
 
+  const [selectedMasterIds, setSelectedMasterIds] =
+    useState<string[]>([]);
+
+  const [customDuration, setCustomDuration] =
+    useState<string>("");
+
+  const [frequencyMode, setFrequencyMode] =
+    useState<FrequencyMode>("SINGLE_DAY");
+
+  const [sessionCount, setSessionCount] =
+    useState<number>(3);
+
   const [schedule, setSchedule] =
     useState<TherapyPlanItem[]>([]);
 
   // ---------------------------------------------------
   // SUBMIT
   // ---------------------------------------------------
+
+  const isSubmittingRef = useRef(false);
 
   const [saving, setSaving] =
     useState(false);
@@ -141,42 +154,58 @@ function DoctorTherapyPlanPage() {
     useState("");
 
   // ===================================================
-  // LOAD EXISTING PLAN (EDIT MODE) OR PRE-FILLED STATE
+  // LOAD EXISTING PLAN (EDIT MODE) OR RESET FOR CREATE
   // ===================================================
 
   useEffect(() => {
     if (!editPlanId) {
-      if (location.state) {
-        if (location.state.planName) setPlanName(location.state.planName);
-        if (location.state.diagnosis) setDiagnosis(location.state.diagnosis);
-        if (location.state.preselectedRegions) setTargetedBodyRegions(location.state.preselectedRegions);
-        if (location.state.preselectedMarmas) setTargetedMarmaPoints(location.state.preselectedMarmas);
-        if (location.state.preselectedTherapies && Array.isArray(location.state.preselectedTherapies)) {
-          const items: TherapyPlanItem[] = location.state.preselectedTherapies.map((t: any, idx: number) => ({
-            day: 1,
-            therapyId: t.id || "th-" + Math.floor(100 + Math.random() * 900),
-            therapyName: t.name || t.therapyName,
-            durationMinutes: t.durationMinutes || 45,
-            sequenceOrder: idx + 1,
-          }));
-          setSchedule(items);
-        }
+      const state = location.state as any;
+      setPlanName(state?.planName || "");
+      setChiefComplaints(state?.chiefComplaints || "");
+      setDiagnosis(state?.diagnosis || "");
+      setTreatmentObjectives("");
+      setClinicalNotes("");
+      setAyurvedicAssessment("");
+      setDietaryRecommendations("");
+      setLifestyleRecommendations("");
+      setPrescribedMedicines([]);
+      setStartDate("");
+      setEndDate("");
+      setTargetedBodyRegions(state?.preselectedRegions || []);
+      setTargetedMarmaPoints(state?.preselectedMarmas || []);
+      if (state?.preselectedTherapies && Array.isArray(state.preselectedTherapies)) {
+        const items: TherapyPlanItem[] = state.preselectedTherapies.map((t: any, idx: number) => ({
+          day: 1,
+          therapyId: t.id || "th-" + Math.floor(100 + Math.random() * 900),
+          therapyName: t.name || t.therapyName,
+          durationMinutes: t.durationMinutes || 45,
+          sequenceOrder: idx + 1,
+        }));
+        setSchedule(items);
+      } else {
+        setSchedule([]);
       }
       return;
     }
 
     const loadPlanForEdit = async () => {
       try {
-        const response = await apiClient.get<ApiResponse<any>>(`/therapy-plans/${editPlanId}`);
-        const plan = response.data.data;
+        const plan = await getTherapyPlanById(editPlanId);
         if (plan) {
-          if (plan.planName) setPlanName(plan.planName);
-          if (plan.diagnosis) setDiagnosis(plan.diagnosis);
-          if (plan.startDate) setStartDate(plan.startDate);
-          if (plan.endDate) setEndDate(plan.endDate);
-          if (plan.therapies) setSchedule(plan.therapies);
-          if (plan.targetedBodyRegions) setTargetedBodyRegions(plan.targetedBodyRegions);
-          if (plan.targetedMarmaPoints) setTargetedMarmaPoints(plan.targetedMarmaPoints);
+          setPlanName(plan.planName || "");
+          setChiefComplaints(plan.chiefComplaints || "");
+          setDiagnosis(plan.diagnosis || "");
+          setTreatmentObjectives(plan.treatmentObjectives || "");
+          setClinicalNotes(plan.clinicalNotes || "");
+          setAyurvedicAssessment(plan.ayurvedicAssessment || "");
+          setDietaryRecommendations(plan.dietaryRecommendations || "");
+          setLifestyleRecommendations(plan.lifestyleRecommendations || "");
+          setPrescribedMedicines(plan.prescribedMedicines || []);
+          setStartDate(plan.startDate || "");
+          setEndDate(plan.endDate || "");
+          setSchedule(plan.therapies || []);
+          setTargetedBodyRegions(plan.targetedBodyRegions || []);
+          setTargetedMarmaPoints(plan.targetedMarmaPoints || []);
         }
       } catch (err) {
         console.error("Failed to load existing plan for editing:", err);
@@ -287,46 +316,114 @@ function DoctorTherapyPlanPage() {
   }, [startDate, endDate]);
 
   // ===================================================
-  // ADD THERAPY
+  // ADD / REORDER / REMOVE THERAPY
   // ===================================================
 
+  const resolveTargetDays = (): number[] => {
+    if (numberOfDays <= 0) return [selectedDay];
+    if (frequencyMode === "SINGLE_DAY") return [selectedDay];
+    if (frequencyMode === "EVERY_DAY") {
+      return Array.from({ length: numberOfDays }, (_, i) => i + 1);
+    }
+    if (frequencyMode === "ALTERNATE_DAYS") {
+      const days: number[] = [];
+      for (let d = selectedDay; d <= numberOfDays; d += 2) {
+        days.push(d);
+      }
+      return days;
+    }
+    const count = Math.max(1, Math.min(sessionCount || 1, numberOfDays - selectedDay + 1));
+    return Array.from({ length: count }, (_, i) => selectedDay + i);
+  };
+
+  const appendTherapiesToSchedule = (therapyIdsToAdd: string[]) => {
+    const selectedList = therapyIdsToAdd
+      .map((tid) => therapies.find((t) => t.id === tid))
+      .filter((t): t is Therapy => Boolean(t));
+    if (selectedList.length === 0) return;
+
+    const targetDays = resolveTargetDays();
+    const overrideMins = Number(customDuration);
+
+    setSchedule((previous) => {
+      const next = [...previous];
+      for (const day of targetDays) {
+        let dayCount = next.filter((item) => item.day === day).length;
+        for (const therapy of selectedList) {
+          dayCount += 1;
+          next.push({
+            day,
+            therapyId: therapy.id,
+            therapyName: therapy.name,
+            durationMinutes:
+              overrideMins > 0 && overrideMins < 1440
+                ? overrideMins
+                : therapy.durationMinutes,
+            sequenceOrder: dayCount,
+          });
+        }
+      }
+      return next;
+    });
+  };
+
   const addTherapy = () => {
-    if (!selectedTherapyId) {
-      return;
-    }
-
-    const therapy =
-      therapies.find(
-        (item) =>
-          item.id === selectedTherapyId
-      );
-
-    if (!therapy) {
-      return;
-    }
-
-    const existingForDay =
-      schedule.filter(
-        (item) =>
-          item.day === selectedDay
-      );
-
-    const newItem: TherapyPlanItem = {
-      day: selectedDay,
-      therapyId: therapy.id,
-      therapyName: therapy.name,
-      durationMinutes:
-        therapy.durationMinutes,
-      sequenceOrder:
-        existingForDay.length + 1,
-    };
-
-    setSchedule((previous) => [
-      ...previous,
-      newItem,
-    ]);
-
+    if (!selectedTherapyId) return;
+    appendTherapiesToSchedule([selectedTherapyId]);
     setSelectedTherapyId("");
+  };
+
+  const addSelectedMasterTherapies = () => {
+    if (selectedMasterIds.length === 0) return;
+    appendTherapiesToSchedule(selectedMasterIds);
+    setSelectedMasterIds([]);
+  };
+
+  const toggleMasterTherapy = (therapyId: string) => {
+    setSelectedMasterIds((prev) =>
+      prev.includes(therapyId)
+        ? prev.filter((item) => item !== therapyId)
+        : [...prev, therapyId]
+    );
+  };
+
+  const updateItemDuration = (indexToUpdate: number, minutes: number) => {
+    if (Number.isNaN(minutes) || minutes <= 0 || minutes >= 1440) return;
+    setSchedule((prev) =>
+      prev.map((item, idx) =>
+        idx === indexToUpdate ? { ...item, durationMinutes: minutes } : item
+      )
+    );
+  };
+
+  const recalculateDaySequence = (items: TherapyPlanItem[]): TherapyPlanItem[] =>
+    items.map((item) => {
+      const dayItems = items.filter((d) => d.day === item.day);
+      return {
+        ...item,
+        sequenceOrder: dayItems.findIndex((d) => d === item) + 1,
+      };
+    });
+
+  const moveTherapy = (indexToMove: number, direction: -1 | 1) => {
+    setSchedule((previous) => {
+      const targetItem = previous[indexToMove];
+      if (!targetItem) return previous;
+      const sameDayIndices = previous
+        .map((item, idx) => ({ item, idx }))
+        .filter((x) => x.item.day === targetItem.day)
+        .map((x) => x.idx);
+      const posInDay = sameDayIndices.indexOf(indexToMove);
+      const swapPos = posInDay + direction;
+      if (swapPos < 0 || swapPos >= sameDayIndices.length) return previous;
+
+      const swapIdx = sameDayIndices[swapPos];
+      const next = [...previous];
+      const temp = next[indexToMove];
+      next[indexToMove] = next[swapIdx];
+      next[swapIdx] = temp;
+      return recalculateDaySequence(next);
+    });
   };
 
   const handleAddFromMarma = (therapyName: string) => {
@@ -355,33 +452,43 @@ function DoctorTherapyPlanPage() {
   const removeTherapy = (
     indexToRemove: number
   ) => {
-    setSchedule((previous) => {
-      const updated =
-        previous.filter(
-          (_, index) =>
-            index !== indexToRemove
-        );
+    setSchedule((previous) =>
+      recalculateDaySequence(
+        previous.filter((_, index) => index !== indexToRemove)
+      )
+    );
+  };
 
-      // Recalculate sequence order
-      return updated.map(
-        (item) => {
-          const dayItems =
-            updated.filter(
-              (dayItem) =>
-                dayItem.day === item.day
-            );
+  // ===================================================
+  // PRESCRIBED MEDICINES HELPERS
+  // ===================================================
 
-          return {
-            ...item,
-            sequenceOrder:
-              dayItems.findIndex(
-                (dayItem) =>
-                  dayItem === item
-              ) + 1,
-          };
-        }
-      );
-    });
+  const addMedicineRow = () => {
+    setPrescribedMedicines((prev) => [
+      ...prev,
+      {
+        medicineName: "",
+        formulation: "",
+        dosage: "",
+        timing: "",
+        durationDays: 14,
+        instructions: "",
+      },
+    ]);
+  };
+
+  const updateMedicineRow = (
+    index: number,
+    field: keyof PrescribedMedicineItem,
+    value: string | number
+  ) => {
+    setPrescribedMedicines((prev) =>
+      prev.map((med, i) => (i === index ? { ...med, [field]: value } : med))
+    );
+  };
+
+  const removeMedicineRow = (index: number) => {
+    setPrescribedMedicines((prev) => prev.filter((_, i) => i !== index));
   };
 
   // ===================================================
@@ -392,6 +499,10 @@ function DoctorTherapyPlanPage() {
     event: React.FormEvent
   ) => {
     event.preventDefault();
+
+    if (isSubmittingRef.current || saving) {
+      return;
+    }
 
     setError("");
     setSuccess("");
@@ -434,8 +545,6 @@ function DoctorTherapyPlanPage() {
       return;
     }
 
-   
-
     if (!doctorId) {
       setError(
         "Doctor information is missing. Please login again."
@@ -443,7 +552,18 @@ function DoctorTherapyPlanPage() {
       return;
     }
 
-    const request: TherapyPlanRequest = {
+    const cleanedMedicines = prescribedMedicines.filter(
+      (m) => m.medicineName && m.medicineName.trim().length > 0
+    );
+
+    const frequencyLabelMap: Record<FrequencyMode, string> = {
+      SINGLE_DAY: "Day-wise Custom Schedule",
+      EVERY_DAY: "Daily",
+      ALTERNATE_DAYS: "Alternate Days",
+      CUSTOM_SESSIONS: `Custom (${sessionCount} sessions)`,
+    };
+
+    const request: CreateTherapyPlanRequest = {
       patientId: id,
       doctorId,
       planName: planName.trim(),
@@ -454,29 +574,35 @@ function DoctorTherapyPlanPage() {
       therapies: schedule,
       targetedBodyRegions,
       targetedMarmaPoints,
+      chiefComplaints: chiefComplaints.trim() || undefined,
+      treatmentObjectives: treatmentObjectives.trim() || undefined,
+      clinicalNotes: clinicalNotes.trim() || undefined,
+      ayurvedicAssessment: ayurvedicAssessment.trim() || undefined,
+      dietaryRecommendations: dietaryRecommendations.trim() || undefined,
+      lifestyleRecommendations: lifestyleRecommendations.trim() || undefined,
+      sessionFrequency: frequencyLabelMap[frequencyMode],
+      prescribedMedicines: cleanedMedicines.length > 0 ? cleanedMedicines : undefined,
     };
 
     try {
+      isSubmittingRef.current = true;
       setSaving(true);
 
-      let response;
       if (editPlanId) {
-        response = await apiClient.put<ApiResponse<unknown>>(`/therapy-plans/${editPlanId}`, request);
+        await updateTherapyPlan(editPlanId, request);
       } else {
-        response = await apiClient.post<ApiResponse<unknown>>("/therapy-plans", request);
+        await createTherapyPlan(request);
       }
 
-      if (response.data.success) {
-        setSuccess(
-          editPlanId ? "Therapy plan updated successfully." : "Therapy plan created successfully."
-        );
+      setSuccess(
+        editPlanId ? "Therapy plan updated successfully." : "Therapy plan created successfully."
+      );
 
-        setTimeout(() => {
-          navigate(
-            `/doctor/patients/${id}`
-          );
-        }, 1000);
-      }
+      setTimeout(() => {
+        navigate(`/doctor/patients/${id}`, {
+          state: { activeTab: "therapies" },
+        });
+      }, 600);
     } catch (err: any) {
       console.error(
         "Failed to create therapy plan:",
@@ -485,9 +611,10 @@ function DoctorTherapyPlanPage() {
 
       setError(
         err?.response?.data?.message ||
-        "Unable to create therapy plan."
+        "Unable to save therapy plan."
       );
     } finally {
+      isSubmittingRef.current = false;
       setSaving(false);
     }
   };
@@ -643,11 +770,29 @@ function DoctorTherapyPlanPage() {
               />
             </div>
 
+            {/* CHIEF COMPLAINTS */}
+
+            <div className="md:col-span-2">
+              <label className="text-sm font-semibold text-[#4E463D]">
+                Chief Complaints
+              </label>
+
+              <textarea
+                value={chiefComplaints}
+                onChange={(event) =>
+                  setChiefComplaints(event.target.value)
+                }
+                rows={2}
+                placeholder="Enter presenting symptoms and primary complaints..."
+                className="mt-2 w-full resize-none rounded-xl border border-[#CFC8B9] bg-[#FAF9F5] px-4 py-3 text-sm text-[#173F32] outline-none transition placeholder:text-[#9A9185] focus:border-[#6B7F4E] focus:ring-2 focus:ring-[#DDE7D6]"
+              />
+            </div>
+
             {/* DIAGNOSIS */}
 
             <div className="md:col-span-2">
               <label className="text-sm font-semibold text-[#4E463D]">
-                Diagnosis / Clinical Notes
+                Diagnosis
               </label>
 
               <textarea
@@ -657,8 +802,44 @@ function DoctorTherapyPlanPage() {
                     event.target.value
                   )
                 }
-                rows={3}
-                placeholder="Enter diagnosis or relevant clinical notes..."
+                rows={2}
+                placeholder="Enter primary clinical / Ayurvedic diagnosis..."
+                className="mt-2 w-full resize-none rounded-xl border border-[#CFC8B9] bg-[#FAF9F5] px-4 py-3 text-sm text-[#173F32] outline-none transition placeholder:text-[#9A9185] focus:border-[#6B7F4E] focus:ring-2 focus:ring-[#DDE7D6]"
+              />
+            </div>
+
+            {/* TREATMENT OBJECTIVES */}
+
+            <div>
+              <label className="text-sm font-semibold text-[#4E463D]">
+                Treatment Objectives
+              </label>
+
+              <textarea
+                value={treatmentObjectives}
+                onChange={(event) =>
+                  setTreatmentObjectives(event.target.value)
+                }
+                rows={2}
+                placeholder="e.g. Deepana-Pachana, Vata pacification, joint mobility..."
+                className="mt-2 w-full resize-none rounded-xl border border-[#CFC8B9] bg-[#FAF9F5] px-4 py-3 text-sm text-[#173F32] outline-none transition placeholder:text-[#9A9185] focus:border-[#6B7F4E] focus:ring-2 focus:ring-[#DDE7D6]"
+              />
+            </div>
+
+            {/* CLINICAL NOTES */}
+
+            <div>
+              <label className="text-sm font-semibold text-[#4E463D]">
+                Clinical Notes
+              </label>
+
+              <textarea
+                value={clinicalNotes}
+                onChange={(event) =>
+                  setClinicalNotes(event.target.value)
+                }
+                rows={2}
+                placeholder="Additional physician notes or precautions..."
                 className="mt-2 w-full resize-none rounded-xl border border-[#CFC8B9] bg-[#FAF9F5] px-4 py-3 text-sm text-[#173F32] outline-none transition placeholder:text-[#9A9185] focus:border-[#6B7F4E] focus:ring-2 focus:ring-[#DDE7D6]"
               />
             </div>
@@ -704,6 +885,33 @@ function DoctorTherapyPlanPage() {
 
           </div>
 
+        </section>
+
+        {/* =================================================
+            AYURVEDIC ASSESSMENT
+            ================================================= */}
+
+        <section className="mt-6 rounded-2xl border border-[#D8D2C3] bg-[#FFFDF8] shadow-sm">
+          <div className="border-b border-[#DDD7C9] px-6 py-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6B7F4E]">
+              Dosha &amp; Rogi Pariksha
+            </p>
+            <h2 className="mt-1 text-lg font-semibold text-[#173F32]">
+              Ayurvedic Assessment
+            </h2>
+            <p className="mt-1 text-sm text-[#766F63]">
+              Document Prakriti, Vikriti, Agni, Ama, Koshtha, and Nadi observations guiding therapy selection.
+            </p>
+          </div>
+          <div className="p-6">
+            <textarea
+              value={ayurvedicAssessment}
+              onChange={(event) => setAyurvedicAssessment(event.target.value)}
+              rows={3}
+              placeholder="e.g. Prakriti: Vata-Pitta | Vikriti: Vata aggravation | Agni: Vishamagni | Ama: Nirama..."
+              className="w-full resize-none rounded-xl border border-[#CFC8B9] bg-[#FAF9F5] px-4 py-3 text-sm text-[#173F32] outline-none transition placeholder:text-[#9A9185] focus:border-[#6B7F4E] focus:ring-2 focus:ring-[#DDE7D6]"
+            />
+          </div>
         </section>
 
         {/* =================================================
@@ -835,15 +1043,102 @@ function DoctorTherapyPlanPage() {
 
                 </div>
 
-                {/* ADD THERAPY */}
+                {/* ADD THERAPY (SINGLE OR MULTI-SELECT WITH DURATION & FREQUENCY) */}
 
-                <div className="mt-6 rounded-2xl border border-[#D5DCCB] bg-[#F1F4EC] p-5">
+                <div className="mt-6 rounded-2xl border border-[#D5DCCB] bg-[#F1F4EC] p-5 space-y-5">
+                  <div className="grid gap-4 md:grid-cols-3">
+                    <div>
+                      <label className="text-xs font-semibold uppercase tracking-wider text-[#315A46]">
+                        Frequency / Sessions
+                      </label>
+                      <select
+                        value={frequencyMode}
+                        onChange={(e) => setFrequencyMode(e.target.value as FrequencyMode)}
+                        className="mt-2 w-full rounded-xl border border-[#C6CFBB] bg-white px-3 py-2.5 text-sm text-[#173F32] outline-none focus:border-[#6B7F4E]"
+                      >
+                        <option value="SINGLE_DAY">Day {selectedDay} Only</option>
+                        <option value="EVERY_DAY">Every Day (Days 1–{numberOfDays})</option>
+                        <option value="ALTERNATE_DAYS">Alternate Days (from Day {selectedDay})</option>
+                        <option value="CUSTOM_SESSIONS">Custom Session Count (from Day {selectedDay})</option>
+                      </select>
+                    </div>
 
-                  <div className="flex flex-col gap-4 md:flex-row md:items-end">
+                    {frequencyMode === "CUSTOM_SESSIONS" && (
+                      <div>
+                        <label className="text-xs font-semibold uppercase tracking-wider text-[#315A46]">
+                          Number of Sessions
+                        </label>
+                        <input
+                          type="number"
+                          min={1}
+                          max={Math.max(1, numberOfDays - selectedDay + 1)}
+                          value={sessionCount}
+                          onChange={(e) => setSessionCount(Math.max(1, Number(e.target.value) || 1))}
+                          className="mt-2 w-full rounded-xl border border-[#C6CFBB] bg-white px-3 py-2.5 text-sm text-[#173F32] outline-none focus:border-[#6B7F4E]"
+                        />
+                      </div>
+                    )}
+
+                    <div>
+                      <label className="text-xs font-semibold uppercase tracking-wider text-[#315A46]">
+                        Duration Override (min, optional)
+                      </label>
+                      <input
+                        type="number"
+                        min={1}
+                        max={1439}
+                        value={customDuration}
+                        onChange={(e) => setCustomDuration(e.target.value)}
+                        placeholder="Default from Therapy Master"
+                        className="mt-2 w-full rounded-xl border border-[#C6CFBB] bg-white px-3 py-2.5 text-sm text-[#173F32] outline-none placeholder:text-[#9A9185] focus:border-[#6B7F4E]"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Multi-select Therapy Master pills */}
+                  {!therapyLoading && therapies.length > 0 && (
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-[#315A46]">
+                          Multi-Select Therapies from Therapy Master
+                        </label>
+                        <button
+                          type="button"
+                          onClick={addSelectedMasterTherapies}
+                          disabled={selectedMasterIds.length === 0}
+                          className="rounded-lg bg-[#1F3D2E] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#315A46] disabled:cursor-not-allowed disabled:opacity-40"
+                        >
+                          + Add Selected ({selectedMasterIds.length})
+                        </button>
+                      </div>
+                      <div className="mt-2.5 flex flex-wrap gap-2">
+                        {therapies.map((therapy) => {
+                          const checked = selectedMasterIds.includes(therapy.id);
+                          return (
+                            <button
+                              key={therapy.id}
+                              type="button"
+                              onClick={() => toggleMasterTherapy(therapy.id)}
+                              className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
+                                checked
+                                  ? "border-[#1F3D2E] bg-[#1F3D2E] text-white shadow-sm"
+                                  : "border-[#C6CFBB] bg-white text-[#173F32] hover:bg-[#EAF0E3]"
+                              }`}
+                            >
+                              {checked ? "✓ " : ""}{therapy.name} ({therapy.durationMinutes}m)
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Quick single select */}
+                  <div className="flex flex-col gap-4 md:flex-row md:items-end border-t border-[#DDE4D3] pt-4">
 
                     <div className="flex-1">
                       <label className="text-sm font-semibold text-[#315A46]">
-                        Add Therapy to Day{" "}
+                        Or Add Single Therapy to Day{" "}
                         {selectedDay}
                       </label>
 
@@ -921,7 +1216,7 @@ function DoctorTherapyPlanPage() {
                       </h3>
 
                       <p className="text-sm text-[#766F63]">
-                        Therapies scheduled for this day.
+                        Therapies scheduled for this day (sequence &amp; duration configurable).
                       </p>
                     </div>
 
@@ -959,10 +1254,10 @@ function DoctorTherapyPlanPage() {
                         ({
                           item,
                           originalIndex,
-                        }) => (
+                        }, dayPos, dayList) => (
                           <div
                             key={`${item.day}-${item.therapyId}-${originalIndex}`}
-                            className="flex items-center justify-between rounded-xl border border-[#DDD7C9] bg-[#FAF9F5] p-4"
+                            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DDD7C9] bg-[#FAF9F5] p-4"
                           >
 
                             <div className="flex items-center gap-4">
@@ -980,27 +1275,57 @@ function DoctorTherapyPlanPage() {
                                   }
                                 </p>
 
-                                <p className="mt-1 text-sm text-[#766F63]">
-                                  {
-                                    item.durationMinutes
-                                  }{" "}
-                                  minutes
-                                </p>
+                                <div className="mt-1 flex items-center gap-2 text-xs text-[#766F63]">
+                                  <label>Duration (min):</label>
+                                  <input
+                                    type="number"
+                                    min={1}
+                                    max={1439}
+                                    value={item.durationMinutes}
+                                    onChange={(e) =>
+                                      updateItemDuration(
+                                        originalIndex,
+                                        Number(e.target.value)
+                                      )
+                                    }
+                                    className="w-20 rounded-lg border border-[#CFC8B9] bg-white px-2 py-1 text-xs font-semibold text-[#173F32] outline-none focus:border-[#6B7F4E]"
+                                  />
+                                </div>
                               </div>
 
                             </div>
 
-                            <button
-                              type="button"
-                              onClick={() =>
-                                removeTherapy(
-                                  originalIndex
-                                )
-                              }
-                              className="rounded-lg px-3 py-2 text-sm font-semibold text-[#9A594E] transition hover:bg-[#F5E8E4]"
-                            >
-                              Remove
-                            </button>
+                            <div className="flex items-center gap-1.5">
+                              <button
+                                type="button"
+                                disabled={dayPos === 0}
+                                onClick={() => moveTherapy(originalIndex, -1)}
+                                title="Move earlier in sequence"
+                                className="rounded-lg border border-[#DDD7C9] bg-white px-2.5 py-1.5 text-xs font-bold text-[#4E463D] transition hover:bg-[#EEF2E8] disabled:opacity-35"
+                              >
+                                ↑
+                              </button>
+                              <button
+                                type="button"
+                                disabled={dayPos === dayList.length - 1}
+                                onClick={() => moveTherapy(originalIndex, 1)}
+                                title="Move later in sequence"
+                                className="rounded-lg border border-[#DDD7C9] bg-white px-2.5 py-1.5 text-xs font-bold text-[#4E463D] transition hover:bg-[#EEF2E8] disabled:opacity-35"
+                              >
+                                ↓
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  removeTherapy(
+                                    originalIndex
+                                  )
+                                }
+                                className="rounded-lg px-3 py-1.5 text-xs font-semibold text-[#9A594E] transition hover:bg-[#F5E8E4]"
+                              >
+                                Remove
+                              </button>
+                            </div>
 
                           </div>
                         )
@@ -1034,6 +1359,137 @@ function DoctorTherapyPlanPage() {
 
           </div>
 
+        </section>
+
+        {/* =================================================
+            DIETARY, LIFESTYLE & MEDICINES
+            ================================================= */}
+
+        <section className="mt-6 rounded-2xl border border-[#D8D2C3] bg-[#FFFDF8] shadow-sm">
+          <div className="border-b border-[#DDD7C9] px-6 py-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6B7F4E]">
+              Pathya, Vihara &amp; Shamana Aushadhi
+            </p>
+            <h2 className="mt-1 text-lg font-semibold text-[#173F32]">
+              Dietary, Lifestyle &amp; Medicine Recommendations
+            </h2>
+            <p className="mt-1 text-sm text-[#766F63]">
+              Specify supportive Pathya diet, Dinacharya lifestyle guidance, and prescribed medicines where applicable.
+            </p>
+          </div>
+
+          <div className="grid gap-5 p-6 md:grid-cols-2">
+            <div>
+              <label className="text-sm font-semibold text-[#4E463D]">
+                Dietary Recommendations
+              </label>
+              <textarea
+                value={dietaryRecommendations}
+                onChange={(e) => setDietaryRecommendations(e.target.value)}
+                rows={3}
+                placeholder="e.g. Warm freshly cooked light meals, avoid cold/fermented foods..."
+                className="mt-2 w-full resize-none rounded-xl border border-[#CFC8B9] bg-[#FAF9F5] px-4 py-3 text-sm text-[#173F32] outline-none placeholder:text-[#9A9185] focus:border-[#6B7F4E] focus:ring-2 focus:ring-[#DDE7D6]"
+              />
+            </div>
+
+            <div>
+              <label className="text-sm font-semibold text-[#4E463D]">
+                Lifestyle Recommendations
+              </label>
+              <textarea
+                value={lifestyleRecommendations}
+                onChange={(e) => setLifestyleRecommendations(e.target.value)}
+                rows={3}
+                placeholder="e.g. Rest 30m post therapy, avoid daytime sleep & cold breeze..."
+                className="mt-2 w-full resize-none rounded-xl border border-[#CFC8B9] bg-[#FAF9F5] px-4 py-3 text-sm text-[#173F32] outline-none placeholder:text-[#9A9185] focus:border-[#6B7F4E] focus:ring-2 focus:ring-[#DDE7D6]"
+              />
+            </div>
+
+            <div className="md:col-span-2 border-t border-[#ECEFE6] pt-4">
+              <div className="flex items-center justify-between">
+                <label className="text-sm font-semibold text-[#4E463D]">
+                  Prescribed Medicines (Optional)
+                </label>
+                <button
+                  type="button"
+                  onClick={addMedicineRow}
+                  className="rounded-lg border border-[#C6CFBB] bg-[#F1F4EC] px-3 py-1.5 text-xs font-semibold text-[#1F3D2E] transition hover:bg-[#E4EAD9]"
+                >
+                  + Add Medicine
+                </button>
+              </div>
+
+              {prescribedMedicines.length === 0 ? (
+                <p className="mt-2 text-xs italic text-[#91897C]">
+                  No medicines added. Click &ldquo;+ Add Medicine&rdquo; if supportive oral formulations are needed.
+                </p>
+              ) : (
+                <div className="mt-3 space-y-3">
+                  {prescribedMedicines.map((med, idx) => (
+                    <div
+                      key={idx}
+                      className="grid gap-2.5 rounded-xl border border-[#DDD7C9] bg-[#FAF9F5] p-3.5 sm:grid-cols-6"
+                    >
+                      <input
+                        type="text"
+                        placeholder="Medicine Name *"
+                        value={med.medicineName}
+                        onChange={(e) => updateMedicineRow(idx, "medicineName", e.target.value)}
+                        className="rounded-lg border border-[#CFC8B9] bg-white px-3 py-2 text-xs text-[#173F32] outline-none focus:border-[#6B7F4E]"
+                      />
+                      <input
+                        type="text"
+                        placeholder="Formulation (e.g. Kashayam)"
+                        value={med.formulation || ""}
+                        onChange={(e) => updateMedicineRow(idx, "formulation", e.target.value)}
+                        className="rounded-lg border border-[#CFC8B9] bg-white px-3 py-2 text-xs text-[#173F32] outline-none focus:border-[#6B7F4E]"
+                      />
+                      <input
+                        type="text"
+                        placeholder="Dosage (e.g. 15 ml)"
+                        value={med.dosage}
+                        onChange={(e) => updateMedicineRow(idx, "dosage", e.target.value)}
+                        className="rounded-lg border border-[#CFC8B9] bg-white px-3 py-2 text-xs text-[#173F32] outline-none focus:border-[#6B7F4E]"
+                      />
+                      <input
+                        type="text"
+                        placeholder="Timing (e.g. After food)"
+                        value={med.timing}
+                        onChange={(e) => updateMedicineRow(idx, "timing", e.target.value)}
+                        className="rounded-lg border border-[#CFC8B9] bg-white px-3 py-2 text-xs text-[#173F32] outline-none focus:border-[#6B7F4E]"
+                      />
+                      <input
+                        type="number"
+                        min={1}
+                        placeholder="Days"
+                        value={med.durationDays ?? 14}
+                        onChange={(e) =>
+                          updateMedicineRow(idx, "durationDays", Number(e.target.value) || 1)
+                        }
+                        className="rounded-lg border border-[#CFC8B9] bg-white px-3 py-2 text-xs text-[#173F32] outline-none focus:border-[#6B7F4E]"
+                      />
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="text"
+                          placeholder="Instructions"
+                          value={med.instructions || ""}
+                          onChange={(e) => updateMedicineRow(idx, "instructions", e.target.value)}
+                          className="w-full rounded-lg border border-[#CFC8B9] bg-white px-3 py-2 text-xs text-[#173F32] outline-none focus:border-[#6B7F4E]"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => removeMedicineRow(idx)}
+                          className="shrink-0 rounded-lg px-2 py-1.5 text-xs font-semibold text-[#9A594E] hover:bg-[#F5E8E4]"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
         </section>
 
         {/* =================================================

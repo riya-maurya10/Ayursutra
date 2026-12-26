@@ -62,7 +62,6 @@ import DoctorSettingsPage from "./pages/doctor/DoctorSettingsPage";
 
 import TherapistDashboard from "./pages/therapist/TherapistDashboard";
 import TherapistLayout from "./layouts/TherapistLayout";
-import TherapistAppointmentsPage from "./pages/therapist/TherapistAppointmentsPage";
 import AssignedPatientsPage from "./pages/therapist/AssignedPatientsPage";
 import TherapistPatientDetailsPage from "./pages/therapist/TherapistPatientDetailsPage";
 import TherapistSessionsPage from "./pages/therapist/TherapistSessionsPage";
@@ -338,11 +337,6 @@ function App() {
           <Route
             path="/therapist"
             element={<TherapistDashboard />}
-          />
-
-          <Route
-            path="/therapist/appointments"
-            element={<TherapistAppointmentsPage />}
           />
 
           <Route

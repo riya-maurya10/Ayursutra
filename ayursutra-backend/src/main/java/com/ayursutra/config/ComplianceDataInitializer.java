@@ -8,11 +8,13 @@ import com.ayursutra.repository.ComplianceChapterRepository;
 import com.ayursutra.repository.ComplianceChecklistRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 
 @Component
+@Profile("!scheduler-test")
 @RequiredArgsConstructor
 public class ComplianceDataInitializer implements CommandLineRunner {
 

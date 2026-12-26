@@ -82,18 +82,18 @@ function ReceptionistPatientDetailsPage() {
 
   if (error || !patient) {
     return (
-      <div className="space-y-6">
+      <div className="mx-auto max-w-6xl space-y-6 py-2">
 
         <button
           type="button"
           onClick={() => navigate("/receptionist/patients")}
-          className="inline-flex items-center gap-2 rounded-xl border border-[#DCC8A3] bg-white px-4 py-2.5 text-sm font-medium text-[#1F3D2E] transition hover:border-[#6B7F4E] hover:bg-[#F1F3E9]"
+          className="inline-flex items-center gap-2 rounded-xl border border-[#1F3D2E]/25 bg-white px-4 py-2.5 text-sm font-medium text-[#1F3D2E] shadow-xs transition hover:border-[#1F3D2E]/45 hover:bg-[#F2F6F0]"
         >
           <ArrowLeft size={17} />
           Back to Patients
         </button>
 
-        <div className="rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700">
+        <div className="rounded-2xl border border-[#E6C7C1] bg-[#FDF0ED] px-5 py-4 text-sm text-[#914D43]">
           {error || "Patient details could not be found."}
         </div>
 
@@ -102,24 +102,24 @@ function ReceptionistPatientDetailsPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-6xl space-y-7 py-2">
 
       {/* =====================================================
           PAGE HEADER
       ===================================================== */}
 
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
 
         <div>
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#6B7F4E]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#71834F]">
             Front Desk
           </p>
 
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#1F3D2E]">
+          <h1 className="mt-1.5 text-3xl font-semibold tracking-tight text-[#1F3D2E]">
             Patient Details
           </h1>
 
-          <p className="mt-1 text-sm text-[#7A806F]">
+          <p className="mt-1.5 text-sm text-[#7A806F]">
             View registered patient information.
           </p>
         </div>
@@ -127,7 +127,7 @@ function ReceptionistPatientDetailsPage() {
         <button
           type="button"
           onClick={() => navigate("/receptionist/patients")}
-          className="inline-flex w-fit items-center gap-2 rounded-xl border border-[#DCC8A3] bg-white px-4 py-2.5 text-sm font-medium text-[#1F3D2E] transition hover:border-[#6B7F4E] hover:bg-[#F1F3E9]"
+          className="inline-flex w-fit items-center gap-2 rounded-xl border border-[#1F3D2E]/25 bg-white px-4 py-2.5 text-sm font-medium text-[#1F3D2E] shadow-xs transition hover:border-[#1F3D2E]/45 hover:bg-[#F2F6F0]"
         >
           <ArrowLeft size={17} />
           Back to Patients
@@ -139,28 +139,28 @@ function ReceptionistPatientDetailsPage() {
           PATIENT PROFILE HEADER
       ===================================================== */}
 
-      <div className="overflow-hidden rounded-3xl border border-[#E6DDCC] bg-white shadow-sm">
+      <div className="overflow-hidden rounded-3xl border border-[#DCE5D5] bg-white shadow-sm">
 
-        <div className="border-b border-[#EEE7D9] bg-[#FCFBF7] px-6 py-6 md:px-8">
+        <div className="border-b border-[#ECE6D8] bg-[#FCFBF7] px-6 py-7 md:px-8">
 
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
 
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#F1F3E9]">
+            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-[#D4E2CF] bg-[#EEF3EA] shadow-xs">
               <UserRound
-                size={30}
-                className="text-[#6B7F4E]"
+                size={34}
+                className="text-[#4F6B43]"
               />
             </div>
 
             <div className="min-w-0">
 
-              <h2 className="text-2xl font-semibold text-[#1F3D2E]">
+              <h2 className="text-2xl font-semibold tracking-tight text-[#1F3D2E] sm:text-[26px]">
                 {patient.fullName}
               </h2>
 
-              <p className="mt-1 text-sm text-[#7A806F]">
+              <span className="mt-2 inline-flex items-center rounded-full border border-[#DCE5D5] bg-[#F3F6F0] px-3 py-1 text-xs font-medium text-[#53683D]">
                 Patient ID: {patient.id}
-              </p>
+              </span>
 
             </div>
 
@@ -178,23 +178,20 @@ function ReceptionistPatientDetailsPage() {
 
             {/* Age */}
 
-            <div className="rounded-2xl border border-[#EEE7D9] bg-[#FCFBF7] p-5">
+            <div className="h-full rounded-2xl border border-[#D5E1F0] bg-[#EAF1F8] p-5 shadow-xs transition duration-200 hover:border-[#C2D4EB]">
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3.5">
 
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F1F3E9]">
-                  <CalendarDays
-                    size={18}
-                    className="text-[#6B7F4E]"
-                  />
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DCE8F5] text-[#365F91]">
+                  <CalendarDays size={19} />
                 </div>
 
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#8A8F7F]">
+                <div className="min-w-0">
+                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#4E6D94]">
                     Age
                   </p>
 
-                  <p className="mt-1 text-sm font-semibold text-[#1F3D2E]">
+                  <p className="mt-1 text-base font-semibold text-[#365F91]">
                     {patient.age ?? "Not provided"}
                   </p>
                 </div>
@@ -205,23 +202,20 @@ function ReceptionistPatientDetailsPage() {
 
             {/* Gender */}
 
-            <div className="rounded-2xl border border-[#EEE7D9] bg-[#FCFBF7] p-5">
+            <div className="h-full rounded-2xl border border-[#E9DCC8] bg-[#F5EFE5] p-5 shadow-xs transition duration-200 hover:border-[#DEC9AA]">
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3.5">
 
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F8F1E5]">
-                  <UserRound
-                    size={18}
-                    className="text-[#8A684D]"
-                  />
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EDE1CF] text-[#936B3D]">
+                  <UserRound size={19} />
                 </div>
 
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#8A8F7F]">
+                <div className="min-w-0">
+                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#7E613E]">
                     Gender
                   </p>
 
-                  <p className="mt-1 text-sm font-semibold text-[#1F3D2E]">
+                  <p className="mt-1 text-base font-semibold text-[#936B3D]">
                     {patient.gender || "Not provided"}
                   </p>
                 </div>
@@ -232,24 +226,21 @@ function ReceptionistPatientDetailsPage() {
 
             {/* Phone */}
 
-            <div className="rounded-2xl border border-[#EEE7D9] bg-[#FCFBF7] p-5">
+            <div className="h-full rounded-2xl border border-[#CFE4D9] bg-[#EAF3EF] p-5 shadow-xs transition duration-200 hover:border-[#BCD9CB]">
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3.5">
 
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F1F3E9]">
-                  <Phone
-                    size={18}
-                    className="text-[#6B7F4E]"
-                  />
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DCECE3] text-[#34765E]">
+                  <Phone size={19} />
                 </div>
 
                 <div className="min-w-0">
 
-                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#8A8F7F]">
+                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#4A7565]">
                     Phone
                   </p>
 
-                  <p className="mt-1 truncate text-sm font-semibold text-[#1F3D2E]">
+                  <p className="mt-1 truncate text-base font-semibold text-[#34765E]">
                     {patient.phone || "Not provided"}
                   </p>
 
@@ -261,24 +252,21 @@ function ReceptionistPatientDetailsPage() {
 
             {/* Email */}
 
-            <div className="rounded-2xl border border-[#EEE7D9] bg-[#FCFBF7] p-5">
+            <div className="h-full rounded-2xl border border-[#DED6ED] bg-[#F0EDF7] p-5 shadow-xs transition duration-200 hover:border-[#CFC4E4]">
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3.5">
 
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F8F1E5]">
-                  <Mail
-                    size={18}
-                    className="text-[#8A684D]"
-                  />
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E5DFF0] text-[#76649A]">
+                  <Mail size={19} />
                 </div>
 
                 <div className="min-w-0">
 
-                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#8A8F7F]">
+                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#6E6089]">
                     Email
                   </p>
 
-                  <p className="mt-1 truncate text-sm font-semibold text-[#1F3D2E]">
+                  <p className="mt-1 truncate text-base font-semibold text-[#76649A]">
                     {patient.email || "Not provided"}
                   </p>
 
@@ -294,24 +282,21 @@ function ReceptionistPatientDetailsPage() {
               ADDRESS
           ================================================= */}
 
-          <div className="mt-5 rounded-2xl border border-[#EEE7D9] bg-[#FCFBF7] p-5">
+          <div className="mt-5 rounded-2xl border border-[#D4E1CD] bg-[#EEF3EA]/75 p-5 sm:p-6">
 
-            <div className="flex items-start gap-3">
+            <div className="flex items-start gap-3.5">
 
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F1F3E9]">
-                <MapPin
-                  size={18}
-                  className="text-[#6B7F4E]"
-                />
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E1EAD9] text-[#4F6B43]">
+                <MapPin size={19} />
               </div>
 
               <div className="min-w-0">
 
-                <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#8A8F7F]">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#53683D]">
                   Address
                 </p>
 
-                <p className="mt-1 text-sm leading-6 text-[#42564D]">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#2F4A3B]">
                   {patient.address || "Address not provided"}
                 </p>
 
@@ -325,24 +310,21 @@ function ReceptionistPatientDetailsPage() {
               MEDICAL HISTORY
           ================================================= */}
 
-          <div className="mt-5 rounded-2xl border border-[#EEE7D9] bg-[#FCFBF7] p-5">
+          <div className="mt-5 rounded-2xl border border-[#E9DCC8] bg-[#FAF6EE] p-5 sm:p-6">
 
-            <div className="flex items-start gap-3">
+            <div className="flex items-start gap-3.5">
 
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F8F1E5]">
-                <HeartPulse
-                  size={18}
-                  className="text-[#8A684D]"
-                />
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F2E5D5] text-[#A46A4C]">
+                <HeartPulse size={19} />
               </div>
 
               <div className="min-w-0">
 
-                <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#8A8F7F]">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8E5B40]">
                   Medical History
                 </p>
 
-                <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[#42564D]">
+                <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-[#3F4A43]">
                   {patient.medicalHistory ||
                     "No medical history provided."}
                 </p>

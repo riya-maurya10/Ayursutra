@@ -39,7 +39,7 @@ function ReceptionistEquipmentPage() {
   >([]);
 
   const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] =
+  const [, setRefreshing] =
     useState(false);
 
   const [error, setError] = useState("");
@@ -582,56 +582,35 @@ function ReceptionistEquipmentPage() {
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] p-6 md:p-8">
+      <div className="mx-auto max-w-7xl">
 
       {/* HEADER */}
 
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-[#6B7F4E]">
-            AyurSutra
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#71834F]">
+            INVENTORY MANAGEMENT
           </p>
 
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#1F3D2E]">
+          <h1 className="mt-1.5 text-3xl font-semibold tracking-tight text-[#1F3D2E]">
             Equipment
           </h1>
 
-          <p className="mt-2 max-w-2xl text-sm text-[#6A6258] md:text-base">
+          <p className="mt-1.5 max-w-2xl text-sm text-[#6A6258] md:text-base">
             Manage therapy equipment,
             quantities, availability and
             room assignments.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center">
           <button
             type="button"
             onClick={openAddForm}
-            className="flex items-center gap-2 rounded-xl bg-[#1F3D2E] px-4 py-3 text-sm font-medium text-white transition hover:bg-[#6B7F4E]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#1F3D2E] px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[#294C3A]"
           >
             <Plus size={18} />
             Add Equipment
-          </button>
-
-          <button
-            type="button"
-            onClick={() =>
-              loadData(true)
-            }
-            disabled={
-              loading || refreshing
-            }
-            title="Refresh"
-            aria-label="Refresh"
-            className="flex items-center justify-center rounded-xl border border-[#DCC8A3] bg-white p-3 text-[#1F3D2E] transition hover:bg-[#F4F0E7] disabled:opacity-60"
-          >
-            <RefreshCw
-              size={18}
-              className={
-                refreshing
-                  ? "animate-spin"
-                  : ""
-              }
-            />
           </button>
         </div>
       </div>
@@ -639,7 +618,7 @@ function ReceptionistEquipmentPage() {
       {/* ERROR */}
 
       {error && (
-        <div className="mt-6 flex items-center justify-between rounded-xl border border-[#E6C7C1] bg-[#FDF0ED] px-4 py-3 text-sm text-[#914D43]">
+        <div className="mt-6 flex items-center justify-between rounded-2xl border border-[#E6C7C1] bg-[#FDF0ED] px-5 py-3.5 text-sm font-medium text-[#914D43]">
           <span>{error}</span>
 
           <button
@@ -647,6 +626,7 @@ function ReceptionistEquipmentPage() {
             onClick={() =>
               setError("")
             }
+            className="rounded-lg p-1 transition hover:bg-[#F6DDD8]"
           >
             <X size={16} />
           </button>
@@ -655,96 +635,84 @@ function ReceptionistEquipmentPage() {
 
       {/* SUMMARY */}
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
 
-        <div className="rounded-2xl border border-[#E8E2D5] bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
+        <div className="h-full rounded-2xl border border-[#D5E1F0] bg-[#EEF3FA] p-6 shadow-sm transition duration-200 hover:border-[#C2D4EB] hover:bg-[#E7EFF9] hover:shadow-md">
+          <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm text-[#7A806F]">
+              <p className="text-sm font-medium text-[#365F91]">
                 Equipment Items
               </p>
 
-              <p className="mt-2 text-2xl font-semibold text-[#1F3D2E]">
+              <p className="mt-2.5 text-3xl font-semibold tracking-tight text-[#365F91]">
                 {loading
                   ? "—"
                   : equipmentItems}
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#F1EBDD] p-3">
-              <Package
-                size={20}
-                className="text-[#806B45]"
-              />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DCE8F5] text-[#365F91]">
+              <Package size={20} />
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E8E2D5] bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
+        <div className="h-full rounded-2xl border border-[#E9DCC8] bg-[#F5EFE5] p-6 shadow-sm transition duration-200 hover:border-[#DEC9AA] hover:bg-[#EFE7DA] hover:shadow-md">
+          <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm text-[#7A806F]">
+              <p className="text-sm font-medium text-[#936B3D]">
                 Total Quantity
               </p>
 
-              <p className="mt-2 text-2xl font-semibold text-[#1F3D2E]">
+              <p className="mt-2.5 text-3xl font-semibold tracking-tight text-[#936B3D]">
                 {loading
                   ? "—"
                   : totalEquipment}
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#EEF1E6] p-2.5">
-              <Users
-                size={20}
-                className="text-[#53683D]"
-              />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EDE1CF] text-[#936B3D]">
+              <Users size={20} />
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E8E2D5] bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
+        <div className="h-full rounded-2xl border border-[#CFE4D9] bg-[#EAF3EF] p-6 shadow-sm transition duration-200 hover:border-[#BCD9CB] hover:bg-[#E2EFE9] hover:shadow-md">
+          <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm text-[#7A806F]">
+              <p className="text-sm font-medium text-[#34765E]">
                 Available Quantity
               </p>
 
-              <p className="mt-2 text-2xl font-semibold text-[#1F3D2E]">
+              <p className="mt-2.5 text-3xl font-semibold tracking-tight text-[#34765E]">
                 {loading
                   ? "—"
                   : totalAvailable}
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#E8F2EA] p-3">
-              <CheckCircle2
-                size={20}
-                className="text-[#2E6847]"
-              />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DCECE3] text-[#34765E]">
+              <CheckCircle2 size={20} />
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E8E2D5] bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
+        <div className="h-full rounded-2xl border border-[#DED6ED] bg-[#F0EDF7] p-6 shadow-sm transition duration-200 hover:border-[#CFC4E4] hover:bg-[#EAE5F5] hover:shadow-md">
+          <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm text-[#7A806F]">
+              <p className="text-sm font-medium text-[#76649A]">
                 Active Equipment
               </p>
 
-              <p className="mt-2 text-2xl font-semibold text-[#1F3D2E]">
+              <p className="mt-2.5 text-3xl font-semibold tracking-tight text-[#76649A]">
                 {loading
                   ? "—"
                   : activeEquipment}
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#EAF1F5] p-3">
-              <CheckCircle2
-                size={20}
-                className="text-[#3D6074]"
-              />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E5DFF0] text-[#76649A]">
+              <CheckCircle2 size={20} />
             </div>
           </div>
         </div>
@@ -752,13 +720,13 @@ function ReceptionistEquipmentPage() {
 
       {/* SEARCH */}
 
-      <div className="mt-6 rounded-2xl border border-[#E8E2D5] bg-white p-5 shadow-sm">
-        <div className="flex flex-col gap-4 lg:flex-row">
+      <div className="mt-7 rounded-2xl border border-[#C8DCCB] bg-white p-5 shadow-sm">
+        <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center">
 
           <div className="relative flex-1">
             <Search
               size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8A8174]"
+              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#71834F]"
             />
 
             <input
@@ -770,7 +738,7 @@ function ReceptionistEquipmentPage() {
                 )
               }
               placeholder="Search equipment, code, type or room..."
-              className="w-full rounded-xl border border-[#DED8CB] bg-[#FCFBF8] py-3 pl-11 pr-4 text-sm text-[#1F3D2E] outline-none placeholder:text-[#A39B8E] focus:border-[#9AA88A] focus:ring-2 focus:ring-[#EEF1E6]"
+              className="h-12 w-full rounded-xl border border-[#DED8CB] bg-[#FCFBF8] pl-11 pr-4 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#8E9588] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
             />
           </div>
 
@@ -781,7 +749,7 @@ function ReceptionistEquipmentPage() {
                 event.target.value
               )
             }
-            className="rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none"
+            className="h-12 rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 text-sm text-[#1F3D2E] outline-none transition focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
           >
             <option value="ALL">
               All Types
@@ -806,7 +774,7 @@ function ReceptionistEquipmentPage() {
                 event.target.value
               )
             }
-            className="rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none"
+            className="h-12 rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 text-sm text-[#1F3D2E] outline-none transition focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
           >
             <option value="ALL">
               All Status
@@ -828,7 +796,7 @@ function ReceptionistEquipmentPage() {
             <button
               type="button"
               onClick={clearFilters}
-              className="flex items-center justify-center gap-2 rounded-xl border border-[#DED8CB] px-4 py-3 text-sm font-medium text-[#6A6258] hover:bg-[#F4F0E7]"
+              className="inline-flex h-12 items-center justify-center gap-1.5 rounded-xl border border-[#DCE5D5] bg-[#F7F6F0] px-4 text-sm font-medium text-[#5F6F5C] transition hover:border-[#C5D2BD] hover:bg-[#EEF3EA] hover:text-[#1F3D2E]"
             >
               <X size={16} />
               Clear
@@ -839,48 +807,49 @@ function ReceptionistEquipmentPage() {
 
       {/* CARDS */}
 
-      <div className="mt-6">
+      <div className="mt-7">
 
         {loading ? (
-          <div className="rounded-2xl border border-[#E8E2D5] bg-white px-6 py-16 text-center shadow-sm">
-            <RefreshCw
-              size={24}
-              className="mx-auto animate-spin text-[#6B7F4E]"
-            />
+          <div className="rounded-2xl border border-[#DCE5D5] bg-white px-6 py-16 text-center shadow-sm">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF3EA]">
+              <RefreshCw
+                size={22}
+                className="animate-spin text-[#4F6B43]"
+              />
+            </div>
 
-            <p className="mt-4 text-sm text-[#7A806F]">
+            <p className="mt-4 text-sm font-medium text-[#5F6F5C]">
               Loading equipment...
             </p>
           </div>
         ) : filteredEquipment.length ===
           0 ? (
-          <div className="rounded-2xl border border-dashed border-[#D8D0C1] bg-white px-6 py-16 text-center shadow-sm">
-            <Package
-              size={30}
-              className="mx-auto text-[#9AA08D]"
-            />
+          <div className="rounded-2xl border border-dashed border-[#CFD9C8] bg-white px-6 py-16 text-center shadow-sm">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EEF3EA] text-[#53683D]">
+              <Package size={24} />
+            </div>
 
             <h2 className="mt-4 text-base font-semibold text-[#1F3D2E]">
               No equipment found
             </h2>
 
-            <p className="mt-1 text-sm text-[#8A8174]">
+            <p className="mt-1.5 text-sm text-[#7A806F]">
               Try changing your search
               or filters.
             </p>
           </div>
         ) : (
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {filteredEquipment.map(
               (item) => (
                 <div
                   key={item.id}
-                  className="group h-full rounded-2xl border border-[#E8E2D5] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#D8C9AC] hover:shadow-md"
+                  className="group flex h-full flex-col rounded-2xl border border-[#C8DCCB] bg-white p-6 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-[#8EAF95] hover:shadow-sm"
                 >
 
                   {/* CARD HEADER */}
 
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-start justify-between gap-3">
 
                     <button
                       type="button"
@@ -889,21 +858,18 @@ function ReceptionistEquipmentPage() {
                           item
                         )
                       }
-                      className="flex min-w-0 items-start gap-3 text-left"
+                      className="flex min-w-0 items-start gap-3.5 text-left"
                     >
-                      <div className="rounded-xl bg-[#EEF1E6] p-2.5">
-                        <Package
-                          size={20}
-                          className="text-[#53683D]"
-                        />
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#1F3D2E]">
+                        <Package size={20} />
                       </div>
 
                       <div className="min-w-0">
-                        <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#8A8174]">
+                        <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#7A806F]">
                           {item.equipmentCode}
                         </p>
 
-                        <h2 className="mt-1 truncate text-sm font-semibold text-[#1F3D2E]">
+                        <h2 className="mt-1 truncate text-base font-semibold text-[#1F3D2E]">
                           {item.name}
                         </h2>
                       </div>
@@ -912,8 +878,8 @@ function ReceptionistEquipmentPage() {
                     <span
                       className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium ${
                         item.active
-                          ? "bg-[#E8F2E8] text-[#3F6B45]"
-                          : "bg-[#F1EDE7] text-[#81786C]"
+                          ? "border border-[#CFE4D9] bg-[#EAF3EF] text-[#2F684E]"
+                          : "border border-[#E9DCC8] bg-[#F5EFE5] text-[#936B3D]"
                       }`}
                     >
                       {item.active
@@ -925,7 +891,7 @@ function ReceptionistEquipmentPage() {
                   {/* TYPE */}
 
                   <div className="mt-4">
-                    <span className="rounded-full bg-[#F1EBDD] px-3 py-1.5 text-xs font-medium text-[#8A6A3F]">
+                    <span className="inline-flex items-center rounded-full border border-[#E9DCC8] bg-[#F5EFE5] px-3 py-1 text-xs font-medium text-[#936B3D]">
                       {formatValue(
                         item.type
                       )}
@@ -941,9 +907,9 @@ function ReceptionistEquipmentPage() {
                         item
                       )
                     }
-                    className="mt-4 min-h-[56px] text-left"
+                    className="mt-4 min-h-[48px] text-left"
                   >
-                    <p className="line-clamp-2 text-sm leading-5 text-[#6A6258]">
+                    <p className="line-clamp-2 text-sm leading-6 text-[#5F665D]">
                       {item.description ||
                         "No description available for this equipment."}
                     </p>
@@ -951,24 +917,24 @@ function ReceptionistEquipmentPage() {
 
                   {/* QUANTITY */}
 
-                  <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[#EEE9DE] pt-3">
-                    <div>
-                      <p className="text-xs text-[#8A8174]">
+                  <div className="mt-4 grid grid-cols-2 gap-3">
+                    <div className="rounded-xl border border-[#D4E1CD] bg-[#EEF3EA]/75 px-3.5 py-2.5">
+                      <p className="text-xs text-[#4F6B43]">
                         Quantity
                       </p>
 
-                      <p className="mt-1 text-sm font-semibold text-[#1F3D2E]">
+                      <p className="mt-0.5 text-base font-semibold text-[#1F3D2E]">
                         {item.quantity ??
                           0}
                       </p>
                     </div>
 
-                    <div>
-                      <p className="text-xs text-[#8A8174]">
+                    <div className="rounded-xl border border-[#CFE4D9] bg-[#EAF3EF] px-3.5 py-2.5">
+                      <p className="text-xs text-[#4A7565]">
                         Available
                       </p>
 
-                      <p className="mt-1 text-sm font-semibold text-[#53683D]">
+                      <p className="mt-0.5 text-base font-semibold text-[#34765E]">
                         {item.availableQuantity ??
                           0}
                       </p>
@@ -977,18 +943,18 @@ function ReceptionistEquipmentPage() {
 
                   {/* ROOM */}
 
-                  <div className="mt-3 flex items-center gap-2 border-t border-[#EEE9DE] pt-3">
+                  <div className="mt-3.5 flex items-center gap-2.5 rounded-xl border border-[#ECEFE6] bg-[#FAFBF8] px-3.5 py-2.5">
                     <Users
-                      size={16}
-                      className="text-[#8A927F]"
+                      size={15}
+                      className="shrink-0 text-[#4F6B43]"
                     />
 
                     <div className="min-w-0">
-                      <p className="text-xs text-[#8A8174]">
+                      <p className="text-[11px] font-medium text-[#7A806F]">
                         Assigned Room
                       </p>
 
-                      <p className="mt-0.5 truncate text-sm font-medium text-[#53604F]">
+                      <p className="truncate text-sm font-medium text-[#1F3D2E]">
                         {getRoomDisplay(
                           item.roomId
                         )}
@@ -998,12 +964,12 @@ function ReceptionistEquipmentPage() {
 
                   {/* STATUS */}
 
-                  <div className="mt-2">
-                    <span className="text-xs text-[#8A8174]">
-                      Status:{" "}
+                  <div className="mt-3.5 flex items-center justify-between">
+                    <span className="text-xs text-[#7A806F]">
+                      Status
                     </span>
 
-                    <span className="text-xs font-medium text-[#53604F]">
+                    <span className="inline-flex items-center rounded-full border border-[#D5E1F0] bg-[#EEF3FA] px-2.5 py-0.5 text-xs font-medium text-[#365F91]">
                       {formatValue(
                         item.status
                       )}
@@ -1012,7 +978,8 @@ function ReceptionistEquipmentPage() {
 
                   {/* ACTIONS */}
 
-                  <div className="mt-3 flex items-center gap-2 border-t border-[#EEE9DE] pt-3">
+                  <div className="mt-auto pt-4">
+                  <div className="flex items-center gap-2 border-t border-[#ECEFE6] pt-4">
 
                     <button
                       type="button"
@@ -1021,7 +988,7 @@ function ReceptionistEquipmentPage() {
                           item
                         )
                       }
-                      className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#DCC8A3] px-2.5 py-1.5 text-xs font-medium text-[#1F3D2E] transition hover:bg-[#F4F0E7]"
+                      className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#C7D7C2] bg-white px-3 text-xs font-medium text-[#1F3D2E] transition hover:border-[#9EB89B] hover:bg-[#F3F7F1]"
                     >
                       <Edit size={14} />
                       Edit
@@ -1034,10 +1001,10 @@ function ReceptionistEquipmentPage() {
                           item
                         )
                       }
-                      className={`flex-1 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
+                      className={`inline-flex h-10 flex-1 items-center justify-center rounded-xl px-3 text-xs font-medium transition ${
                         item.active
-                          ? "border border-[#E6C7C1] text-[#914D43] hover:bg-[#FDF0ED]"
-                          : "border border-[#C9D6BD] text-[#53683D] hover:bg-[#EEF1E6]"
+                          ? "border border-[#C7D7C2] bg-[#F4F7F2] text-[#37513D] hover:border-[#9EB89B] hover:bg-[#EAF1E6]"
+                          : "bg-[#1F3D2E] text-white hover:bg-[#294C3A]"
                       }`}
                     >
                       {item.active
@@ -1054,12 +1021,13 @@ function ReceptionistEquipmentPage() {
                       }
                       title="Delete Equipment"
                       aria-label="Delete Equipment"
-                      className="rounded-lg border border-[#E6C7C1] p-1.5 text-[#914D43] transition hover:bg-[#FDF0ED]"
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E6C7C1] bg-[#FDF6F5] text-[#A05249] transition hover:bg-[#FAE9E6] hover:text-[#873E36]"
                     >
                       <Trash2
-                        size={14}
+                        size={15}
                       />
                     </button>
+                  </div>
                   </div>
                 </div>
               )
@@ -1074,7 +1042,7 @@ function ReceptionistEquipmentPage() {
 
       {selectedEquipment && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-4 backdrop-blur-[2px]"
           onClick={() =>
             setSelectedEquipment(
               null
@@ -1082,26 +1050,26 @@ function ReceptionistEquipmentPage() {
           }
         >
           <div
-            className="w-full max-w-xl rounded-2xl bg-white shadow-xl"
+            className="w-full max-w-xl overflow-hidden rounded-2xl border border-[#DCE5D5] bg-white shadow-2xl"
             onClick={(event) =>
               event.stopPropagation()
             }
           >
-            <div className="flex items-start justify-between border-b border-[#EEE9DE] px-6 py-5">
+            <div className="flex items-start justify-between gap-4 border-b border-[#ECE6D8] bg-[#FAF8F2] px-6 py-5">
               <div>
-                <p className="text-xs font-medium uppercase tracking-[0.15em] text-[#6B7F4E]">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#71834F]">
                   Equipment Details
                 </p>
 
-                <h2 className="mt-2 text-xl font-semibold text-[#1F3D2E]">
+                <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#1F3D2E]">
                   {selectedEquipment.name}
                 </h2>
 
-                <p className="mt-1 text-sm text-[#8A8174]">
+                <span className="mt-2 inline-flex items-center rounded-full border border-[#DCE5D5] bg-white px-2.5 py-0.5 text-xs font-medium uppercase tracking-wider text-[#5F6F5C]">
                   {
                     selectedEquipment.equipmentCode
                   }
-                </p>
+                </span>
               </div>
 
               <button
@@ -1111,7 +1079,7 @@ function ReceptionistEquipmentPage() {
                     null
                   )
                 }
-                className="rounded-lg p-2 text-[#7A806F] hover:bg-[#F4F0E7]"
+                className="rounded-xl p-2 text-[#7A806F] transition hover:bg-[#EFECE3] hover:text-[#1F3D2E]"
               >
                 <X size={19} />
               </button>
@@ -1119,8 +1087,8 @@ function ReceptionistEquipmentPage() {
 
             <div className="space-y-5 px-6 py-6">
 
-              <div className="flex flex-wrap gap-3">
-                <span className="rounded-full bg-[#F1EBDD] px-3 py-1.5 text-xs font-medium text-[#8A6A3F]">
+              <div className="flex flex-wrap gap-2.5">
+                <span className="rounded-full border border-[#E9DCC8] bg-[#F5EFE5] px-3 py-1.5 text-xs font-medium text-[#936B3D]">
                   {formatValue(
                     selectedEquipment.type
                   )}
@@ -1129,8 +1097,8 @@ function ReceptionistEquipmentPage() {
                 <span
                   className={`rounded-full px-3 py-1.5 text-xs font-medium ${
                     selectedEquipment.active
-                      ? "bg-[#E8F2E8] text-[#3F6B45]"
-                      : "bg-[#F1EDE7] text-[#81786C]"
+                      ? "border border-[#CFE4D9] bg-[#EAF3EF] text-[#34765E]"
+                      : "border border-[#E9DCC8] bg-[#F5EFE5] text-[#936B3D]"
                   }`}
                 >
                   {selectedEquipment.active
@@ -1140,12 +1108,12 @@ function ReceptionistEquipmentPage() {
               </div>
 
               <div className="grid gap-3 sm:grid-cols-3">
-                <div className="rounded-xl bg-[#F8F6F0] px-4 py-3">
-                  <p className="text-xs text-[#8A8174]">
+                <div className="rounded-xl border border-[#E9DCC8] bg-[#F5EFE5] px-4 py-3.5">
+                  <p className="text-xs font-medium text-[#7E613E]">
                     Quantity
                   </p>
 
-                  <p className="mt-1 text-sm font-semibold text-[#1F3D2E]">
+                  <p className="mt-1 text-base font-semibold text-[#936B3D]">
                     {
                       selectedEquipment.quantity ??
                       0
@@ -1153,12 +1121,12 @@ function ReceptionistEquipmentPage() {
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-[#F8F6F0] px-4 py-3">
-                  <p className="text-xs text-[#8A8174]">
+                <div className="rounded-xl border border-[#CFE4D9] bg-[#EAF3EF] px-4 py-3.5">
+                  <p className="text-xs font-medium text-[#4A7565]">
                     Available
                   </p>
 
-                  <p className="mt-1 text-sm font-semibold text-[#53683D]">
+                  <p className="mt-1 text-base font-semibold text-[#34765E]">
                     {
                       selectedEquipment.availableQuantity ??
                       0
@@ -1166,12 +1134,12 @@ function ReceptionistEquipmentPage() {
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-[#F8F6F0] px-4 py-3">
-                  <p className="text-xs text-[#8A8174]">
+                <div className="rounded-xl border border-[#D5E1F0] bg-[#EEF3FA] px-4 py-3.5">
+                  <p className="text-xs font-medium text-[#4E6D94]">
                     Status
                   </p>
 
-                  <p className="mt-1 text-sm font-semibold text-[#1F3D2E]">
+                  <p className="mt-1 text-sm font-semibold text-[#365F91]">
                     {formatValue(
                       selectedEquipment.status
                     )}
@@ -1179,31 +1147,37 @@ function ReceptionistEquipmentPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[#F8F6F0] px-4 py-4">
-                <p className="text-xs text-[#8A8174]">
-                  Assigned Room
-                </p>
+              <div className="flex items-center gap-3.5 rounded-xl border border-[#D4E1CD] bg-[#EEF3EA]/75 px-4 py-3.5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E1EAD9] text-[#4F6B43]">
+                  <Users size={18} />
+                </div>
 
-                <p className="mt-1 text-sm font-semibold text-[#1F3D2E]">
-                  {getRoomDisplay(
-                    selectedEquipment.roomId
-                  )}
-                </p>
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-[#53683D]">
+                    Assigned Room
+                  </p>
+
+                  <p className="mt-0.5 truncate text-sm font-semibold text-[#1F3D2E]">
+                    {getRoomDisplay(
+                      selectedEquipment.roomId
+                    )}
+                  </p>
+                </div>
               </div>
 
-              <div>
-                <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#8A8174]">
+              <div className="rounded-xl border border-[#DCE5D5] bg-[#FAFBF8] px-4 py-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7A806F]">
                   Description
                 </p>
 
-                <p className="mt-2 text-sm leading-7 text-[#5F584F]">
+                <p className="mt-2 text-sm leading-7 text-[#4E574E]">
                   {selectedEquipment.description ||
                     "No description available."}
                 </p>
               </div>
             </div>
 
-            <div className="flex gap-2 border-t border-[#EEE9DE] px-6 py-4">
+            <div className="flex flex-wrap items-center gap-3 border-t border-[#ECE6D8] bg-[#FAF8F2] px-6 py-4">
 
               <button
                 type="button"
@@ -1212,9 +1186,9 @@ function ReceptionistEquipmentPage() {
                     selectedEquipment
                   )
                 }
-                className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-[#DCC8A3] px-3 py-2.5 text-xs font-medium text-[#1F3D2E] hover:bg-[#F4F0E7]"
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#C7D7C2] bg-white px-4 py-3 text-sm font-medium text-[#1F3D2E] transition hover:border-[#9EB89B] hover:bg-[#F3F7F1]"
               >
-                <Edit size={14} />
+                <Edit size={15} />
                 Edit
               </button>
 
@@ -1225,7 +1199,11 @@ function ReceptionistEquipmentPage() {
                     selectedEquipment
                   )
                 }
-                className="flex-1 rounded-lg border border-[#DCC8A3] px-3 py-2.5 text-xs font-medium text-[#53683D] hover:bg-[#EEF1E6]"
+                className={`flex-1 rounded-xl px-4 py-3 text-sm font-medium transition ${
+                  selectedEquipment.active
+                    ? "border border-[#C7D7C2] bg-[#F4F7F2] text-[#37513D] hover:border-[#9EB89B] hover:bg-[#EAF1E6]"
+                    : "bg-[#1F3D2E] text-white hover:bg-[#294C3A]"
+                }`}
               >
                 {selectedEquipment.active
                   ? "Mark Inactive"
@@ -1239,9 +1217,11 @@ function ReceptionistEquipmentPage() {
                     selectedEquipment
                   )
                 }
-                className="rounded-lg border border-[#E6C7C1] p-2.5 text-[#914D43] hover:bg-[#FDF0ED]"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E6C7C1] bg-[#FDF6F5] text-[#A05249] transition hover:bg-[#FAE9E6] hover:text-[#873E36]"
+                title="Delete Equipment"
+                aria-label="Delete Equipment"
               >
-                <Trash2 size={15} />
+                <Trash2 size={16} />
               </button>
             </div>
           </div>
@@ -1260,17 +1240,17 @@ function ReceptionistEquipmentPage() {
           <form
             onSubmit={handleSave}
             onClick={(event) => event.stopPropagation()}
-            className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#E8E2D5] bg-white shadow-2xl"
+            className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#DCE5D5] bg-white shadow-2xl"
           >
             {/* MODAL HEADER */}
-            <div className="flex items-center justify-between border-b border-[#EEE9DE] bg-[#FCFBF8] px-6 py-5">
-              <div className="flex items-center gap-3">
-                <div className="rounded-xl bg-[#EEF1E6] p-2.5">
-                  <Package size={19} className="text-[#53683D]" />
+            <div className="flex items-center justify-between border-b border-[#ECE6D8] bg-[#FAF8F2] px-6 py-5">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#1F3D2E]">
+                  <Package size={20} />
                 </div>
 
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6B7F4E]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#71834F]">
                     Equipment Management
                   </p>
 
@@ -1284,7 +1264,7 @@ function ReceptionistEquipmentPage() {
                 type="button"
                 onClick={closeForm}
                 disabled={saving}
-                className="rounded-lg p-2 text-[#7A806F] transition hover:bg-[#F0ECE3] hover:text-[#1F3D2E] disabled:opacity-50"
+                className="rounded-xl p-2 text-[#7A806F] transition hover:bg-[#EFECE3] hover:text-[#1F3D2E] disabled:opacity-50"
                 aria-label="Close"
               >
                 <X size={19} />
@@ -1294,12 +1274,12 @@ function ReceptionistEquipmentPage() {
             {/* MODAL BODY */}
             <div className="overflow-y-auto px-6 py-6">
               {error && (
-                <div className="mb-5 flex items-center justify-between rounded-xl border border-[#E6C7C1] bg-[#FDF0ED] px-4 py-3 text-sm text-[#914D43]">
+                <div className="mb-5 flex items-center justify-between rounded-xl border border-[#E6C7C1] bg-[#FDF0ED] px-4 py-3 text-sm font-medium text-[#914D43]">
                   <span>{error}</span>
                   <button
                     type="button"
                     onClick={() => setError("")}
-                    className="ml-3 rounded-md p-1 hover:bg-white/60"
+                    className="ml-3 rounded-md p-1 transition hover:bg-white/60"
                   >
                     <X size={15} />
                   </button>
@@ -1312,14 +1292,14 @@ function ReceptionistEquipmentPage() {
                   <h3 className="text-sm font-semibold text-[#1F3D2E]">
                     Basic Information
                   </h3>
-                  <p className="mt-1 text-xs text-[#8A8174]">
+                  <p className="mt-1 text-xs text-[#7A806F]">
                     Enter the equipment identification and category.
                   </p>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-2 block text-xs font-semibold text-[#53604F]">
+                    <label className="mb-2 block text-xs font-semibold text-[#374338]">
                       Equipment Code <span className="text-[#A65B50]">*</span>
                     </label>
                     <input
@@ -1332,12 +1312,12 @@ function ReceptionistEquipmentPage() {
                         })
                       }
                       placeholder="e.g. EQ-001"
-                      className="w-full rounded-xl border border-[#DED8CB] bg-white px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#AAA296] focus:border-[#9AA88A] focus:ring-4 focus:ring-[#EEF1E6]"
+                      className="w-full rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#8E9588] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
                     />
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-xs font-semibold text-[#53604F]">
+                    <label className="mb-2 block text-xs font-semibold text-[#374338]">
                       Equipment Name <span className="text-[#A65B50]">*</span>
                     </label>
                     <input
@@ -1350,12 +1330,12 @@ function ReceptionistEquipmentPage() {
                         })
                       }
                       placeholder="e.g. Abhyanga Massage Table"
-                      className="w-full rounded-xl border border-[#DED8CB] bg-white px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#AAA296] focus:border-[#9AA88A] focus:ring-4 focus:ring-[#EEF1E6]"
+                      className="w-full rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#8E9588] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
                     />
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-xs font-semibold text-[#53604F]">
+                    <label className="mb-2 block text-xs font-semibold text-[#374338]">
                       Equipment Type <span className="text-[#A65B50]">*</span>
                     </label>
                     <select
@@ -1366,7 +1346,7 @@ function ReceptionistEquipmentPage() {
                           type: event.target.value,
                         })
                       }
-                      className="w-full rounded-xl border border-[#DED8CB] bg-white px-4 py-3 text-sm text-[#1F3D2E] outline-none transition focus:border-[#9AA88A] focus:ring-4 focus:ring-[#EEF1E6]"
+                      className="w-full rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
                     >
                       <option value="">Select equipment type</option>
                       {equipmentTypes.map((type) => (
@@ -1378,7 +1358,7 @@ function ReceptionistEquipmentPage() {
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-xs font-semibold text-[#53604F]">
+                    <label className="mb-2 block text-xs font-semibold text-[#374338]">
                       Equipment Status <span className="text-[#A65B50]">*</span>
                     </label>
                     <select
@@ -1389,7 +1369,7 @@ function ReceptionistEquipmentPage() {
                           status: event.target.value,
                         })
                       }
-                      className="w-full rounded-xl border border-[#DED8CB] bg-white px-4 py-3 text-sm text-[#1F3D2E] outline-none transition focus:border-[#9AA88A] focus:ring-4 focus:ring-[#EEF1E6]"
+                      className="w-full rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
                     >
                       <option value="">Select status</option>
                       {equipmentStatuses.map((status) => (
@@ -1403,19 +1383,19 @@ function ReceptionistEquipmentPage() {
               </div>
 
               {/* INVENTORY */}
-              <div className="mt-7 border-t border-[#EEE9DE] pt-6">
+              <div className="mt-7 border-t border-[#ECEFE6] pt-6">
                 <div className="mb-4">
                   <h3 className="text-sm font-semibold text-[#1F3D2E]">
                     Inventory & Assignment
                   </h3>
-                  <p className="mt-1 text-xs text-[#8A8174]">
+                  <p className="mt-1 text-xs text-[#7A806F]">
                     Set quantities and assign the equipment to a room.
                   </p>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-2 block text-xs font-semibold text-[#53604F]">
+                    <label className="mb-2 block text-xs font-semibold text-[#374338]">
                       Total Quantity <span className="text-[#A65B50]">*</span>
                     </label>
                     <input
@@ -1428,15 +1408,15 @@ function ReceptionistEquipmentPage() {
                           quantity: Number(event.target.value),
                         })
                       }
-                      className="w-full rounded-xl border border-[#DED8CB] bg-white px-4 py-3 text-sm text-[#1F3D2E] outline-none transition focus:border-[#9AA88A] focus:ring-4 focus:ring-[#EEF1E6]"
+                      className="w-full rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
                     />
-                    <p className="mt-1.5 text-[11px] text-[#9A9287]">
+                    <p className="mt-1.5 text-[11px] text-[#8A8174]">
                       Total number of units owned.
                     </p>
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-xs font-semibold text-[#53604F]">
+                    <label className="mb-2 block text-xs font-semibold text-[#374338]">
                       Available Quantity <span className="text-[#A65B50]">*</span>
                     </label>
                     <input
@@ -1450,15 +1430,15 @@ function ReceptionistEquipmentPage() {
                           availableQuantity: Number(event.target.value),
                         })
                       }
-                      className="w-full rounded-xl border border-[#DED8CB] bg-white px-4 py-3 text-sm text-[#1F3D2E] outline-none transition focus:border-[#9AA88A] focus:ring-4 focus:ring-[#EEF1E6]"
+                      className="w-full rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
                     />
-                    <p className="mt-1.5 text-[11px] text-[#9A9287]">
+                    <p className="mt-1.5 text-[11px] text-[#8A8174]">
                       Units currently ready for use.
                     </p>
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="mb-2 block text-xs font-semibold text-[#53604F]">
+                    <label className="mb-2 block text-xs font-semibold text-[#374338]">
                       Assigned Room
                     </label>
                     <select
@@ -1469,7 +1449,7 @@ function ReceptionistEquipmentPage() {
                           roomId: event.target.value,
                         })
                       }
-                      className="w-full rounded-xl border border-[#DED8CB] bg-white px-4 py-3 text-sm text-[#1F3D2E] outline-none transition focus:border-[#9AA88A] focus:ring-4 focus:ring-[#EEF1E6]"
+                      className="w-full rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
                     >
                       <option value="">Unassigned</option>
                       {rooms
@@ -1485,12 +1465,12 @@ function ReceptionistEquipmentPage() {
               </div>
 
               {/* DESCRIPTION */}
-              <div className="mt-7 border-t border-[#EEE9DE] pt-6">
+              <div className="mt-7 border-t border-[#ECEFE6] pt-6">
                 <div className="mb-4">
                   <h3 className="text-sm font-semibold text-[#1F3D2E]">
                     Additional Details
                   </h3>
-                  <p className="mt-1 text-xs text-[#8A8174]">
+                  <p className="mt-1 text-xs text-[#7A806F]">
                     Add a short description for staff reference.
                   </p>
                 </div>
@@ -1505,31 +1485,31 @@ function ReceptionistEquipmentPage() {
                     })
                   }
                   placeholder="Describe the equipment, its purpose or any useful notes..."
-                  className="w-full resize-none rounded-xl border border-[#DED8CB] bg-white px-4 py-3 text-sm leading-6 text-[#1F3D2E] outline-none transition placeholder:text-[#AAA296] focus:border-[#9AA88A] focus:ring-4 focus:ring-[#EEF1E6]"
+                  className="w-full resize-none rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 py-3 text-sm leading-6 text-[#1F3D2E] outline-none transition placeholder:text-[#8E9588] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
                 />
               </div>
 
               {/* ACTIVE STATUS */}
-              <div className="mt-7 border-t border-[#EEE9DE] pt-6">
+              <div className="mt-7 border-t border-[#ECEFE6] pt-6">
                 <div
                   className={`flex items-center justify-between gap-4 rounded-xl border px-4 py-4 transition ${
                     form.active
-                      ? "border-[#D6E2D0] bg-[#F4F7F0]"
-                      : "border-[#E6DED3] bg-[#FAF8F4]"
+                      ? "border-[#CFE4D9] bg-[#EAF3EF]/85"
+                      : "border-[#E9DCC8] bg-[#F5EFE5]/80"
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <div
-                      className={`flex h-9 w-9 items-center justify-center rounded-full ${
-                        form.active ? "bg-[#E3ECDC]" : "bg-[#EEE9DE]"
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
+                        form.active ? "bg-[#DCECE3]" : "bg-[#EDE1CF]"
                       }`}
                     >
                       <CheckCircle2
                         size={18}
                         className={
                           form.active
-                            ? "text-[#53683D]"
-                            : "text-[#9A9287]"
+                            ? "text-[#34765E]"
+                            : "text-[#936B3D]"
                         }
                       />
                     </div>
@@ -1538,7 +1518,7 @@ function ReceptionistEquipmentPage() {
                       <p className="text-sm font-semibold text-[#1F3D2E]">
                         Equipment is {form.active ? "Active" : "Inactive"}
                       </p>
-                      <p className="mt-0.5 text-xs text-[#8A8174]">
+                      <p className="mt-0.5 text-xs text-[#6A6258]">
                         {form.active
                           ? "This equipment can be used in the system."
                           : "This equipment will remain unavailable for use."}
@@ -1555,7 +1535,7 @@ function ReceptionistEquipmentPage() {
                       })
                     }
                     className={`relative h-6 w-11 shrink-0 rounded-full transition ${
-                      form.active ? "bg-[#6B7F4E]" : "bg-[#C8C1B6]"
+                      form.active ? "bg-[#34765E]" : "bg-[#C8C1B6]"
                     }`}
                     aria-label="Toggle equipment active status"
                   >
@@ -1570,8 +1550,8 @@ function ReceptionistEquipmentPage() {
             </div>
 
             {/* FOOTER */}
-            <div className="flex items-center justify-between border-t border-[#EEE9DE] bg-[#FCFBF8] px-6 py-4">
-              <p className="hidden text-xs text-[#9A9287] sm:block">
+            <div className="flex items-center justify-between border-t border-[#ECE6D8] bg-[#FAF8F2] px-6 py-4">
+              <p className="hidden text-xs text-[#8A8174] sm:block">
                 Fields marked <span className="text-[#A65B50]">*</span> are required
               </p>
 
@@ -1580,7 +1560,7 @@ function ReceptionistEquipmentPage() {
                   type="button"
                   onClick={closeForm}
                   disabled={saving}
-                  className="rounded-lg border border-[#DCC8A3] bg-white px-4 py-2.5 text-xs font-medium text-[#6A6258] transition hover:bg-[#F4F0E7] disabled:opacity-50"
+                  className="rounded-xl border border-[#D4DCCE] bg-white px-4 py-2.5 text-xs font-medium text-[#374338] transition hover:border-[#B6C5B0] hover:bg-[#F5F7F2] disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -1588,7 +1568,7 @@ function ReceptionistEquipmentPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex min-w-[150px] items-center justify-center gap-2 rounded-lg bg-[#1F3D2E] px-4 py-2.5 text-xs font-medium text-white transition hover:bg-[#6B7F4E] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex min-w-[150px] items-center justify-center gap-2 rounded-xl bg-[#1F3D2E] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#294C3A] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {saving && (
                     <RefreshCw size={14} className="animate-spin" />
@@ -1601,6 +1581,7 @@ function ReceptionistEquipmentPage() {
           </form>
         </div>
       )}
+      </div>
     </div>
   );
 }

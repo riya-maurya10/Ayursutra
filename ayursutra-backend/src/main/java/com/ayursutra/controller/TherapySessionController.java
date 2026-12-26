@@ -4,11 +4,14 @@ import com.ayursutra.constant.AuditAction;
 import com.ayursutra.dto.request.AuditLogRequest;
 import com.ayursutra.dto.request.TherapySessionRequest;
 import com.ayursutra.dto.response.TherapySessionResponse;
+import com.ayursutra.scheduler.SchedulingService;
 import com.ayursutra.service.AuditService;
 import com.ayursutra.service.TherapySessionService;
 import com.ayursutra.util.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,17 +25,22 @@ public class TherapySessionController {
 
     private final AuditService auditService;
 
+    @Autowired(required = false)
+    private SchedulingService schedulingService;
+
 
     // =========================
     // CREATE SESSION
     // =========================
 
     @PostMapping
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR','RECEPTIONIST')")
     public ApiResponse<TherapySessionResponse> createSession(
             @Valid @RequestBody TherapySessionRequest request) {
 
-        TherapySessionResponse session =
-                therapySessionService.createSession(request);
+        TherapySessionResponse session = schedulingService != null
+                ? schedulingService.scheduleDirectSession(request)
+                : therapySessionService.createSession(request);
 
         AuditLogRequest audit =
                 new AuditLogRequest();
@@ -59,6 +67,7 @@ public class TherapySessionController {
     // =========================
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR','RECEPTIONIST')")
     public ApiResponse<List<TherapySessionResponse>>
     getAllSessions() {
 
@@ -71,10 +80,28 @@ public class TherapySessionController {
 
 
     // =========================
+    // PATIENT - MY SESSIONS
+    // =========================
+
+    @GetMapping("/my")
+    @PreAuthorize("hasRole('PATIENT')")
+    public ApiResponse<List<TherapySessionResponse>>
+    getMySessions() {
+
+        return new ApiResponse<>(
+                true,
+                "Patient therapy sessions fetched successfully",
+                therapySessionService.getMySessions()
+        );
+    }
+
+
+    // =========================
     // GET BY ID
     // =========================
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR','RECEPTIONIST','THERAPIST','PATIENT')")
     public ApiResponse<TherapySessionResponse>
     getSessionById(
             @PathVariable String id) {
@@ -92,6 +119,7 @@ public class TherapySessionController {
     // =========================
 
     @GetMapping("/patient/{patientId}")
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR','RECEPTIONIST','THERAPIST','PATIENT')")
     public ApiResponse<List<TherapySessionResponse>>
     getSessionsByPatient(
             @PathVariable String patientId) {
@@ -110,6 +138,7 @@ public class TherapySessionController {
     // =========================
 
     @GetMapping("/plan/{therapyPlanId}")
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR','RECEPTIONIST','THERAPIST','PATIENT')")
     public ApiResponse<List<TherapySessionResponse>>
     getSessionsByTherapyPlan(
             @PathVariable String therapyPlanId) {
@@ -128,6 +157,7 @@ public class TherapySessionController {
     // =========================
 
     @GetMapping("/therapist/{therapistId}")
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR','RECEPTIONIST','THERAPIST')")
     public ApiResponse<List<TherapySessionResponse>>
     getSessionsByTherapist(
             @PathVariable String therapistId) {
@@ -146,6 +176,7 @@ public class TherapySessionController {
     // =========================
 
     @GetMapping("/date/{date}")
+    @PreAuthorize("hasAnyRole('ADMIN','RECEPTIONIST')")
     public ApiResponse<List<TherapySessionResponse>>
     getSessionsByDate(
             @PathVariable String date) {
@@ -163,6 +194,7 @@ public class TherapySessionController {
     // =========================
 
     @GetMapping("/plan/{therapyPlanId}/day/{dayNumber}")
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR','RECEPTIONIST','THERAPIST','PATIENT')")
     public ApiResponse<List<TherapySessionResponse>>
     getSessionsByPlanAndDay(
             @PathVariable String therapyPlanId,
@@ -185,16 +217,15 @@ public class TherapySessionController {
     // =========================
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR','RECEPTIONIST','THERAPIST')")
     public ApiResponse<TherapySessionResponse>
     updateSession(
             @PathVariable String id,
             @Valid @RequestBody TherapySessionRequest request) {
 
-        TherapySessionResponse session =
-                therapySessionService.updateSession(
-                        id,
-                        request
-                );
+        TherapySessionResponse session = schedulingService != null
+                ? schedulingService.updateDirectSession(id, request)
+                : therapySessionService.updateSession(id, request);
 
         AuditLogRequest audit =
                 new AuditLogRequest();
@@ -216,6 +247,7 @@ public class TherapySessionController {
     }
 
     @PatchMapping("/{id}/status")
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR','RECEPTIONIST','THERAPIST')")
     public ApiResponse<TherapySessionResponse> updateSessionStatus(
             @PathVariable String id,
             @RequestBody java.util.Map<String, String> payload) {
@@ -223,7 +255,9 @@ public class TherapySessionController {
         String status = payload.get("status");
         String notes = payload.get("notes");
 
-        TherapySessionResponse session = therapySessionService.updateSessionStatus(id, status, notes);
+        TherapySessionResponse session = schedulingService != null
+                ? schedulingService.updateDirectSessionStatus(id, status, notes)
+                : therapySessionService.updateSessionStatus(id, status, notes);
 
         AuditLogRequest audit = new AuditLogRequest();
         audit.setAction(AuditAction.UPDATE);
@@ -244,6 +278,7 @@ public class TherapySessionController {
     // =========================
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR','RECEPTIONIST')")
     public ApiResponse<String> deleteSession(
             @PathVariable String id) {
 

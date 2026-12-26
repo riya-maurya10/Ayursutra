@@ -41,5 +41,25 @@ public class MultiDayScheduleRequest {
         private String roomId;
 
         private String notes;
+
+        private Integer dayNumber;
+
+        private Integer sequenceOrder;
+
+        public MultiDaySessionRequest(
+                String therapyId,
+                LocalDate sessionDate,
+                LocalTime startTime,
+                String therapistId,
+                String roomId,
+                String notes
+        ) {
+            this.therapyId = therapyId;
+            this.sessionDate = sessionDate;
+            this.startTime = startTime;
+            this.therapistId = therapistId;
+            this.roomId = roomId;
+            this.notes = notes;
+        }
     }
 }

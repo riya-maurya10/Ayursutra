@@ -37,4 +37,20 @@ public class TherapyPlan {
     private List<String> targetedBodyRegions;
 
     private List<String> targetedMarmaPoints;
+
+    private String chiefComplaints;
+
+    private String treatmentObjectives;
+
+    private String clinicalNotes;
+
+    private String ayurvedicAssessment;
+
+    private String dietaryRecommendations;
+
+    private String lifestyleRecommendations;
+
+    private String sessionFrequency;
+
+    private List<PrescribedMedicineItem> prescribedMedicines;
 }

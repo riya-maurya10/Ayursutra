@@ -79,7 +79,7 @@ export default function AdminPatientsPage() {
   const [patients, setPatients] = useState<Patient[]>([]);
 
   const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
+  const [, setRefreshing] = useState(false);
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -449,8 +449,8 @@ export default function AdminPatientsPage() {
 
   const getAccountStatusClasses = (patient: Patient) => {
     return patient.enabled === false
-      ? "bg-red-50 text-red-700 border-red-200"
-      : "bg-emerald-50 text-emerald-700 border-emerald-200";
+      ? "bg-[#FBEAEA] text-[#A64B4B] border-[#EED2D2]"
+      : "bg-[#E6F3E9] text-[#39724D] border-[#CFE4D9]";
   };
 
   if (loading) {
@@ -462,7 +462,7 @@ export default function AdminPatientsPage() {
           <Topbar title="Patients" />
 
           <main className="flex flex-1 items-center justify-center p-8">
-            <div className="flex items-center gap-3 text-gray-600">
+            <div className="flex items-center gap-3 text-[#53683D]">
               <RefreshCw className="h-5 w-5 animate-spin" />
               Loading patients...
             </div>
@@ -483,11 +483,11 @@ export default function AdminPatientsPage() {
           {/* Header */}
           <div className="mb-7 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <h1 className="font-serif text-3xl font-semibold text-[#2F3A32]">
+              <h1 className="font-serif text-3xl font-semibold text-[#1F3D2E]">
                 Patients
               </h1>
 
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-1 text-sm text-[#6F7568]">
                 Manage patient profiles and account status
               </p>
             </div>
@@ -495,7 +495,7 @@ export default function AdminPatientsPage() {
             <button
               type="button"
               onClick={openAddForm}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#557A5A] px-5 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-[#47694C]"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F3D2E] px-5 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-[#294D3A]"
             >
               <Plus className="h-4 w-4" />
               Add Patient
@@ -504,7 +504,7 @@ export default function AdminPatientsPage() {
 
           {/* Alerts */}
           {error && (
-            <div className="mb-5 flex items-start justify-between gap-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div className="mb-5 flex items-start justify-between gap-4 rounded-xl border border-[#EED2D2] bg-[#FBEAEA] px-4 py-3 text-sm text-[#A64B4B]">
               <span>{error}</span>
 
               <button
@@ -518,7 +518,7 @@ export default function AdminPatientsPage() {
           )}
 
           {success && (
-            <div className="mb-5 flex items-start justify-between gap-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+            <div className="mb-5 flex items-start justify-between gap-4 rounded-xl border border-[#CFE4D9] bg-[#EAF3EF] px-4 py-3 text-sm text-[#34765E]">
               <span>{success}</span>
 
               <button
@@ -531,61 +531,47 @@ export default function AdminPatientsPage() {
             </div>
           )}
 
-          {/* Search + Refresh */}
+          {/* Search */}
           <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative w-full sm:max-w-md">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8C9185]" />
 
               <input
                 type="text"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search patients..."
-                className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-10 pr-4 text-sm outline-none transition focus:border-[#557A5A] focus:ring-2 focus:ring-[#557A5A]/10"
+                className="w-full rounded-xl border border-[#DED9CE] bg-[#FCFBF8] py-3 pl-10 pr-4 text-sm text-[#183D32] outline-none transition placeholder:text-[#9A9D91] focus:border-[#8EAF95] focus:ring-2 focus:ring-[#8EAF95]/15"
               />
             </div>
-
-            <button
-              type="button"
-              onClick={() => loadPatients(true)}
-              disabled={refreshing}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              <RefreshCw
-                className={`h-4 w-4 ${
-                  refreshing ? "animate-spin" : ""
-                }`}
-              />
-              Refresh
-            </button>
           </div>
 
           {/* Stats */}
           <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <div className="rounded-2xl border border-[#D5E1F0] bg-[#EEF3FA] p-5 shadow-sm">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-[#4E6D94]">
                     Total Patients
                   </p>
-                  <p className="mt-1 text-2xl font-semibold text-[#2F3A32]">
+                  <p className="mt-1 text-2xl font-semibold text-[#1F3D2E]">
                     {patients.length}
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-[#EAF2EA] p-3 text-[#557A5A]">
+                <div className="rounded-xl bg-[#DCE8F5] p-3 text-[#365F91]">
                   <Users className="h-5 w-5" />
                 </div>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <div className="rounded-2xl border border-[#CFE4D9] bg-[#EAF3EF] p-5 shadow-sm">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-[#4A7565]">
                     Active Accounts
                   </p>
-                  <p className="mt-1 text-2xl font-semibold text-[#2F3A32]">
+                  <p className="mt-1 text-2xl font-semibold text-[#1F3D2E]">
                     {
                       patients.filter(
                         (patient) => patient.enabled !== false
@@ -594,19 +580,19 @@ export default function AdminPatientsPage() {
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-emerald-50 p-3 text-emerald-600">
+                <div className="rounded-xl bg-[#DCECE3] p-3 text-[#34765E]">
                   <Power className="h-5 w-5" />
                 </div>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <div className="rounded-2xl border border-[#EDD8CE] bg-[#FAEEE9] p-5 shadow-sm">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-[#8E5D44]">
                     Inactive Accounts
                   </p>
-                  <p className="mt-1 text-2xl font-semibold text-[#2F3A32]">
+                  <p className="mt-1 text-2xl font-semibold text-[#1F3D2E]">
                     {
                       patients.filter(
                         (patient) => patient.enabled === false
@@ -615,7 +601,7 @@ export default function AdminPatientsPage() {
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-red-50 p-3 text-red-600">
+                <div className="rounded-xl bg-[#F3DFD5] p-3 text-[#A46A4C]">
                   <PowerOff className="h-5 w-5" />
                 </div>
               </div>
@@ -623,20 +609,20 @@ export default function AdminPatientsPage() {
           </div>
 
           {/* Patient Table */}
-          <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-2xl border border-[#E7E1D5] bg-white shadow-sm">
             {filteredPatients.length === 0 ? (
               <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
-                <div className="mb-4 rounded-full bg-[#EAF2EA] p-4 text-[#557A5A]">
+                <div className="mb-4 rounded-full bg-[#EAF3EF] p-4 text-[#34765E]">
                   <UserRound className="h-7 w-7" />
                 </div>
 
-                <h3 className="text-lg font-semibold text-[#2F3A32]">
+                <h3 className="text-lg font-semibold text-[#1F3D2E]">
                   {search
                     ? "No patients found"
                     : "No patients yet"}
                 </h3>
 
-                <p className="mt-1 max-w-md text-sm text-gray-500">
+                <p className="mt-1 max-w-md text-sm text-[#6F7568]">
                   {search
                     ? "Try changing your search."
                     : "Add your first patient to get started."}
@@ -646,7 +632,7 @@ export default function AdminPatientsPage() {
                   <button
                     type="button"
                     onClick={openAddForm}
-                    className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#557A5A] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#47694C]"
+                    className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#1F3D2E] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#294D3A]"
                   >
                     <Plus className="h-4 w-4" />
                     Add Patient
@@ -657,28 +643,28 @@ export default function AdminPatientsPage() {
               <div className="overflow-x-auto">
                 <table className="min-w-[1100px] w-full">
                   <thead>
-                    <tr className="border-b border-gray-100 bg-[#FBFAF7] text-left">
-                      <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                    <tr className="border-b border-[#EEE9DF] bg-[#FAF9F6] text-left">
+                      <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-[#7B8068]">
                         Patient
                       </th>
 
-                      <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                      <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-[#7B8068]">
                         Contact
                       </th>
 
-                      <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                      <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-[#7B8068]">
                         Age
                       </th>
 
-                      <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                      <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-[#7B8068]">
                         Gender
                       </th>
 
-                      <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                      <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-[#7B8068]">
                         Account Status
                       </th>
 
-                      <th className="px-6 py-4 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">
+                      <th className="px-6 py-4 text-right text-xs font-semibold uppercase tracking-wide text-[#7B8068]">
                         Actions
                       </th>
                     </tr>
@@ -692,21 +678,21 @@ export default function AdminPatientsPage() {
                       return (
                         <tr
                           key={patient.id}
-                          className="border-b border-gray-100 last:border-0 hover:bg-[#FCFBF8]"
+                          className="border-b border-[#EEE9DF] last:border-0 hover:bg-[#F8FAF5]"
                         >
                           {/* Patient */}
                           <td className="px-6 py-4">
                             <div className="flex items-center gap-3">
-                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EAF2EA] text-sm font-semibold text-[#557A5A]">
+                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EAF3EF] text-sm font-semibold text-[#34765E]">
                                 {getInitials(patient.fullName)}
                               </div>
 
                               <div className="min-w-0">
-                                <p className="truncate font-medium text-[#2F3A32]">
+                                <p className="truncate font-medium text-[#1F3D2E]">
                                   {patient.fullName}
                                 </p>
 
-                                <p className="truncate text-xs text-gray-500">
+                                <p className="truncate text-xs text-[#8A8F83]">
                                   ID: {patient.id}
                                 </p>
                               </div>
@@ -716,25 +702,25 @@ export default function AdminPatientsPage() {
                           {/* Contact */}
                           <td className="px-6 py-4">
                             <div className="space-y-1.5">
-                              <div className="flex items-center gap-2 text-sm text-gray-600">
-                                <Mail className="h-3.5 w-3.5 text-gray-400" />
+                              <div className="flex items-center gap-2 text-sm text-[#5F665C]">
+                                <Mail className="h-3.5 w-3.5 text-[#8C9185]" />
                                 {patient.email}
                               </div>
 
-                              <div className="flex items-center gap-2 text-sm text-gray-600">
-                                <Phone className="h-3.5 w-3.5 text-gray-400" />
+                              <div className="flex items-center gap-2 text-sm text-[#5F665C]">
+                                <Phone className="h-3.5 w-3.5 text-[#8C9185]" />
                                 {patient.phone}
                               </div>
                             </div>
                           </td>
 
                           {/* Age */}
-                          <td className="px-6 py-4 text-sm text-gray-600">
+                          <td className="px-6 py-4 text-sm text-[#5F665C]">
                             {patient.age ?? "—"}
                           </td>
 
                           {/* Gender */}
-                          <td className="px-6 py-4 text-sm capitalize text-gray-600">
+                          <td className="px-6 py-4 text-sm capitalize text-[#5F665C]">
                             {patient.gender || "—"}
                           </td>
 
@@ -748,8 +734,8 @@ export default function AdminPatientsPage() {
                               <span
                                 className={`h-1.5 w-1.5 rounded-full ${
                                   patient.enabled === false
-                                    ? "bg-red-500"
-                                    : "bg-emerald-500"
+                                    ? "bg-[#B85B5B]"
+                                    : "bg-[#4D8B5D]"
                                 }`}
                               />
 
@@ -767,7 +753,7 @@ export default function AdminPatientsPage() {
                                   setSelectedPatient(patient)
                                 }
                                 title="View patient"
-                                className="rounded-lg p-2 text-gray-500 transition hover:bg-gray-100 hover:text-gray-800"
+                                className="rounded-lg p-2 text-[#5F665C] transition hover:bg-[#EEF1E6] hover:text-[#1F3D2E]"
                               >
                                 <Eye className="h-4 w-4" />
                               </button>
@@ -779,7 +765,7 @@ export default function AdminPatientsPage() {
                                   openEditForm(patient)
                                 }
                                 title="Edit patient"
-                                className="rounded-lg p-2 text-gray-500 transition hover:bg-gray-100 hover:text-gray-800"
+                                className="rounded-lg p-2 text-[#5F665C] transition hover:bg-[#EEF1E6] hover:text-[#1F3D2E]"
                               >
                                 <Pencil className="h-4 w-4" />
                               </button>
@@ -798,8 +784,8 @@ export default function AdminPatientsPage() {
                                 }
                                 className={`rounded-lg p-2 transition disabled:cursor-not-allowed disabled:opacity-50 ${
                                   patient.enabled === false
-                                    ? "text-emerald-600 hover:bg-emerald-50"
-                                    : "text-red-500 hover:bg-red-50"
+                                    ? "text-[#34765E] hover:bg-[#EAF3EF]"
+                                    : "text-[#A64B4B] hover:bg-[#FBEAEA]"
                                 }`}
                               >
                                 {isUpdating ? (
@@ -828,18 +814,18 @@ export default function AdminPatientsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
           <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-xl">
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-gray-100 px-6 py-5">
+            <div className="flex items-center justify-between border-b border-[#EEE9DF] px-6 py-5">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#EAF2EA] text-sm font-semibold text-[#557A5A]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#EAF3EF] text-sm font-semibold text-[#34765E]">
                   {getInitials(selectedPatient.fullName)}
                 </div>
 
                 <div>
-                  <h2 className="font-serif text-xl font-semibold text-[#2F3A32]">
+                  <h2 className="font-serif text-xl font-semibold text-[#1F3D2E]">
                     {selectedPatient.fullName}
                   </h2>
 
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-[#6F7568]">
                     Patient Details
                   </p>
                 </div>
@@ -848,7 +834,7 @@ export default function AdminPatientsPage() {
               <button
                 type="button"
                 onClick={() => setSelectedPatient(null)}
-                className="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-700"
+                className="rounded-lg p-2 text-[#777C6E] hover:bg-[#EEF1E6] hover:text-[#1F3D2E]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -858,54 +844,54 @@ export default function AdminPatientsPage() {
             <div className="space-y-5 p-6">
               <div className="grid gap-4 sm:grid-cols-2">
                 {/* Email */}
-                <div className="rounded-xl bg-[#FBFAF7] p-4">
-                  <div className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-gray-400">
+                <div className="rounded-xl bg-[#FAF9F6] p-4">
+                  <div className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-[#969B91]">
                     <Mail className="h-3.5 w-3.5" />
                     Email
                   </div>
 
-                  <p className="break-all text-sm text-gray-700">
+                  <p className="break-all text-sm text-[#35483E]">
                     {selectedPatient.email || "—"}
                   </p>
                 </div>
 
                 {/* Phone */}
-                <div className="rounded-xl bg-[#FBFAF7] p-4">
-                  <div className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-gray-400">
+                <div className="rounded-xl bg-[#FAF9F6] p-4">
+                  <div className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-[#969B91]">
                     <Phone className="h-3.5 w-3.5" />
                     Phone
                   </div>
 
-                  <p className="text-sm text-gray-700">
+                  <p className="text-sm text-[#35483E]">
                     {selectedPatient.phone || "—"}
                   </p>
                 </div>
 
                 {/* Age */}
-                <div className="rounded-xl bg-[#FBFAF7] p-4">
-                  <div className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-400">
+                <div className="rounded-xl bg-[#FAF9F6] p-4">
+                  <div className="mb-2 text-xs font-medium uppercase tracking-wide text-[#969B91]">
                     Age
                   </div>
 
-                  <p className="text-sm text-gray-700">
+                  <p className="text-sm text-[#35483E]">
                     {selectedPatient.age ?? "—"}
                   </p>
                 </div>
 
                 {/* Gender */}
-                <div className="rounded-xl bg-[#FBFAF7] p-4">
-                  <div className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-400">
+                <div className="rounded-xl bg-[#FAF9F6] p-4">
+                  <div className="mb-2 text-xs font-medium uppercase tracking-wide text-[#969B91]">
                     Gender
                   </div>
 
-                  <p className="text-sm capitalize text-gray-700">
+                  <p className="text-sm capitalize text-[#35483E]">
                     {selectedPatient.gender || "—"}
                   </p>
                 </div>
 
                 {/* Account Status */}
-                <div className="rounded-xl bg-[#FBFAF7] p-4">
-                  <div className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-400">
+                <div className="rounded-xl bg-[#FAF9F6] p-4">
+                  <div className="mb-2 text-xs font-medium uppercase tracking-wide text-[#969B91]">
                     Account Status
                   </div>
 
@@ -917,8 +903,8 @@ export default function AdminPatientsPage() {
                     <span
                       className={`h-1.5 w-1.5 rounded-full ${
                         selectedPatient.enabled === false
-                          ? "bg-red-500"
-                          : "bg-emerald-500"
+                          ? "bg-[#B85B5B]"
+                          : "bg-[#4D8B5D]"
                       }`}
                     />
 
@@ -927,37 +913,37 @@ export default function AdminPatientsPage() {
                 </div>
 
                 {/* Patient ID */}
-                <div className="rounded-xl bg-[#FBFAF7] p-4">
-                  <div className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-400">
+                <div className="rounded-xl bg-[#FAF9F6] p-4">
+                  <div className="mb-2 text-xs font-medium uppercase tracking-wide text-[#969B91]">
                     Patient ID
                   </div>
 
-                  <p className="break-all text-sm text-gray-700">
+                  <p className="break-all text-sm text-[#35483E]">
                     {selectedPatient.id}
                   </p>
                 </div>
               </div>
 
               {/* Address */}
-              <div className="rounded-xl bg-[#FBFAF7] p-4">
-                <div className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-gray-400">
+              <div className="rounded-xl bg-[#FAF9F6] p-4">
+                <div className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-[#969B91]">
                   <MapPin className="h-3.5 w-3.5" />
                   Address
                 </div>
 
-                <p className="text-sm leading-6 text-gray-700">
+                <p className="text-sm leading-6 text-[#35483E]">
                   {selectedPatient.address || "No address provided."}
                 </p>
               </div>
 
               {/* Medical History */}
-              <div className="rounded-xl bg-[#FBFAF7] p-4">
-                <div className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-gray-400">
+              <div className="rounded-xl bg-[#FAF9F6] p-4">
+                <div className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-[#969B91]">
                   <FileText className="h-3.5 w-3.5" />
                   Medical History
                 </div>
 
-                <p className="whitespace-pre-wrap text-sm leading-6 text-gray-700">
+                <p className="whitespace-pre-wrap text-sm leading-6 text-[#35483E]">
                   {selectedPatient.medicalHistory ||
                     "No medical history provided."}
                 </p>
@@ -965,11 +951,11 @@ export default function AdminPatientsPage() {
             </div>
 
             {/* Modal Footer */}
-            <div className="flex flex-col-reverse gap-3 border-t border-gray-100 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col-reverse gap-3 border-t border-[#EEE9DF] px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
               <button
                 type="button"
                 onClick={() => setSelectedPatient(null)}
-                className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                className="rounded-xl border border-[#C8DCCB] bg-white px-4 py-2.5 text-sm font-medium text-[#53683D] transition hover:border-[#8EAF95] hover:bg-[#EEF1E6]"
               >
                 Close
               </button>
@@ -981,7 +967,7 @@ export default function AdminPatientsPage() {
                     navigate(`/admin/patients/${selectedPatient.id}/emr`);
                     setSelectedPatient(null);
                   }}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F3D2E] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#315A46]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F3D2E] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#294D3A]"
                 >
                   <FileText className="h-4 w-4" />
                   View Full EMR Record
@@ -993,7 +979,7 @@ export default function AdminPatientsPage() {
                     openEditForm(selectedPatient);
                     setSelectedPatient(null);
                   }}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#C8DCCB] bg-white px-4 py-2.5 text-sm font-medium text-[#1F3D2E] transition hover:border-[#8EAF95] hover:bg-[#EEF1E6]"
                 >
                   <Pencil className="h-4 w-4" />
                   Edit Patient
@@ -1009,8 +995,8 @@ export default function AdminPatientsPage() {
                   }
                   className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
                     selectedPatient.enabled === false
-                      ? "bg-[#557A5A] text-white hover:bg-[#47694C]"
-                      : "bg-red-50 text-red-700 hover:bg-red-100"
+                      ? "bg-[#1F3D2E] text-white hover:bg-[#294D3A]"
+                      : "bg-[#FBEAEA] text-[#A64B4B] hover:bg-[#F6DDDD]"
                   }`}
                 >
                   {statusUpdatingId === selectedPatient.id ? (
@@ -1036,15 +1022,15 @@ export default function AdminPatientsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
           <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-xl">
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-gray-100 px-6 py-5">
+            <div className="flex items-center justify-between border-b border-[#EEE9DF] px-6 py-5">
               <div>
-                <h2 className="font-serif text-xl font-semibold text-[#2F3A32]">
+                <h2 className="font-serif text-xl font-semibold text-[#1F3D2E]">
                   {editingPatient
                     ? "Edit Patient"
                     : "Add Patient"}
                 </h2>
 
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 text-sm text-[#6F7568]">
                   {editingPatient
                     ? "Update patient information"
                     : "Create a new patient account"}
@@ -1055,7 +1041,7 @@ export default function AdminPatientsPage() {
                 type="button"
                 onClick={closeForm}
                 disabled={saving}
-                className="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-700 disabled:opacity-50"
+                className="rounded-lg p-2 text-[#777C6E] hover:bg-[#EEF1E6] hover:text-[#1F3D2E] disabled:opacity-50"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -1066,7 +1052,7 @@ export default function AdminPatientsPage() {
               <div className="space-y-5 p-6">
                 {/* Full Name */}
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-gray-700">
+                  <label className="mb-1.5 block text-sm font-medium text-[#374338]">
                     Full Name
                   </label>
 
@@ -1080,14 +1066,14 @@ export default function AdminPatientsPage() {
                       )
                     }
                     placeholder="Enter full name"
-                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#557A5A] focus:ring-2 focus:ring-[#557A5A]/10"
+                    className="w-full rounded-xl border border-[#DED9CE] bg-[#FCFBF8] px-4 py-3 text-sm text-[#183D32] outline-none transition placeholder:text-[#9A9D91] focus:border-[#8EAF95] focus:ring-2 focus:ring-[#8EAF95]/15"
                   />
                 </div>
 
                 {/* Email + Phone */}
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1.5 block text-sm font-medium text-gray-700">
+                    <label className="mb-1.5 block text-sm font-medium text-[#374338]">
                       Email
                     </label>
 
@@ -1101,12 +1087,12 @@ export default function AdminPatientsPage() {
                         )
                       }
                       placeholder="patient@example.com"
-                      className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#557A5A] focus:ring-2 focus:ring-[#557A5A]/10"
+                      className="w-full rounded-xl border border-[#DED9CE] bg-[#FCFBF8] px-4 py-3 text-sm text-[#183D32] outline-none transition placeholder:text-[#9A9D91] focus:border-[#8EAF95] focus:ring-2 focus:ring-[#8EAF95]/15"
                     />
                   </div>
 
                   <div>
-                    <label className="mb-1.5 block text-sm font-medium text-gray-700">
+                    <label className="mb-1.5 block text-sm font-medium text-[#374338]">
                       Phone
                     </label>
 
@@ -1120,7 +1106,7 @@ export default function AdminPatientsPage() {
                         )
                       }
                       placeholder="Enter phone number"
-                      className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#557A5A] focus:ring-2 focus:ring-[#557A5A]/10"
+                      className="w-full rounded-xl border border-[#DED9CE] bg-[#FCFBF8] px-4 py-3 text-sm text-[#183D32] outline-none transition placeholder:text-[#9A9D91] focus:border-[#8EAF95] focus:ring-2 focus:ring-[#8EAF95]/15"
                     />
                   </div>
                 </div>
@@ -1128,7 +1114,7 @@ export default function AdminPatientsPage() {
                 {/* Password */}
                 {!editingPatient && (
                   <div>
-                    <label className="mb-1.5 block text-sm font-medium text-gray-700">
+                    <label className="mb-1.5 block text-sm font-medium text-[#374338]">
                       Password
                     </label>
 
@@ -1142,7 +1128,7 @@ export default function AdminPatientsPage() {
                         )
                       }
                       placeholder="Minimum 6 characters"
-                      className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#557A5A] focus:ring-2 focus:ring-[#557A5A]/10"
+                      className="w-full rounded-xl border border-[#DED9CE] bg-[#FCFBF8] px-4 py-3 text-sm text-[#183D32] outline-none transition placeholder:text-[#9A9D91] focus:border-[#8EAF95] focus:ring-2 focus:ring-[#8EAF95]/15"
                     />
                   </div>
                 )}
@@ -1150,7 +1136,7 @@ export default function AdminPatientsPage() {
                 {/* Age + Gender */}
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1.5 block text-sm font-medium text-gray-700">
+                    <label className="mb-1.5 block text-sm font-medium text-[#374338]">
                       Age
                     </label>
 
@@ -1166,12 +1152,12 @@ export default function AdminPatientsPage() {
                         )
                       }
                       placeholder="Enter age"
-                      className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#557A5A] focus:ring-2 focus:ring-[#557A5A]/10"
+                      className="w-full rounded-xl border border-[#DED9CE] bg-[#FCFBF8] px-4 py-3 text-sm text-[#183D32] outline-none transition placeholder:text-[#9A9D91] focus:border-[#8EAF95] focus:ring-2 focus:ring-[#8EAF95]/15"
                     />
                   </div>
 
                   <div>
-                    <label className="mb-1.5 block text-sm font-medium text-gray-700">
+                    <label className="mb-1.5 block text-sm font-medium text-[#374338]">
                       Gender
                     </label>
 
@@ -1183,7 +1169,7 @@ export default function AdminPatientsPage() {
                           event.target.value
                         )
                       }
-                      className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#557A5A] focus:ring-2 focus:ring-[#557A5A]/10"
+                      className="w-full rounded-xl border border-[#DED9CE] bg-[#FCFBF8] px-4 py-3 text-sm text-[#183D32] outline-none transition focus:border-[#8EAF95] focus:ring-2 focus:ring-[#8EAF95]/15"
                     >
                       <option value="">Select gender</option>
                       <option value="male">Male</option>
@@ -1195,7 +1181,7 @@ export default function AdminPatientsPage() {
 
                 {/* Address */}
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-gray-700">
+                  <label className="mb-1.5 block text-sm font-medium text-[#374338]">
                     Address
                   </label>
 
@@ -1209,13 +1195,13 @@ export default function AdminPatientsPage() {
                     }
                     placeholder="Enter address"
                     rows={3}
-                    className="w-full resize-none rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#557A5A] focus:ring-2 focus:ring-[#557A5A]/10"
+                    className="w-full resize-none rounded-xl border border-[#DED9CE] bg-[#FCFBF8] px-4 py-3 text-sm text-[#183D32] outline-none transition placeholder:text-[#9A9D91] focus:border-[#8EAF95] focus:ring-2 focus:ring-[#8EAF95]/15"
                   />
                 </div>
 
                 {/* Medical History */}
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-gray-700">
+                  <label className="mb-1.5 block text-sm font-medium text-[#374338]">
                     Medical History
                   </label>
 
@@ -1229,18 +1215,18 @@ export default function AdminPatientsPage() {
                     }
                     placeholder="Enter relevant medical history"
                     rows={4}
-                    className="w-full resize-none rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#557A5A] focus:ring-2 focus:ring-[#557A5A]/10"
+                    className="w-full resize-none rounded-xl border border-[#DED9CE] bg-[#FCFBF8] px-4 py-3 text-sm text-[#183D32] outline-none transition placeholder:text-[#9A9D91] focus:border-[#8EAF95] focus:ring-2 focus:ring-[#8EAF95]/15"
                   />
                 </div>
               </div>
 
               {/* Form Footer */}
-              <div className="flex flex-col-reverse gap-3 border-t border-gray-100 px-6 py-4 sm:flex-row sm:justify-end">
+              <div className="flex flex-col-reverse gap-3 border-t border-[#EEE9DF] px-6 py-4 sm:flex-row sm:justify-end">
                 <button
                   type="button"
                   onClick={closeForm}
                   disabled={saving}
-                  className="rounded-xl border border-gray-200 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:opacity-50"
+                  className="rounded-xl border border-[#C8DCCB] bg-white px-5 py-2.5 text-sm font-medium text-[#53683D] transition hover:border-[#8EAF95] hover:bg-[#EEF1E6] disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -1248,7 +1234,7 @@ export default function AdminPatientsPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#557A5A] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#47694C] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F3D2E] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#294D3A] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {saving && (
                     <RefreshCw className="h-4 w-4 animate-spin" />

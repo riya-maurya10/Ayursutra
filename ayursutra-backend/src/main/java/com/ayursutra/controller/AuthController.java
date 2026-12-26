@@ -1,6 +1,7 @@
 package com.ayursutra.controller;
 
 import com.ayursutra.constant.AuditAction;
+import com.ayursutra.constant.Role;
 import com.ayursutra.dto.request.ForgotPasswordRequest;
 import com.ayursutra.dto.request.LoginRequest;
 import com.ayursutra.dto.request.RegisterUserRequest;
@@ -14,6 +15,7 @@ import com.ayursutra.service.UserService;
 import com.ayursutra.util.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -50,6 +52,11 @@ public class AuthController {
     @PostMapping("/register")
     public ApiResponse<UserResponse> register(
             @Valid @RequestBody RegisterUserRequest request) {
+
+        if (request.getRole() != null && request.getRole() != Role.PATIENT) {
+            throw new AccessDeniedException("Public registration is restricted to patient accounts only.");
+        }
+        request.setRole(Role.PATIENT);
 
         UserResponse response =
                 userService.register(request);

@@ -29,6 +29,7 @@ public class DoctorController {
     // =========================
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ApiResponse<DoctorResponse> createDoctor(
             @Valid @RequestBody DoctorRequest request) {
 
@@ -60,6 +61,7 @@ public class DoctorController {
     // =========================
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR','RECEPTIONIST','THERAPIST','PATIENT')")
     public ApiResponse<List<DoctorResponse>> getAllDoctors() {
 
         return new ApiResponse<>(
@@ -112,6 +114,7 @@ public class DoctorController {
     // =========================
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR','RECEPTIONIST','THERAPIST','PATIENT')")
     public ApiResponse<DoctorResponse> getDoctorById(
             @PathVariable String id) {
 
@@ -128,6 +131,7 @@ public class DoctorController {
     // =========================
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ApiResponse<DoctorResponse> updateDoctor(
             @PathVariable String id,
             @Valid @RequestBody DoctorRequest request) {
@@ -163,6 +167,7 @@ public class DoctorController {
     // =========================
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ApiResponse<String> deleteDoctor(
             @PathVariable String id) {
 

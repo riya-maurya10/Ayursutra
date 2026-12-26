@@ -6,7 +6,6 @@ import {
   Stethoscope,
   Users,
   UserRoundCog,
-  RefreshCw,
   BedDouble,
 } from "lucide-react";
 
@@ -35,7 +34,7 @@ function ReceptionistDashboard() {
   const [todaySessions, setTodaySessions] = useState<TherapySession[]>([]);
 
   const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
+  const [, setRefreshing] = useState(false);
   const [error, setError] = useState("");
 
   const today = useMemo(() => {
@@ -209,22 +208,6 @@ function ReceptionistDashboard() {
                 })}
               </p>
             </div>
-
-            {/* REFRESH — ICON ONLY */}
-
-            <button
-              type="button"
-              onClick={() => loadDashboard(true)}
-              disabled={loading || refreshing}
-              aria-label="Refresh dashboard"
-              title="Refresh dashboard"
-              className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#DCC8A3] bg-white text-[#1F3D2E] transition hover:bg-[#F4F0E7] disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              <RefreshCw
-                size={18}
-                className={refreshing ? "animate-spin" : ""}
-              />
-            </button>
           </div>
         </div>
 
@@ -246,26 +229,26 @@ function ReceptionistDashboard() {
 
           {/* PATIENTS */}
 
-          <div className="rounded-2xl border border-[#E8E2D5] bg-white p-6 shadow-sm">
+          <div className="rounded-2xl border border-[#D5E1F0] bg-[#EEF3FA] p-6 shadow-sm">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-sm font-medium text-[#7A806F]">
+                <p className="text-sm font-medium text-[#365F91]">
                   Total Patients
                 </p>
 
-                <p className="mt-3 text-3xl font-semibold text-[#1F3D2E]">
+                <p className="mt-3 text-3xl font-semibold text-[#365F91]">
                   {loading ? "—" : patients.length}
                 </p>
 
-                <p className="mt-2 text-xs text-[#8A8174]">
+                <p className="mt-2 text-xs text-[#4E6D94]">
                   Registered patients
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[#EEF1E6] p-3">
+              <div className="rounded-xl bg-[#DCE8F5] p-3">
                 <Users
                   size={21}
-                  className="text-[#53683D]"
+                  className="text-[#365F91]"
                 />
               </div>
             </div>
@@ -273,28 +256,28 @@ function ReceptionistDashboard() {
 
           {/* DOCTORS */}
 
-          <div className="rounded-2xl border border-[#E8E2D5] bg-white p-6 shadow-sm">
+          <div className="rounded-2xl border border-[#E9DCC8] bg-[#F5EFE5] p-6 shadow-sm">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-sm font-medium text-[#7A806F]">
+                <p className="text-sm font-medium text-[#936B3D]">
                   Doctors
                 </p>
 
-                <p className="mt-3 text-3xl font-semibold text-[#1F3D2E]">
+                <p className="mt-3 text-3xl font-semibold text-[#936B3D]">
                   {loading ? "—" : doctors.length}
                 </p>
 
-                <p className="mt-2 text-xs text-[#8A8174]">
+                <p className="mt-2 text-xs text-[#7E613E]">
                   {loading
                     ? "Loading doctors..."
                     : `${availableDoctors.length} available today`}
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[#F1EBDD] p-3">
+              <div className="rounded-xl bg-[#EDE1CF] p-3">
                 <Stethoscope
                   size={21}
-                  className="text-[#8A6A3F]"
+                  className="text-[#936B3D]"
                 />
               </div>
             </div>
@@ -302,28 +285,28 @@ function ReceptionistDashboard() {
 
           {/* THERAPISTS */}
 
-          <div className="rounded-2xl border border-[#E8E2D5] bg-white p-6 shadow-sm">
+          <div className="rounded-2xl border border-[#CFE4D9] bg-[#EAF3EF] p-6 shadow-sm">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-sm font-medium text-[#7A806F]">
+                <p className="text-sm font-medium text-[#34765E]">
                   Therapists
                 </p>
 
-                <p className="mt-3 text-3xl font-semibold text-[#1F3D2E]">
+                <p className="mt-3 text-3xl font-semibold text-[#34765E]">
                   {loading ? "—" : therapists.length}
                 </p>
 
-                <p className="mt-2 text-xs text-[#6B7F4E]">
+                <p className="mt-2 text-xs text-[#4A7565]">
                   {loading
                     ? "Checking availability..."
                     : `${availableTherapists.length} available today`}
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[#EEF1E6] p-3">
+              <div className="rounded-xl bg-[#DCECE3] p-3">
                 <UserRoundCog
                   size={21}
-                  className="text-[#53683D]"
+                  className="text-[#34765E]"
                 />
               </div>
             </div>
@@ -331,28 +314,28 @@ function ReceptionistDashboard() {
 
           {/* TODAY'S SESSIONS */}
 
-          <div className="rounded-2xl border border-[#E8E2D5] bg-white p-6 shadow-sm">
+          <div className="rounded-2xl border border-[#DED6ED] bg-[#F0EDF7] p-6 shadow-sm">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-sm font-medium text-[#7A806F]">
+                <p className="text-sm font-medium text-[#76649A]">
                   Today's Sessions
                 </p>
 
-                <p className="mt-3 text-3xl font-semibold text-[#1F3D2E]">
+                <p className="mt-3 text-3xl font-semibold text-[#76649A]">
                   {loading ? "—" : todaySessions.length}
                 </p>
 
-                <p className="mt-2 text-xs text-[#8A8174]">
+                <p className="mt-2 text-xs text-[#6E6089]">
                   {loading
                     ? "Loading sessions..."
                     : `${completedSessions.length} completed`}
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[#F1EBDD] p-3">
+              <div className="rounded-xl bg-[#E5DFF0] p-3">
                 <CalendarDays
                   size={21}
-                  className="text-[#8A6A3F]"
+                  className="text-[#76649A]"
                 />
               </div>
             </div>
@@ -369,11 +352,11 @@ function ReceptionistDashboard() {
               TODAY'S OPERATIONS
           =================================================== */}
 
-          <section className="flex h-[520px] min-h-0 flex-col rounded-2xl border border-[#E8E2D5] bg-white shadow-sm">
+          <section className="flex h-[520px] min-h-0 flex-col rounded-2xl border border-[#DCE5D5] bg-white shadow-sm">
 
             {/* HEADER — FIXED */}
 
-            <div className="flex shrink-0 items-center justify-between border-b border-[#EEE9DE] px-6 py-5">
+            <div className="flex shrink-0 items-center justify-between border-b border-[#E8EFE3] px-6 py-5">
               <div>
                 <h2 className="text-lg font-semibold text-[#1F3D2E]">
                   Today's Operations
@@ -384,10 +367,10 @@ function ReceptionistDashboard() {
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[#F4F1E9] p-2.5">
+              <div className="rounded-xl bg-[#EEF3EA] p-2.5">
                 <Clock3
                   size={18}
-                  className="text-[#6B7F4E]"
+                  className="text-[#4F6B43]"
                 />
               </div>
             </div>
@@ -401,17 +384,17 @@ function ReceptionistDashboard() {
                   Loading today's sessions...
                 </div>
               ) : todaySessions.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-[#DDD6C8] bg-[#FAF9F5] px-6 py-10 text-center">
+                <div className="rounded-xl border border-dashed border-[#D5E0CE] bg-[#F7FAF5] px-6 py-10 text-center">
                   <CalendarDays
                     size={28}
-                    className="mx-auto text-[#9AA08D]"
+                    className="mx-auto text-[#7E9470]"
                   />
 
-                  <p className="mt-3 text-sm font-medium text-[#5F6656]">
+                  <p className="mt-3 text-sm font-medium text-[#3E5537]">
                     No sessions scheduled for today
                   </p>
 
-                  <p className="mt-1 text-xs text-[#8A8174]">
+                  <p className="mt-1 text-xs text-[#6E7D67]">
                     Today's therapy schedule will appear here.
                   </p>
                 </div>
@@ -421,14 +404,14 @@ function ReceptionistDashboard() {
                   {todaySessions.map((session) => (
                     <div
                       key={session.id}
-                      className="flex flex-col gap-3 rounded-xl border border-[#ECE7DB] bg-[#FCFBF8] p-4 sm:flex-row sm:items-center sm:justify-between"
+                      className="flex flex-col gap-3 rounded-xl border border-[#DCE6D5] bg-[#F7FAF5] p-4 sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="flex min-w-0 items-start gap-3">
 
-                        <div className="mt-0.5 rounded-lg bg-[#EEF1E6] p-2">
+                        <div className="mt-0.5 rounded-lg bg-[#E7F0E2] p-2">
                           <Clock3
                             size={17}
-                            className="text-[#53683D]"
+                            className="text-[#4F6B43]"
                           />
                         </div>
 
@@ -473,11 +456,11 @@ function ReceptionistDashboard() {
               THERAPIST AVAILABILITY
           =================================================== */}
 
-          <section className="flex h-[520px] min-h-0 flex-col rounded-2xl border border-[#E8E2D5] bg-white shadow-sm">
+          <section className="flex h-[520px] min-h-0 flex-col rounded-2xl border border-[#DCE5D5] bg-white shadow-sm">
 
             {/* HEADER — FIXED */}
 
-            <div className="flex shrink-0 items-center justify-between border-b border-[#EEE9DE] px-6 py-5">
+            <div className="flex shrink-0 items-center justify-between border-b border-[#E8EFE3] px-6 py-5">
               <div>
                 <h2 className="text-lg font-semibold text-[#1F3D2E]">
                   Therapist Availability
@@ -488,10 +471,10 @@ function ReceptionistDashboard() {
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[#EEF1E6] p-2.5">
+              <div className="rounded-xl bg-[#EEF3EA] p-2.5">
                 <UserRoundCog
                   size={18}
-                  className="text-[#53683D]"
+                  className="text-[#4F6B43]"
                 />
               </div>
             </div>
@@ -514,7 +497,7 @@ function ReceptionistDashboard() {
                   {therapists.map((therapist) => (
                     <div
                       key={therapist.id}
-                      className="flex items-center justify-between rounded-xl border border-[#ECE7DB] bg-[#FCFBF8] px-4 py-3"
+                      className="flex items-center justify-between rounded-xl border border-[#DCE6D5] bg-[#F8FAF6] px-4 py-3"
                     >
                       <div className="min-w-0">
 
@@ -522,7 +505,7 @@ function ReceptionistDashboard() {
                           {therapist.fullName}
                         </p>
 
-                        <p className="mt-0.5 truncate text-xs text-[#8A8174]">
+                        <p className="mt-0.5 truncate text-xs text-[#6E7D67]">
                           {therapist.specialization || "Therapist"}
                         </p>
 
@@ -533,7 +516,7 @@ function ReceptionistDashboard() {
                         <span
                           className={`h-2 w-2 rounded-full ${
                             therapist.available
-                              ? "bg-[#6B7F4E]"
+                              ? "bg-[#4B8A62]"
                               : "bg-[#B7AFA1]"
                           }`}
                         />
@@ -541,7 +524,7 @@ function ReceptionistDashboard() {
                         <span
                           className={`text-xs font-medium ${
                             therapist.available
-                              ? "text-[#53683D]"
+                              ? "text-[#3B7350]"
                               : "text-[#8A8174]"
                           }`}
                         >
@@ -577,10 +560,10 @@ function ReceptionistDashboard() {
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[#F1EBDD] p-2.5">
+              <div className="rounded-xl bg-[#EDE1CF] p-2.5">
                 <Stethoscope
                   size={18}
-                  className="text-[#8A6A3F]"
+                  className="text-[#936B3D]"
                 />
               </div>
             </div>
@@ -591,7 +574,7 @@ function ReceptionistDashboard() {
                   {[1, 2, 3].map((item) => (
                     <div
                       key={item}
-                      className="h-24 animate-pulse rounded-xl border border-[#ECE7DB] bg-[#FCFBF8]"
+                      className="h-24 animate-pulse rounded-xl border border-[#E9DCC8] bg-[#F5EFE5]"
                     />
                   ))}
                 </div>
@@ -613,14 +596,14 @@ function ReceptionistDashboard() {
                   {doctors.map((doctor) => (
                     <div
                       key={doctor.id}
-                      className="group rounded-xl border border-[#ECE7DB] bg-[#FCFBF8] p-4 transition hover:-translate-y-0.5 hover:border-[#DCC8A3] hover:shadow-sm"
+                      className="group rounded-xl border border-[#E9DCC8] bg-[#F5EFE5] p-4 transition hover:-translate-y-0.5 hover:border-[#DEC9AA] hover:shadow-sm"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F1EBDD]">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EDE1CF]">
                             <Stethoscope
                               size={18}
-                              className="text-[#8A6A3F]"
+                              className="text-[#936B3D]"
                             />
                           </div>
 
@@ -628,7 +611,7 @@ function ReceptionistDashboard() {
                             <p className="truncate text-sm font-semibold text-[#1F3D2E]">
                               Dr. {doctor.fullName}
                             </p>
-                            <p className="mt-1 truncate text-xs text-[#8A8174]">
+                            <p className="mt-1 truncate text-xs text-[#7E613E]">
                               {doctor.specialization ||
                                 doctor.qualification ||
                                 "Ayurvedic Doctor"}
@@ -639,8 +622,8 @@ function ReceptionistDashboard() {
                         <span
                           className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium ${
                             doctor.available
-                              ? "bg-[#E8F2E8] text-[#3F6B45]"
-                              : "bg-[#F2EEE8] text-[#8A8174]"
+                              ? "bg-[#E6F1E6] text-[#386B43]"
+                              : "bg-[#EAE4DA] text-[#786F64]"
                           }`}
                         >
                           {doctor.available
@@ -649,15 +632,15 @@ function ReceptionistDashboard() {
                         </span>
                       </div>
 
-                      <div className="mt-4 flex items-center gap-2 border-t border-[#EEE9DE] pt-3">
+                      <div className="mt-4 flex items-center gap-2 border-t border-[#E5D7C2] pt-3">
                         <span
                           className={`h-2 w-2 rounded-full ${
                             doctor.available
-                              ? "bg-[#6B7F4E]"
+                              ? "bg-[#4B8A62]"
                               : "bg-[#B7AFA1]"
                           }`}
                         />
-                        <span className="text-xs text-[#7A806F]">
+                        <span className="text-xs text-[#7E613E]">
                           {doctor.available
                             ? "Available for appointments"
                             : "Currently unavailable"}
@@ -679,22 +662,22 @@ function ReceptionistDashboard() {
 
           {/* ACTIVE SESSIONS */}
 
-          <div className="rounded-2xl border border-[#E8E2D5] bg-white px-5 py-4 shadow-sm">
+          <div className="rounded-2xl border border-[#CFE4D9] bg-[#EAF3EF] px-5 py-4 shadow-sm">
             <div className="flex items-center gap-3">
 
-              <div className="rounded-lg bg-[#EEF1E6] p-2">
+              <div className="rounded-lg bg-[#DCECE3] p-2">
                 <CheckCircle2
                   size={18}
-                  className="text-[#53683D]"
+                  className="text-[#34765E]"
                 />
               </div>
 
               <div>
-                <p className="text-xs text-[#8A8174]">
+                <p className="text-xs text-[#4A7565]">
                   Active sessions
                 </p>
 
-                <p className="mt-0.5 text-lg font-semibold text-[#1F3D2E]">
+                <p className="mt-0.5 text-lg font-semibold text-[#34765E]">
                   {loading ? "—" : scheduledSessions.length}
                 </p>
               </div>
@@ -704,22 +687,22 @@ function ReceptionistDashboard() {
 
           {/* COMPLETED */}
 
-          <div className="rounded-2xl border border-[#E8E2D5] bg-white px-5 py-4 shadow-sm">
+          <div className="rounded-2xl border border-[#DED6ED] bg-[#F0EDF7] px-5 py-4 shadow-sm">
             <div className="flex items-center gap-3">
 
-              <div className="rounded-lg bg-[#F1EBDD] p-2">
+              <div className="rounded-lg bg-[#E5DFF0] p-2">
                 <Clock3
                   size={18}
-                  className="text-[#8A6A3F]"
+                  className="text-[#76649A]"
                 />
               </div>
 
               <div>
-                <p className="text-xs text-[#8A8174]">
+                <p className="text-xs text-[#6E6089]">
                   Completed today
                 </p>
 
-                <p className="mt-0.5 text-lg font-semibold text-[#1F3D2E]">
+                <p className="mt-0.5 text-lg font-semibold text-[#76649A]">
                   {loading ? "—" : completedSessions.length}
                 </p>
               </div>
@@ -729,22 +712,22 @@ function ReceptionistDashboard() {
 
           {/* AVAILABLE THERAPISTS */}
 
-          <div className="rounded-2xl border border-[#E8E2D5] bg-white px-5 py-4 shadow-sm">
+          <div className="rounded-2xl border border-[#D5E1F0] bg-[#EEF3FA] px-5 py-4 shadow-sm">
             <div className="flex items-center gap-3">
 
-              <div className="rounded-lg bg-[#EEF1E6] p-2">
+              <div className="rounded-lg bg-[#DCE8F5] p-2">
                 <BedDouble
                   size={18}
-                  className="text-[#53683D]"
+                  className="text-[#365F91]"
                 />
               </div>
 
               <div>
-                <p className="text-xs text-[#8A8174]">
+                <p className="text-xs text-[#4E6D94]">
                   Available therapists
                 </p>
 
-                <p className="mt-0.5 text-lg font-semibold text-[#1F3D2E]">
+                <p className="mt-0.5 text-lg font-semibold text-[#365F91]">
                   {loading ? "—" : availableTherapists.length}
                 </p>
               </div>

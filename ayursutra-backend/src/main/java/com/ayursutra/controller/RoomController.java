@@ -10,6 +10,7 @@ import com.ayursutra.util.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -27,6 +28,7 @@ public class RoomController {
     // =========================
 
     @PostMapping
+    @PreAuthorize("hasAnyRole('ADMIN','RECEPTIONIST')")
     public ResponseEntity<?> createRoom(
             @Valid @RequestBody RoomRequest request) {
 
@@ -60,6 +62,7 @@ public class RoomController {
     // =========================
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR','RECEPTIONIST','THERAPIST')")
     public ResponseEntity<?> getAllRooms() {
 
         return ResponseEntity.ok(
@@ -77,6 +80,7 @@ public class RoomController {
     // =========================
 
     @GetMapping("/active")
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR','RECEPTIONIST','THERAPIST')")
     public ResponseEntity<?> getActiveRooms() {
 
         return ResponseEntity.ok(
@@ -94,6 +98,7 @@ public class RoomController {
     // =========================
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR','RECEPTIONIST','THERAPIST','PATIENT')")
     public ResponseEntity<?> getRoomById(
             @PathVariable String id) {
 
@@ -112,6 +117,7 @@ public class RoomController {
     // =========================
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','RECEPTIONIST')")
     public ResponseEntity<?> updateRoom(
             @PathVariable String id,
             @Valid @RequestBody RoomRequest request) {
@@ -149,6 +155,7 @@ public class RoomController {
     // =========================
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','RECEPTIONIST')")
     public ResponseEntity<?> deleteRoom(
             @PathVariable String id) {
 

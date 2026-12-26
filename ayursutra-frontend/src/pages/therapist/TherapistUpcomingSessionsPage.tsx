@@ -4,7 +4,7 @@ import {
   Clock3,
   MapPin,
   UserRound,
-  RefreshCw,
+  Loader2,
   ClipboardList,
   CheckCircle2,
   Activity,
@@ -504,18 +504,18 @@ function TherapistUpcomingSessionsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-[calc(100vh-5rem)] bg-[#F7F6F0] p-6 md:p-8">
+      <div className="min-h-[calc(100vh-5rem)] bg-[#F7F6F0] px-5 py-7 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="flex min-h-[500px] items-center justify-center">
+          <div className="flex min-h-[500px] items-center justify-center rounded-2xl border border-[#DCE0D5] bg-white shadow-sm">
             <div className="text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF1E7]">
-                <RefreshCw
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#DCE7D7] bg-[#EAF1E7]">
+                <Loader2
                   className="animate-spin text-[#356B4B]"
                   size={22}
                 />
               </div>
 
-              <p className="mt-4 text-sm text-[#7A806F]">
+              <p className="mt-4 text-sm font-medium text-[#7A806F]">
                 Loading your upcoming sessions...
               </p>
             </div>
@@ -530,120 +530,127 @@ function TherapistUpcomingSessionsPage() {
   // =========================================================
 
   return (
-    <div className="min-h-[calc(100vh-5rem)] bg-[#F7F6F0] p-6 md:p-8">
-      <div className="mx-auto max-w-7xl">
+    <div className="min-h-[calc(100vh-5rem)] bg-[#F7F6F0] px-5 py-7 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-8">
 
         {/* ===================================================
             HEADER
         =================================================== */}
 
-        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-sm font-medium text-[#9A6D32]">
-              Therapy Care • {therapistName}
+        <section className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9A6D32]">
+              Therapy Care
             </p>
 
-            <h1 className="mt-1 text-3xl font-semibold tracking-tight text-[#173F32]">
+            <h1 className="text-3xl font-bold tracking-tight text-[#173F32] sm:text-4xl">
               Upcoming Sessions
             </h1>
 
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#766F63]">
+            <p className="max-w-2xl text-sm leading-relaxed text-[#766F63]">
               Your upcoming therapy sessions and
               assignments, so you can prepare in
               advance.
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={loadData}
-            className="inline-flex w-fit items-center gap-2 rounded-xl border border-[#D8D2C3] bg-white px-4 py-2.5 text-sm font-medium text-[#355B48] shadow-sm transition hover:border-[#BFCDBF] hover:bg-[#FBFCF9]"
-          >
-            <RefreshCw size={16} />
-            Refresh
-          </button>
-        </div>
+          <div className="inline-flex w-fit items-center gap-3 rounded-2xl border border-[#DCE0D5] bg-white px-4 py-3 shadow-xs">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#DCE7D7] bg-[#EDF4EA] text-[#3E7055]">
+              <UserRound size={17} />
+            </div>
+
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8B8478]">
+                Therapist
+              </p>
+
+              <p className="mt-0.5 text-sm font-semibold text-[#173F32]">
+                {therapistName}
+              </p>
+            </div>
+          </div>
+        </section>
 
         {/* ===================================================
             SUMMARY
         =================================================== */}
 
-        <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
-          <div className="rounded-2xl border border-[#DDD8CC] bg-white p-5 shadow-sm">
-            <div className="flex items-start justify-between">
+          <div className="h-full rounded-2xl border border-[#D5E1F0] bg-[#EAF1F8] p-6 shadow-sm transition duration-200 hover:border-[#C2D4EB] hover:bg-[#E3ECF6] hover:shadow-md">
+            <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm text-[#766F63]">
+                <p className="text-sm font-semibold text-[#365F91]">
                   Upcoming Sessions
                 </p>
 
-                <p className="mt-2 text-3xl font-semibold text-[#173F32]">
+                <p className="mt-2.5 text-3xl font-bold tracking-tight text-[#365F91]">
                   {upcomingCount}
                 </p>
 
-                <p className="mt-1 text-xs text-[#8B8478]">
+                <p className="mt-1.5 text-xs text-[#4E6D94]">
                   Future sessions assigned to you
                 </p>
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF1E7] text-[#356B4B]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#D9E6F3] text-[#365F91]">
                 <CalendarDays size={20} />
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#DDD8CC] bg-white p-5 shadow-sm">
-            <div className="flex items-start justify-between">
+          <div className="h-full rounded-2xl border border-[#CFE4D9] bg-[#EAF3EF] p-6 shadow-sm transition duration-200 hover:border-[#BCD9CB] hover:bg-[#E2EFE9] hover:shadow-md">
+            <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm text-[#766F63]">
+                <p className="text-sm font-semibold text-[#34765E]">
                   Scheduled
                 </p>
 
-                <p className="mt-2 text-3xl font-semibold text-[#173F32]">
+                <p className="mt-2.5 text-3xl font-bold tracking-tight text-[#34765E]">
                   {scheduledCount}
                 </p>
 
-                <p className="mt-1 text-xs text-[#8B8478]">
+                <p className="mt-1.5 text-xs text-[#4A7565]">
                   Confirmed upcoming sessions
                 </p>
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F5F0E5] text-[#9A6D32]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DCECE4] text-[#34765E]">
                 <CheckCircle2 size={20} />
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#DDD8CC] bg-white p-5 shadow-sm">
-            <div className="flex items-start justify-between">
+          <div className="h-full rounded-2xl border border-[#E9DCC8] bg-[#F5EFE5] p-6 shadow-sm transition duration-200 hover:border-[#DFCEB3] hover:bg-[#EFE6D8] hover:shadow-md">
+            <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm text-[#766F63]">
+                <p className="text-sm font-semibold text-[#936B3D]">
                   Needs Scheduling
                 </p>
 
-                <p className="mt-2 text-3xl font-semibold text-[#173F32]">
+                <p className="mt-2.5 text-3xl font-bold tracking-tight text-[#936B3D]">
                   {plannedCount}
                 </p>
 
-                <p className="mt-1 text-xs text-[#8B8478]">
+                <p className="mt-1.5 text-xs text-[#7E5D38]">
                   Sessions ready to be scheduled
                 </p>
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F5F0E5] text-[#9A6D32]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EADEC9] text-[#936B3D]">
                 <ClipboardList size={20} />
               </div>
             </div>
           </div>
 
-        </div>
+        </section>
 
         {/* ===================================================
             ERROR
         =================================================== */}
 
         {error && (
-          <div className="mt-6 rounded-2xl border border-[#E7D2CD] bg-[#FFF8F6] p-5">
+          <div className="rounded-2xl border border-[#E7D2CD] bg-[#FFF8F6] p-6 shadow-xs">
             <p className="text-sm font-medium text-[#8E4F45]">
               {error}
             </p>
@@ -651,7 +658,7 @@ function TherapistUpcomingSessionsPage() {
             <button
               type="button"
               onClick={loadData}
-              className="mt-3 text-sm font-medium text-[#356B4B] underline underline-offset-4"
+              className="mt-3 text-sm font-semibold text-[#356B4B] underline underline-offset-4 transition hover:text-[#173F32]"
             >
               Try again
             </button>
@@ -664,8 +671,8 @@ function TherapistUpcomingSessionsPage() {
 
         {!error &&
           upcomingSessions.length === 0 && (
-            <section className="mt-7 rounded-2xl border border-[#DDD8CC] bg-white p-10 text-center shadow-sm">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EEF1E8] text-[#71834F]">
+            <section className="rounded-2xl border border-[#DCE0D5] bg-white p-12 text-center shadow-sm">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-[#DCE7D7] bg-[#EEF1E8] text-[#71834F]">
                 <ClipboardList size={28} />
               </div>
 
@@ -686,20 +693,20 @@ function TherapistUpcomingSessionsPage() {
 
         {!error &&
           upcomingSessions.length > 0 && (
-            <section className="mt-7">
+            <section className="pt-2">
 
-              <div className="mb-4">
-                <h2 className="text-xl font-semibold text-[#173F32]">
+              <div className="mb-6">
+                <h2 className="text-xl font-semibold tracking-tight text-[#173F32]">
                   Your Schedule
                 </h2>
 
-                <p className="mt-1 text-sm text-[#766F63]">
+                <p className="mt-1.5 text-sm text-[#766F63]">
                   Sessions assigned to you from tomorrow
                   onward.
                 </p>
               </div>
 
-              <div className="space-y-7">
+              <div className="space-y-8">
 
                 {groupedDates.map(
                   (date) => (
@@ -707,34 +714,34 @@ function TherapistUpcomingSessionsPage() {
 
                       {/* DATE HEADER */}
 
-                      <div className="mb-3 flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF1E7] text-[#356B4B]">
-                          <CalendarDays size={18} />
-                        </div>
+                      <div className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-[#E3E6DC] bg-[#FAFBF7] px-4 py-3">
+                        <div className="flex items-center gap-3">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#DCE7D7] bg-[#EAF1E7] text-[#356B4B]">
+                            <CalendarDays size={18} />
+                          </div>
 
-                        <div>
                           <p className="text-sm font-semibold text-[#173F32]">
                             {formatDate(date)}
                           </p>
-
-                          <p className="text-xs text-[#8B8478]">
-                            {
-                              groupedSessions[
-                                date
-                              ].length
-                            }{" "}
-                            {groupedSessions[
-                              date
-                            ].length === 1
-                              ? "session"
-                              : "sessions"}
-                          </p>
                         </div>
+
+                        <span className="shrink-0 rounded-full border border-[#DCE4D7] bg-white px-3 py-1 text-xs font-medium text-[#556455]">
+                          {
+                            groupedSessions[
+                              date
+                            ].length
+                          }{" "}
+                          {groupedSessions[
+                            date
+                          ].length === 1
+                            ? "session"
+                            : "sessions"}
+                        </span>
                       </div>
 
                       {/* SESSION CARDS */}
 
-                      <div className="space-y-4">
+                      <div className="space-y-5">
 
                         {groupedSessions[
                           date
@@ -754,17 +761,17 @@ function TherapistUpcomingSessionsPage() {
                                 key={
                                   session.id
                                 }
-                                className="overflow-hidden rounded-2xl border border-[#DDD8CC] bg-white shadow-sm transition hover:border-[#C5D1C6] hover:shadow-md"
+                                className="overflow-hidden rounded-2xl border border-[#DCE0D5] bg-white shadow-sm transition duration-200 hover:border-[#C5D1C6] hover:shadow-md"
                               >
-                                <div className="p-5 md:p-6">
+                                <div className="p-6 md:p-7">
 
                                   {/* TOP */}
 
-                                  <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+                                  <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
 
-                                    <div className="flex items-start gap-4">
+                                    <div className="flex min-w-0 items-start gap-4">
 
-                                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#EEF1E8] text-[#71834F]">
+                                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#DCE7D7] bg-[#EDF4EA] text-[#3E7055]">
                                         <ClipboardList
                                           size={
                                             21
@@ -772,8 +779,14 @@ function TherapistUpcomingSessionsPage() {
                                         />
                                       </div>
 
-                                      <div>
-                                        <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#71834F]">
+                                      <div className="min-w-0">
+                                        <h3 className="text-xl font-semibold text-[#173D2D]">
+                                          {
+                                            session.therapyName
+                                          }
+                                        </h3>
+
+                                        <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-[#7A8478]">
                                           Day{" "}
                                           {
                                             session.dayNumber
@@ -785,13 +798,7 @@ function TherapistUpcomingSessionsPage() {
                                           }
                                         </p>
 
-                                        <h3 className="mt-1 text-xl font-semibold text-[#173D2D]">
-                                          {
-                                            session.therapyName
-                                          }
-                                        </h3>
-
-                                        <p className="mt-1 text-sm text-[#778078]">
+                                        <p className="mt-1.5 text-sm text-[#778078]">
                                           {session.status ===
                                           "PLANNED"
                                             ? "This session is ready to be scheduled."
@@ -801,85 +808,87 @@ function TherapistUpcomingSessionsPage() {
 
                                     </div>
 
-                                    {/* STATUS DROPDOWN */}
+                                    {/* STATUS DROPDOWN + ACTION */}
 
-                                    <div className="flex flex-col items-start gap-1 lg:items-end">
+                                    <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center lg:flex-col lg:items-end">
 
-                                      <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#8B8478]">
-                                        Session Status
-                                      </p>
+                                      <div className="flex flex-col items-start gap-1 lg:items-end">
+                                        <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#8B8478]">
+                                          Session Status
+                                        </p>
 
-                                      <div className="relative">
+                                        <div className="relative">
 
-                                        <select
-                                          value={
-                                            session.status
-                                          }
-                                          disabled={
-                                            isUpdating
-                                          }
-                                          onChange={(
-                                            event
-                                          ) =>
-                                            handleStatusChange(
-                                              session,
+                                          <select
+                                            value={
+                                              session.status
+                                            }
+                                            disabled={
+                                              isUpdating
+                                            }
+                                            onChange={(
                                               event
-                                                .target
-                                                .value as TherapySession["status"]
-                                            )
-                                          }
-                                          className={`appearance-none rounded-full border py-2 pl-4 pr-9 text-sm font-medium outline-none transition focus:ring-2 focus:ring-[#BFD1C2] disabled:cursor-not-allowed disabled:opacity-60 ${getStatusClasses(
-                                            session.status
-                                          )}`}
-                                        >
-                                          <option value="PLANNED">
-                                            Planned
-                                          </option>
+                                            ) =>
+                                              handleStatusChange(
+                                                session,
+                                                event
+                                                  .target
+                                                  .value as TherapySession["status"]
+                                              )
+                                            }
+                                            className={`appearance-none rounded-full border py-2 pl-4 pr-9 text-sm font-medium outline-none transition focus:ring-2 focus:ring-[#BFD1C2] disabled:cursor-not-allowed disabled:opacity-60 ${getStatusClasses(
+                                              session.status
+                                            )}`}
+                                          >
+                                            <option value="PLANNED">
+                                              Planned
+                                            </option>
 
-                                          <option value="SCHEDULED">
-                                            Scheduled
-                                          </option>
+                                            <option value="SCHEDULED">
+                                              Scheduled
+                                            </option>
 
-                                          <option value="IN_PROGRESS">
-                                            In Progress
-                                          </option>
+                                            <option value="IN_PROGRESS">
+                                              In Progress
+                                            </option>
 
-                                          <option value="COMPLETED">
-                                            Completed
-                                          </option>
+                                            <option value="COMPLETED">
+                                              Completed
+                                            </option>
 
-                                          <option value="CANCELLED">
-                                            Cancelled
-                                          </option>
+                                            <option value="CANCELLED">
+                                              Cancelled
+                                            </option>
 
-                                          <option value="SKIPPED">
-                                            Skipped
-                                          </option>
-                                        </select>
+                                            <option value="SKIPPED">
+                                              Skipped
+                                            </option>
+                                          </select>
 
-                                        <div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-current">
-                                          {isUpdating ? (
-                                            <RefreshCw
-                                              size={
-                                                14
-                                              }
-                                              className="animate-spin"
-                                            />
-                                          ) : (
-                                            <CheckCircle2
-                                              size={
-                                                14
-                                              }
-                                            />
-                                          )}
+                                          <div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-current">
+                                            {isUpdating ? (
+                                              <Loader2
+                                                size={
+                                                  14
+                                                }
+                                                className="animate-spin"
+                                              />
+                                            ) : (
+                                              <CheckCircle2
+                                                size={
+                                                  14
+                                                }
+                                              />
+                                            )}
+                                          </div>
+
                                         </div>
-
                                       </div>
 
                                       <button
                                         type="button"
                                         onClick={() => setActiveHUD(session)}
-                                        className="mt-2 flex items-center gap-1.5 rounded-full bg-[#173D2D] px-3.5 py-1 text-xs font-semibold text-white shadow-sm hover:bg-[#25523E] transition"
+                                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#173D2D] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#25523E]"
                                       >
                                         <Activity size={13} /> Active HUD Mode
                                       </button>
@@ -890,7 +899,7 @@ function TherapistUpcomingSessionsPage() {
 
                                   {/* DETAILS */}
 
-                                  <div className="mt-6 grid gap-4 border-t border-[#ECE8DF] pt-5 md:grid-cols-3">
+                                  <div className="mt-6 grid grid-cols-1 gap-5 border-t border-[#ECE8DF] pt-5 sm:grid-cols-2 lg:grid-cols-3">
 
                                     {/* DATE */}
 
@@ -902,12 +911,12 @@ function TherapistUpcomingSessionsPage() {
                                         className="mt-0.5 shrink-0 text-[#9A6D32]"
                                       />
 
-                                      <div>
-                                        <p className="text-xs text-[#8B8478]">
+                                      <div className="min-w-0">
+                                        <p className="text-xs font-medium text-[#8B8478]">
                                           Date
                                         </p>
 
-                                        <p className="mt-1 text-sm font-medium text-[#31483B]">
+                                        <p className="mt-1 text-sm font-semibold text-[#244A3A]">
                                           {formatShortDate(
                                             session.sessionDate
                                           )}
@@ -925,12 +934,12 @@ function TherapistUpcomingSessionsPage() {
                                         className="mt-0.5 shrink-0 text-[#9A6D32]"
                                       />
 
-                                      <div>
-                                        <p className="text-xs text-[#8B8478]">
+                                      <div className="min-w-0">
+                                        <p className="text-xs font-medium text-[#8B8478]">
                                           Time
                                         </p>
 
-                                        <p className="mt-1 text-sm font-medium text-[#31483B]">
+                                        <p className="mt-1 text-sm font-semibold text-[#244A3A]">
                                           {formatTime(
                                             session.startTime
                                           )}
@@ -952,12 +961,12 @@ function TherapistUpcomingSessionsPage() {
                                         className="mt-0.5 shrink-0 text-[#9A6D32]"
                                       />
 
-                                      <div>
-                                        <p className="text-xs text-[#8B8478]">
+                                      <div className="min-w-0">
+                                        <p className="text-xs font-medium text-[#8B8478]">
                                           Room
                                         </p>
 
-                                        <p className="mt-1 text-sm font-medium text-[#31483B]">
+                                        <p className="mt-1 break-words text-sm font-semibold text-[#244A3A]">
                                           {session.roomId
                                             ? roomNumbers[
                                                 session.roomId
@@ -972,47 +981,50 @@ function TherapistUpcomingSessionsPage() {
 
                                   {/* PATIENT + DURATION */}
 
-                                  <div className="mt-5 flex flex-col gap-4 border-t border-[#ECE8DF] pt-4 sm:flex-row sm:items-center sm:justify-between">
+                                  <div className="mt-5 flex flex-col gap-3 border-t border-[#ECE8DF] pt-4 sm:flex-row sm:items-center sm:justify-between">
 
-                                    <div className="flex items-center gap-2">
-                                      <UserRound
-                                        size={
-                                          16
-                                        }
-                                        className="text-[#526B3D]"
-                                      />
+                                    <div className="flex min-w-0 items-center gap-3">
+                                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#DCE7D7] bg-[#EDF4EA] text-[#3E7055]">
+                                        <UserRound
+                                          size={
+                                            16
+                                          }
+                                        />
+                                      </div>
 
-                                      <span className="text-sm text-[#766F63]">
-                                        Patient:
-                                      </span>
+                                      <div className="min-w-0">
+                                        <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#8B8478]">
+                                          Patient
+                                        </p>
 
-                                      <span className="text-sm font-medium text-[#31483B]">
-                                        {patient?.fullName ||
-                                          "Patient"}
-                                      </span>
+                                        <p className="truncate text-sm font-semibold text-[#173D2D]">
+                                          {patient?.fullName ||
+                                            "Patient"}
+                                        </p>
+                                      </div>
                                     </div>
 
-                                    <p className="text-xs text-[#858B83]">
-                                      Planned duration:{" "}
-                                      <span className="font-medium text-[#5C655D]">
+                                    <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-lg border border-[#E3E8DB] bg-[#F4F6F0] px-3.5 py-1.5 text-xs text-[#647065]">
+                                      Planned duration:
+                                      <span className="font-semibold text-[#244A3A]">
                                         {
                                           session.plannedDurationMinutes
                                         }{" "}
                                         minutes
                                       </span>
-                                    </p>
+                                    </span>
 
                                   </div>
 
                                   {/* NOTES */}
 
                                   {session.notes && (
-                                    <div className="mt-4 rounded-xl border border-[#E5E1D8] bg-[#F8F6F0] px-4 py-3">
-                                      <p className="text-xs font-medium text-[#766F63]">
+                                    <div className="mt-5 rounded-xl border border-[#E5E1D8] bg-[#F8F6F0] px-4 py-3.5">
+                                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#766F63]">
                                         Session notes
                                       </p>
 
-                                      <p className="mt-1 text-sm leading-6 text-[#4E463D]">
+                                      <p className="mt-1.5 text-sm leading-relaxed text-[#4E463D]">
                                         {
                                           session.notes
                                         }

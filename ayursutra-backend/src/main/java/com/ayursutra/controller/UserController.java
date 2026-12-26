@@ -22,6 +22,7 @@ public class UserController {
     private final AuditService auditService;
 
     @PostMapping("/register")
+    @PreAuthorize("hasRole('ADMIN')")
     public ApiResponse<UserResponse> register(
             @Valid @RequestBody RegisterUserRequest request) {
 

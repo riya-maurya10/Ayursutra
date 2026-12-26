@@ -60,7 +60,7 @@ public class User extends BaseEntity {
         if (verificationStatus != null) {
             return verificationStatus;
         }
-        return isEnabled() ? VerificationStatus.APPROVED : VerificationStatus.PENDING_VERIFICATION;
+        return isEnabled() ? VerificationStatus.APPROVED : null;
     }
 
 }

@@ -40,6 +40,9 @@ public class StaffInvitation extends BaseEntity {
     private String registeredUserId;
 
     public boolean isExpired() {
+        if (status == InvitationStatus.ACCEPTED || status == InvitationStatus.REVOKED) {
+            return false;
+        }
         if (status == InvitationStatus.EXPIRED) {
             return true;
         }

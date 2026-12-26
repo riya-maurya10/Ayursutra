@@ -84,6 +84,7 @@ export default function AdminDoctorsPage() {
 
     const [doctors, setDoctors] = useState<Doctor[]>([]);
     const [users, setUsers] = useState<User[]>([]);
+    const [invitationRefreshKey, setInvitationRefreshKey] = useState(0);
 
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
@@ -547,43 +548,34 @@ export default function AdminDoctorsPage() {
                     onMenuClick={() => { }}
                 />
 
-                <main className="flex-1 p-5 md:p-8">
+                <main className="flex-1 p-4 md:p-6">
 
                     {/* Header */}
 
-                    <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                    <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
 
                         <div>
-                            <h1 className="font-serif text-3xl font-medium text-[#1F3D2E]">
+                            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7D8C72]">
+                                Medical Staff
+                            </p>
+
+                            <h1 className="mt-0.5 font-serif text-2xl font-semibold tracking-tight text-[#1F3D2E] md:text-3xl">
                                 Doctors
                             </h1>
 
-                            <p className="mt-1 text-sm text-[#68756B]">
+                            <p className="mt-0.5 text-sm text-[#6F7568]">
                                 Manage doctor accounts and professional profiles.
                             </p>
                         </div>
 
-                        <div className="flex gap-3">
-
-                            <button
-                                type="button"
-                                onClick={fetchDoctors}
-                                disabled={loading}
-                                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#D9DED5] bg-white px-4 py-2.5 text-sm font-medium text-[#1F3D2E] transition hover:bg-[#F2F4EF] disabled:cursor-not-allowed disabled:opacity-60"
-                            >
-                                <RefreshCw
-                                    size={17}
-                                    className={loading ? "animate-spin" : ""}
-                                />
-                                Refresh
-                            </button>
+                        <div className="flex items-center gap-3">
 
                             <button
                                 type="button"
                                 onClick={() => setIsInviteModalOpen(true)}
-                                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F3D2E] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#294C3A]"
+                                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F3D2E] px-4 py-2 text-sm font-medium text-white shadow-xs transition hover:bg-[#294C3A]"
                             >
-                                <Send size={16} />
+                                <Send size={15} />
                                 Invite Doctor
                             </button>
 
@@ -593,97 +585,116 @@ export default function AdminDoctorsPage() {
                     {/* Alerts */}
 
                     {error && (
-                        <div className="mb-5 flex items-center justify-between rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                        <div className="mb-4 flex items-center justify-between rounded-xl border border-[#EBD8D8] bg-[#FAEEEE] px-4 py-2.5 text-sm text-[#9A5145]">
                             <span>{error}</span>
 
                             <button
                                 type="button"
                                 onClick={() => setError("")}
-                                className="ml-4"
+                                className="ml-4 rounded-lg p-1 transition hover:bg-[#F3DFDF]"
                             >
-                                <X size={17} />
+                                <X size={16} />
                             </button>
                         </div>
                     )}
 
                     {success && (
-                        <div className="mb-5 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+                        <div className="mb-4 rounded-xl border border-[#CFE4D9] bg-[#EAF3EF] px-4 py-2.5 text-sm text-[#34765E]">
                             {success}
                         </div>
                     )}
 
                     {/* Navigation Tabs */}
-                    <div className="mb-6 flex items-center gap-2 border-b border-[#E1E4DB] pb-px">
+                    <div className="mb-4 inline-flex flex-wrap items-center gap-1 rounded-2xl border border-[#E7E1D5] bg-white p-1 shadow-xs">
                         <button
                             type="button"
                             onClick={() => setActiveTab("ACTIVE")}
-                            className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium transition border-b-2 -mb-px ${
+                            className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm transition ${
                                 activeTab === "ACTIVE"
-                                    ? "border-[#1F3D2E] text-[#1F3D2E] font-semibold"
-                                    : "border-transparent text-[#68756B] hover:text-[#1F3D2E]"
+                                    ? "bg-[#E8EFE5] font-semibold text-[#1F3D2E]"
+                                    : "font-medium text-[#68756B] hover:bg-[#F8F6F0] hover:text-[#1F3D2E]"
                             }`}
                         >
-                            <Stethoscope size={16} />
-                            Active Doctors ({doctors.length})
+                            <Stethoscope size={15} />
+                            <span>Active Doctors</span>
+                            <span
+                                className={`rounded-full px-2 py-0.5 text-xs ${
+                                    activeTab === "ACTIVE"
+                                        ? "bg-[#1F3D2E]/10 text-[#1F3D2E]"
+                                        : "bg-[#F2F1EC] text-[#68756B]"
+                                }`}
+                            >
+                                {doctors.length}
+                            </span>
                         </button>
                         <button
                             type="button"
                             onClick={() => setActiveTab("PENDING")}
-                            className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium transition border-b-2 -mb-px ${
+                            className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm transition ${
                                 activeTab === "PENDING"
-                                    ? "border-[#1F3D2E] text-[#1F3D2E] font-semibold"
-                                    : "border-transparent text-[#68756B] hover:text-[#1F3D2E]"
+                                    ? "bg-[#E8EFE5] font-semibold text-[#1F3D2E]"
+                                    : "font-medium text-[#68756B] hover:bg-[#F8F6F0] hover:text-[#1F3D2E]"
                             }`}
                         >
-                            <Clock size={16} />
-                            Pending Verification
+                            <Clock size={15} />
+                            <span>Pending Verification</span>
                         </button>
                         <button
                             type="button"
                             onClick={() => setActiveTab("INVITATIONS")}
-                            className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium transition border-b-2 -mb-px ${
+                            className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm transition ${
                                 activeTab === "INVITATIONS"
-                                    ? "border-[#1F3D2E] text-[#1F3D2E] font-semibold"
-                                    : "border-transparent text-[#68756B] hover:text-[#1F3D2E]"
+                                    ? "bg-[#E8EFE5] font-semibold text-[#1F3D2E]"
+                                    : "font-medium text-[#68756B] hover:bg-[#F8F6F0] hover:text-[#1F3D2E]"
                             }`}
                         >
-                            <Send size={16} />
-                            Invitations
+                            <Send size={15} />
+                            <span>Invitations</span>
                         </button>
                     </div>
 
                     {activeTab === "PENDING" && (
-                        <StaffPendingVerificationTab role="DOCTOR" onRefreshParent={fetchDoctors} />
+                        <StaffPendingVerificationTab
+                            role="DOCTOR"
+                            onRefreshParent={() => {
+                                fetchDoctors();
+                                setInvitationRefreshKey((k) => k + 1);
+                            }}
+                        />
                     )}
 
                     {activeTab === "INVITATIONS" && (
-                        <StaffInvitationsTab role="DOCTOR" onOpenInviteModal={() => setIsInviteModalOpen(true)} />
+                        <StaffInvitationsTab
+                            role="DOCTOR"
+                            refreshTrigger={invitationRefreshKey}
+                            onOpenInviteModal={() => setIsInviteModalOpen(true)}
+                        />
                     )}
 
                     {activeTab === "ACTIVE" && (
                         <>
                     {/* Search */}
 
-                    <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-[#E1E4DB] bg-white p-4 md:flex-row md:items-center md:justify-between">
+                    <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-[#E7E1D5] bg-white px-4 py-3 shadow-xs md:flex-row md:items-center md:justify-between">
 
                         <div className="relative w-full md:max-w-md">
 
                             <Search
-                                size={18}
-                                className="absolute left-3 top-1/2 -translate-y-1/2 text-[#8A948C]"
+                                size={16}
+                                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8A948C]"
                             />
 
                             <input
                                 type="text"
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
-                                placeholder="Search doctors..."
-                                className="w-full rounded-xl border border-[#DDE2D9] bg-[#FAFBF8] py-2.5 pl-10 pr-4 text-sm text-[#26352B] outline-none transition placeholder:text-[#9AA39C] focus:border-[#1F3D2E] focus:ring-2 focus:ring-[#1F3D2E]/10"
+                                placeholder="Search doctors by name, email, phone, or specialization..."
+                                className="w-full rounded-xl border border-[#DED9CE] bg-[#FCFBF8] py-2 pl-10 pr-4 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#9AA39C] focus:border-[#8EAF95] focus:ring-2 focus:ring-[#8EAF95]/20"
                             />
 
                         </div>
 
-                        <div className="text-sm text-[#68756B]">
+                        <div className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#E7E1D5] bg-[#FAF8F2] px-3 py-1 text-xs text-[#6F7568]">
                             Showing{" "}
                             <span className="font-semibold text-[#1F3D2E]">
                                 {filteredDoctors.length}
@@ -699,45 +710,45 @@ export default function AdminDoctorsPage() {
 
                     {/* Desktop Table */}
 
-                    <div className="hidden overflow-hidden rounded-2xl border border-[#E1E4DB] bg-white md:block">
+                    <div className="hidden overflow-hidden rounded-2xl border border-[#E7E1D5] bg-white shadow-xs md:block">
 
-                        <div className="overflow-x-auto">
+                        <div className="w-full">
 
-                            <table className="w-full min-w-[1100px]">
+                            <table className="w-full table-auto border-collapse">
 
-                                <thead className="border-b border-[#E5E8E2] bg-[#F7F8F4]">
+                                <thead className="border-b border-[#EAE5DA] bg-[#FAF8F2]">
 
                                     <tr>
 
-                                        <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-[#68756B]">
+                                        <th className="py-3 pl-4 pr-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-[#7B8068]">
                                             Doctor
                                         </th>
 
-                                        <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-[#68756B]">
+                                        <th className="px-2.5 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-[#7B8068]">
                                             Contact
                                         </th>
 
-                                        <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-[#68756B]">
+                                        <th className="px-2.5 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-[#7B8068]">
                                             Specialization
                                         </th>
 
-                                        <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-[#68756B]">
+                                        <th className="px-2.5 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-[#7B8068]">
                                             Experience
                                         </th>
 
-                                        <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-[#68756B]">
+                                        <th className="px-2.5 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-[#7B8068]">
                                             Availability
                                         </th>
 
-                                        <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-[#68756B]">
+                                        <th className="px-2.5 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-[#7B8068]">
                                             Verification
                                         </th>
 
-                                        <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-[#68756B]">
+                                        <th className="px-2.5 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-[#7B8068]">
                                             Account
                                         </th>
 
-                                        <th className="px-6 py-4 text-right text-xs font-semibold uppercase tracking-wider text-[#68756B]">
+                                        <th className="py-3 pl-2.5 pr-4 text-right text-[11px] font-semibold uppercase tracking-wider text-[#7B8068]">
                                             Actions
                                         </th>
 
@@ -745,14 +756,14 @@ export default function AdminDoctorsPage() {
 
                                 </thead>
 
-                                <tbody className="divide-y divide-[#E8EAE5]">
+                                <tbody className="divide-y divide-[#EFECE4]">
 
                                     {loading ? (
 
                                         <tr>
                                             <td
                                                 colSpan={8}
-                                                className="px-6 py-12 text-center text-sm text-[#7A847D]"
+                                                className="px-6 py-10 text-center text-sm text-[#7A847D]"
                                             >
                                                 Loading doctors...
                                             </td>
@@ -764,12 +775,12 @@ export default function AdminDoctorsPage() {
 
                                             <td
                                                 colSpan={8}
-                                                className="px-6 py-12 text-center"
+                                                className="px-6 py-10 text-center"
                                             >
 
                                                 <Stethoscope
-                                                    size={32}
-                                                    className="mx-auto mb-3 text-[#AAB3AA]"
+                                                    size={30}
+                                                    className="mx-auto mb-2.5 text-[#AAB3AA]"
                                                 />
 
                                                 <p className="text-sm font-medium text-[#48564D]">
@@ -777,7 +788,7 @@ export default function AdminDoctorsPage() {
                                                 </p>
 
                                                 <p className="mt-1 text-xs text-[#89938B]">
-                                                    Try changing your search or add a new doctor.
+                                                    Try changing your search or invite a new doctor.
                                                 </p>
 
                                             </td>
@@ -790,26 +801,29 @@ export default function AdminDoctorsPage() {
 
                                             <tr
                                                 key={doctor.id}
-                                                className="transition hover:bg-[#FBFCF9]"
+                                                className="transition-colors even:bg-[#FCFBF8]/60 hover:bg-[#F3F7F1]"
                                             >
 
                                                 {/* Doctor */}
 
-                                                <td className="px-6 py-4">
+                                                <td className="py-3 pl-4 pr-2.5">
 
-                                                    <div className="flex items-center gap-3">
+                                                    <div className="flex min-w-0 items-center gap-2.5">
 
-                                                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E8EFE5] text-[#1F3D2E]">
-                                                            <Stethoscope size={18} />
+                                                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#CFE4D9] bg-[#EAF3EF] text-[#34765E]">
+                                                            <Stethoscope size={16} />
                                                         </div>
 
-                                                        <div>
+                                                        <div className="min-w-0">
 
-                                                            <p className="font-medium text-[#24362B]">
+                                                            <p className="truncate text-sm font-semibold text-[#1F3D2E]">
                                                                 Dr. {doctor.fullName}
                                                             </p>
 
-                                                            <p className="text-xs text-[#8A948C]">
+                                                            <p
+                                                                title={doctor.qualification}
+                                                                className="truncate text-xs text-[#7E8880]"
+                                                            >
                                                                 {doctor.qualification}
                                                             </p>
 
@@ -821,18 +835,23 @@ export default function AdminDoctorsPage() {
 
                                                 {/* Contact */}
 
-                                                <td className="px-6 py-4">
+                                                <td className="px-2.5 py-3">
 
-                                                    <div className="space-y-1 text-sm">
+                                                    <div className="min-w-0 space-y-0.5 text-xs">
 
-                                                        <div className="flex items-center gap-2 text-[#536057]">
-                                                            <Mail size={14} />
-                                                            {doctor.email}
+                                                        <div
+                                                            title={doctor.email}
+                                                            className="flex min-w-0 items-center gap-1.5 text-[#4E5B52]"
+                                                        >
+                                                            <Mail size={13} className="shrink-0 text-[#8A948C]" />
+                                                            <span className="max-w-[165px] truncate xl:max-w-[210px]">
+                                                                {doctor.email}
+                                                            </span>
                                                         </div>
 
-                                                        <div className="flex items-center gap-2 text-[#536057]">
-                                                            <Phone size={14} />
-                                                            {doctor.phone}
+                                                        <div className="flex items-center gap-1.5 whitespace-nowrap text-[#6B766E]">
+                                                            <Phone size={13} className="shrink-0 text-[#8A948C]" />
+                                                            <span>{doctor.phone}</span>
                                                         </div>
 
                                                     </div>
@@ -841,9 +860,12 @@ export default function AdminDoctorsPage() {
 
                                                 {/* Specialization */}
 
-                                                <td className="px-6 py-4">
+                                                <td className="px-2.5 py-3">
 
-                                                    <span className="rounded-lg bg-[#EEF2EA] px-3 py-1.5 text-sm font-medium text-[#36513F]">
+                                                    <span
+                                                        title={doctor.specialization}
+                                                        className="inline-block max-w-[140px] truncate rounded-lg border border-[#E9DCC8]/90 bg-[#F5EFE5] px-2.5 py-1 text-xs font-medium text-[#936B43]"
+                                                    >
                                                         {doctor.specialization}
                                                     </span>
 
@@ -851,7 +873,7 @@ export default function AdminDoctorsPage() {
 
                                                 {/* Experience */}
 
-                                                <td className="px-6 py-4 text-sm text-[#536057]">
+                                                <td className="whitespace-nowrap px-2.5 py-3 text-xs font-medium text-[#4F5D54]">
 
                                                     {doctor.experienceYears}{" "}
                                                     {doctor.experienceYears === 1
@@ -862,13 +884,13 @@ export default function AdminDoctorsPage() {
 
                                                 {/* Availability */}
 
-                                                <td className="px-6 py-4">
+                                                <td className="whitespace-nowrap px-2.5 py-3">
 
                                                     {doctor.available ? (
 
-                                                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E7F2E7] px-3 py-1.5 text-xs font-semibold text-[#397044]">
+                                                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#CFE4D9] bg-[#EAF3EF] px-2.5 py-1 text-[11px] font-semibold text-[#34765E]">
 
-                                                            <span className="h-1.5 w-1.5 rounded-full bg-[#4B8A55]" />
+                                                            <span className="h-1.5 w-1.5 rounded-full bg-[#34765E]" />
 
                                                             Available
 
@@ -876,9 +898,9 @@ export default function AdminDoctorsPage() {
 
                                                     ) : (
 
-                                                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F1F2EF] px-3 py-1.5 text-xs font-semibold text-[#737B74]">
+                                                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E3E5DF] bg-[#F3F4F0] px-2.5 py-1 text-[11px] font-semibold text-[#6E7770]">
 
-                                                            <span className="h-1.5 w-1.5 rounded-full bg-[#929A93]" />
+                                                            <span className="h-1.5 w-1.5 rounded-full bg-[#8D968E]" />
 
                                                             Unavailable
 
@@ -890,22 +912,22 @@ export default function AdminDoctorsPage() {
 
                                                 {/* Verification Status */}
 
-                                                <td className="px-6 py-4">
-                                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800">
-                                                        <BadgeCheck size={14} className="text-emerald-600" />
+                                                <td className="whitespace-nowrap px-2.5 py-3">
+                                                    <span className="inline-flex items-center gap-1 rounded-full border border-[#D5E1F0] bg-[#EEF3FA] px-2.5 py-1 text-[11px] font-semibold text-[#365F91]">
+                                                        <BadgeCheck size={13} className="text-[#365F91]" />
                                                         Approved
                                                     </span>
                                                 </td>
 
                                                 {/* Account Status */}
 
-                                                <td className="px-6 py-4">
+                                                <td className="whitespace-nowrap px-2.5 py-3">
 
                                                     {doctor.enabled !== false ? (
 
-                                                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E7F2E7] px-3 py-1.5 text-xs font-semibold text-[#397044]">
+                                                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#CFE4D9] bg-[#EAF3EF] px-2.5 py-1 text-[11px] font-semibold text-[#34765E]">
 
-                                                            <span className="h-1.5 w-1.5 rounded-full bg-[#4B8A55]" />
+                                                            <span className="h-1.5 w-1.5 rounded-full bg-[#34765E]" />
 
                                                             Active
 
@@ -913,9 +935,9 @@ export default function AdminDoctorsPage() {
 
                                                     ) : (
 
-                                                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FBEAEA] px-3 py-1.5 text-xs font-semibold text-[#A34E4E]">
+                                                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EBD8D8] bg-[#FAEEEE] px-2.5 py-1 text-[11px] font-semibold text-[#9A5145]">
 
-                                                            <span className="h-1.5 w-1.5 rounded-full bg-[#B85D5D]" />
+                                                            <span className="h-1.5 w-1.5 rounded-full bg-[#B25E53]" />
 
                                                             Inactive
 
@@ -927,26 +949,26 @@ export default function AdminDoctorsPage() {
 
                                                 {/* Actions */}
 
-                                                <td className="px-6 py-4">
+                                                <td className="whitespace-nowrap py-3 pl-2.5 pr-4">
 
-                                                    <div className="flex justify-end gap-2">
+                                                    <div className="flex items-center justify-end gap-1">
 
                                                         <button
                                                             type="button"
                                                             onClick={() => openView(doctor)}
                                                             title="View"
-                                                            className="rounded-lg p-2 text-[#557060] transition hover:bg-[#EAF0E7] hover:text-[#1F3D2E]"
+                                                            className="rounded-lg p-1.5 text-[#557060] transition hover:bg-[#E8EFE5] hover:text-[#1F3D2E]"
                                                         >
-                                                            <Eye size={17} />
+                                                            <Eye size={16} />
                                                         </button>
 
                                                         <button
                                                             type="button"
                                                             onClick={() => openEditForm(doctor)}
                                                             title="Edit"
-                                                            className="rounded-lg p-2 text-[#557060] transition hover:bg-[#EAF0E7] hover:text-[#1F3D2E]"
+                                                            className="rounded-lg p-1.5 text-[#557060] transition hover:bg-[#E8EFE5] hover:text-[#1F3D2E]"
                                                         >
-                                                            <Pencil size={17} />
+                                                            <Pencil size={16} />
                                                         </button>
 
                                                         {doctor.enabled !== false ? (
@@ -960,15 +982,15 @@ export default function AdminDoctorsPage() {
                                                                     statusUpdating === doctor.id
                                                                 }
                                                                 title="Deactivate"
-                                                                className="rounded-lg p-2 text-[#A25C5C] transition hover:bg-red-50 hover:text-red-700 disabled:opacity-50"
+                                                                className="rounded-lg p-1.5 text-[#9A5145] transition hover:bg-[#FAEEEE] hover:text-[#863B30] disabled:opacity-50"
                                                             >
                                                                 {statusUpdating === doctor.id ? (
                                                                     <RefreshCw
-                                                                        size={17}
+                                                                        size={16}
                                                                         className="animate-spin"
                                                                     />
                                                                 ) : (
-                                                                    <PowerOff size={17} />
+                                                                    <PowerOff size={16} />
                                                                 )}
                                                             </button>
 
@@ -983,15 +1005,15 @@ export default function AdminDoctorsPage() {
                                                                     statusUpdating === doctor.id
                                                                 }
                                                                 title="Activate"
-                                                                className="rounded-lg p-2 text-[#4C7658] transition hover:bg-[#EAF3E8] hover:text-[#1F3D2E] disabled:opacity-50"
+                                                                className="rounded-lg p-1.5 text-[#34765E] transition hover:bg-[#EAF3EF] hover:text-[#1F3D2E] disabled:opacity-50"
                                                             >
                                                                 {statusUpdating === doctor.id ? (
                                                                     <RefreshCw
-                                                                        size={17}
+                                                                        size={16}
                                                                         className="animate-spin"
                                                                     />
                                                                 ) : (
-                                                                    <Power size={17} />
+                                                                    <Power size={16} />
                                                                 )}
                                                             </button>
 
@@ -1017,21 +1039,21 @@ export default function AdminDoctorsPage() {
 
                     {/* Mobile Cards */}
 
-                    <div className="space-y-4 md:hidden">
+                    <div className="space-y-3 md:hidden">
 
                         {loading ? (
 
-                            <div className="rounded-2xl border border-[#E1E4DB] bg-white p-8 text-center text-sm text-[#7A847D]">
+                            <div className="rounded-2xl border border-[#E7E1D5] bg-white p-6 text-center text-sm text-[#7A847D] shadow-xs">
                                 Loading doctors...
                             </div>
 
                         ) : filteredDoctors.length === 0 ? (
 
-                            <div className="rounded-2xl border border-[#E1E4DB] bg-white p-8 text-center">
+                            <div className="rounded-2xl border border-[#E7E1D5] bg-white p-6 text-center shadow-xs">
 
                                 <Stethoscope
-                                    size={32}
-                                    className="mx-auto mb-3 text-[#AAB3AA]"
+                                    size={30}
+                                    className="mx-auto mb-2.5 text-[#AAB3AA]"
                                 />
 
                                 <p className="text-sm font-medium text-[#48564D]">
@@ -1046,26 +1068,26 @@ export default function AdminDoctorsPage() {
 
                                 <div
                                     key={doctor.id}
-                                    className="rounded-2xl border border-[#E1E4DB] bg-white p-5"
+                                    className="rounded-2xl border border-[#E7E1D5] bg-white p-4 shadow-xs transition hover:border-[#C8DCCB]"
                                 >
 
                                     <div className="flex items-start justify-between gap-3">
 
-                                        <div className="flex items-center gap-3">
+                                        <div className="flex min-w-0 items-center gap-3">
 
-                                            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#E8EFE5] text-[#1F3D2E]">
-                                                <Stethoscope size={19} />
+                                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#CFE4D9] bg-[#EAF3EF] text-[#34765E]">
+                                                <Stethoscope size={18} />
                                             </div>
 
-                                            <div>
+                                            <div className="min-w-0">
 
-                                                <p className="font-semibold text-[#24362B]">
+                                                <p className="truncate font-semibold text-[#1F3D2E]">
                                                     Dr. {doctor.fullName}
                                                 </p>
 
-                                                <p className="text-xs text-[#89938B]">
+                                                <span className="mt-1 inline-block max-w-full truncate rounded-md border border-[#E9DCC8]/90 bg-[#F5EFE5] px-2 py-0.5 text-[11px] font-medium text-[#936B43]">
                                                     {doctor.specialization}
-                                                </p>
+                                                </span>
 
                                             </div>
 
@@ -1073,13 +1095,13 @@ export default function AdminDoctorsPage() {
 
                                         {doctor.enabled !== false ? (
 
-                                            <span className="rounded-full bg-[#E7F2E7] px-2.5 py-1 text-[11px] font-semibold text-[#397044]">
+                                            <span className="shrink-0 rounded-full border border-[#CFE4D9] bg-[#EAF3EF] px-2.5 py-0.5 text-[11px] font-semibold text-[#34765E]">
                                                 Active
                                             </span>
 
                                         ) : (
 
-                                            <span className="rounded-full bg-[#FBEAEA] px-2.5 py-1 text-[11px] font-semibold text-[#A34E4E]">
+                                            <span className="shrink-0 rounded-full border border-[#EBD8D8] bg-[#FAEEEE] px-2.5 py-0.5 text-[11px] font-semibold text-[#9A5145]">
                                                 Inactive
                                             </span>
 
@@ -1087,58 +1109,60 @@ export default function AdminDoctorsPage() {
 
                                     </div>
 
-                                    <div className="mt-4 space-y-2 text-sm text-[#536057]">
+                                    <div className="mt-3 space-y-1.5 text-xs text-[#536057]">
 
-                                        <div className="flex items-center gap-2">
-                                            <Mail size={14} />
-                                            {doctor.email}
+                                        <div className="flex min-w-0 items-center gap-2">
+                                            <Mail size={13} className="shrink-0 text-[#8A948C]" />
+                                            <span className="truncate">{doctor.email}</span>
                                         </div>
 
                                         <div className="flex items-center gap-2">
-                                            <Phone size={14} />
-                                            {doctor.phone}
+                                            <Phone size={13} className="shrink-0 text-[#8A948C]" />
+                                            <span>{doctor.phone}</span>
                                         </div>
 
-                                        <div className="flex items-center gap-2">
-                                            <BriefcaseMedical size={14} />
+                                        <div className="flex flex-wrap items-center gap-3 pt-1">
+                                            <div className="flex items-center gap-1.5">
+                                                <BriefcaseMedical size={13} className="shrink-0 text-[#936B43]" />
+                                                <span>
+                                                    {doctor.experienceYears}{" "}
+                                                    {doctor.experienceYears === 1
+                                                        ? "year"
+                                                        : "years"}{" "}
+                                                    experience
+                                                </span>
+                                            </div>
 
-                                            {doctor.experienceYears}{" "}
-                                            {doctor.experienceYears === 1
-                                                ? "year"
-                                                : "years"}{" "}
-                                            experience
-                                        </div>
-
-                                        <div className="flex items-center gap-2">
-
-                                            <BadgeCheck size={14} />
-
-                                            {doctor.available
-                                                ? "Available"
-                                                : "Unavailable"}
-
+                                            <div className="flex items-center gap-1.5">
+                                                <BadgeCheck size={13} className="shrink-0 text-[#365F91]" />
+                                                <span>
+                                                    {doctor.available
+                                                        ? "Available"
+                                                        : "Unavailable"}
+                                                </span>
+                                            </div>
                                         </div>
 
                                     </div>
 
-                                    <div className="mt-4 flex justify-end gap-2 border-t border-[#E8EAE5] pt-4">
+                                    <div className="mt-3 flex justify-end gap-1.5 border-t border-[#EFECE4] pt-3">
 
                                         <button
                                             type="button"
                                             onClick={() => openView(doctor)}
                                             title="View"
-                                            className="rounded-lg p-2 text-[#557060] hover:bg-[#EAF0E7]"
+                                            className="rounded-lg p-1.5 text-[#557060] transition hover:bg-[#E8EFE5] hover:text-[#1F3D2E]"
                                         >
-                                            <Eye size={17} />
+                                            <Eye size={16} />
                                         </button>
 
                                         <button
                                             type="button"
                                             onClick={() => openEditForm(doctor)}
                                             title="Edit"
-                                            className="rounded-lg p-2 text-[#557060] hover:bg-[#EAF0E7]"
+                                            className="rounded-lg p-1.5 text-[#557060] transition hover:bg-[#E8EFE5] hover:text-[#1F3D2E]"
                                         >
-                                            <Pencil size={17} />
+                                            <Pencil size={16} />
                                         </button>
 
                                         {doctor.enabled !== false ? (
@@ -1152,15 +1176,15 @@ export default function AdminDoctorsPage() {
                                                     statusUpdating === doctor.id
                                                 }
                                                 title="Deactivate"
-                                                className="rounded-lg p-2 text-[#A25C5C] hover:bg-red-50 disabled:opacity-50"
+                                                className="rounded-lg p-1.5 text-[#9A5145] transition hover:bg-[#FAEEEE] disabled:opacity-50"
                                             >
                                                 {statusUpdating === doctor.id ? (
                                                     <RefreshCw
-                                                        size={17}
+                                                        size={16}
                                                         className="animate-spin"
                                                     />
                                                 ) : (
-                                                    <PowerOff size={17} />
+                                                    <PowerOff size={16} />
                                                 )}
                                             </button>
 
@@ -1175,15 +1199,15 @@ export default function AdminDoctorsPage() {
                                                     statusUpdating === doctor.id
                                                 }
                                                 title="Activate"
-                                                className="rounded-lg p-2 text-[#4C7658] hover:bg-[#EAF3E8] disabled:opacity-50"
+                                                className="rounded-lg p-1.5 text-[#34765E] transition hover:bg-[#EAF3EF] disabled:opacity-50"
                                             >
                                                 {statusUpdating === doctor.id ? (
                                                     <RefreshCw
-                                                        size={17}
+                                                        size={16}
                                                         className="animate-spin"
                                                     />
                                                 ) : (
-                                                    <Power size={17} />
+                                                    <Power size={16} />
                                                 )}
                                             </button>
 
@@ -1212,11 +1236,11 @@ export default function AdminDoctorsPage() {
 
             {showForm && (
 
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-[1px]">
 
-                    <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white shadow-2xl">
+                    <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-[#E7E1D5] bg-white shadow-2xl">
 
-                        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E5E8E2] bg-white px-6 py-5">
+                        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#EEE9DF] bg-[#FAF8F2] px-6 py-4">
 
                             <div>
 
@@ -1226,7 +1250,7 @@ export default function AdminDoctorsPage() {
                                         : "Add Doctor"}
                                 </h2>
 
-                                <p className="mt-1 text-sm text-[#7A847D]">
+                                <p className="mt-0.5 text-sm text-[#6F7568]">
                                     {editingDoctor
                                         ? "Update the doctor's professional information."
                                         : "Create a doctor login account and professional profile."}
@@ -1238,9 +1262,9 @@ export default function AdminDoctorsPage() {
                                 type="button"
                                 onClick={closeForm}
                                 disabled={saving}
-                                className="rounded-xl p-2 text-[#69756D] hover:bg-[#F1F3EF]"
+                                className="rounded-xl p-2 text-[#69756D] transition hover:bg-[#EFECE3]"
                             >
-                                <X size={21} />
+                                <X size={20} />
                             </button>
 
                         </div>
@@ -1251,29 +1275,28 @@ export default function AdminDoctorsPage() {
                         >
 
                             {error && (
-                                <div className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                                <div className="mb-5 rounded-xl border border-[#EBD8D8] bg-[#FAEEEE] px-4 py-2.5 text-sm text-[#9A5145]">
                                     {error}
                                 </div>
                             )}
 
                             {success && (
-                                <div className="mb-5 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+                                <div className="mb-5 rounded-xl border border-[#CFE4D9] bg-[#EAF3EF] px-4 py-2.5 text-sm text-[#34765E]">
                                     {success}
                                 </div>
                             )}
 
                             {/* Account */}
 
-                            <div className="mb-7">
+                            <div className="mb-6">
 
-                                <div className="mb-4 flex items-center gap-2">
+                                <div className="mb-3.5 flex items-center gap-2">
 
-                                    <UserRound
-                                        size={18}
-                                        className="text-[#1F3D2E]"
-                                    />
+                                    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF3EF] text-[#34765E]">
+                                        <UserRound size={15} />
+                                    </div>
 
-                                    <h3 className="font-semibold text-[#1F3D2E]">
+                                    <h3 className="text-sm font-semibold uppercase tracking-wide text-[#1F3D2E]">
                                         Account Information
                                     </h3>
 
@@ -1333,16 +1356,15 @@ export default function AdminDoctorsPage() {
 
                             {/* Professional */}
 
-                            <div className="mb-7">
+                            <div className="mb-6">
 
-                                <div className="mb-4 flex items-center gap-2">
+                                <div className="mb-3.5 flex items-center gap-2">
 
-                                    <BadgeCheck
-                                        size={18}
-                                        className="text-[#1F3D2E]"
-                                    />
+                                    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EEF3FA] text-[#365F91]">
+                                        <BadgeCheck size={15} />
+                                    </div>
 
-                                    <h3 className="font-semibold text-[#1F3D2E]">
+                                    <h3 className="text-sm font-semibold uppercase tracking-wide text-[#1F3D2E]">
                                         Professional Information
                                     </h3>
 
@@ -1406,7 +1428,7 @@ export default function AdminDoctorsPage() {
 
                                 </div>
 
-                                <label className="mt-5 flex cursor-pointer items-center gap-3 rounded-xl border border-[#E1E5DD] bg-[#FAFBF8] px-4 py-3">
+                                <label className="mt-4 flex cursor-pointer items-center gap-3 rounded-xl border border-[#E7E1D5] bg-[#FAF8F2] px-4 py-3">
 
                                     <input
                                         type="checkbox"
@@ -1422,11 +1444,11 @@ export default function AdminDoctorsPage() {
 
                                     <div>
 
-                                        <p className="text-sm font-medium text-[#26352B]">
+                                        <p className="text-sm font-medium text-[#1F3D2E]">
                                             Doctor is available
                                         </p>
 
-                                        <p className="text-xs text-[#7B867E]">
+                                        <p className="text-xs text-[#6F7568]">
                                             Mark whether the doctor is currently available for appointments.
                                         </p>
 
@@ -1438,13 +1460,13 @@ export default function AdminDoctorsPage() {
 
                             {/* Buttons */}
 
-                            <div className="flex flex-col-reverse gap-3 border-t border-[#E5E8E2] pt-5 sm:flex-row sm:justify-end">
+                            <div className="flex flex-col-reverse gap-3 border-t border-[#EEE9DF] pt-4 sm:flex-row sm:justify-end">
 
                                 <button
                                     type="button"
                                     onClick={closeForm}
                                     disabled={saving}
-                                    className="rounded-xl border border-[#D9DED5] px-5 py-2.5 text-sm font-medium text-[#4D5A52] hover:bg-[#F4F5F2] disabled:opacity-60"
+                                    className="rounded-xl border border-[#DED9CE] bg-white px-5 py-2 text-sm font-medium text-[#4D5A52] transition hover:bg-[#F8F6F0] disabled:opacity-60"
                                 >
                                     Cancel
                                 </button>
@@ -1452,7 +1474,7 @@ export default function AdminDoctorsPage() {
                                 <button
                                     type="submit"
                                     disabled={saving}
-                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F3D2E] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#294C3A] disabled:cursor-not-allowed disabled:opacity-60"
+                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F3D2E] px-5 py-2 text-sm font-medium text-white transition hover:bg-[#294C3A] disabled:cursor-not-allowed disabled:opacity-60"
                                 >
 
                                     {saving && (
@@ -1486,15 +1508,15 @@ export default function AdminDoctorsPage() {
 
             {showView && selectedDoctor && (
 
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-[1px]">
 
-                    <div className="w-full max-w-2xl rounded-3xl bg-white shadow-2xl">
+                    <div className="w-full max-w-2xl overflow-hidden rounded-3xl border border-[#E7E1D5] bg-white shadow-2xl">
 
-                        <div className="flex items-center justify-between border-b border-[#E5E8E2] px-6 py-5">
+                        <div className="flex items-center justify-between border-b border-[#EEE9DF] bg-[#FAF8F2] px-6 py-4">
 
                             <div className="flex items-center gap-3">
 
-                                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#E8EFE5] text-[#1F3D2E]">
+                                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#CFE4D9] bg-[#EAF3EF] text-[#34765E]">
                                     <Stethoscope size={20} />
                                 </div>
 
@@ -1504,7 +1526,7 @@ export default function AdminDoctorsPage() {
                                         Dr. {selectedDoctor.fullName}
                                     </h2>
 
-                                    <p className="text-sm text-[#7A847D]">
+                                    <p className="text-xs font-medium text-[#6F7568]">
                                         Doctor Profile
                                     </p>
 
@@ -1515,9 +1537,9 @@ export default function AdminDoctorsPage() {
                             <button
                                 type="button"
                                 onClick={closeView}
-                                className="rounded-xl p-2 text-[#69756D] hover:bg-[#F1F3EF]"
+                                className="rounded-xl p-2 text-[#69756D] transition hover:bg-[#EFECE3]"
                             >
-                                <X size={21} />
+                                <X size={20} />
                             </button>
 
                         </div>
@@ -1596,7 +1618,7 @@ export default function AdminDoctorsPage() {
 
                         </div>
 
-                        <div className="flex items-center justify-between border-t border-[#E5E8E2] px-6 py-4">
+                        <div className="flex items-center justify-between border-t border-[#EEE9DF] bg-[#FAF8F2] px-6 py-4">
 
                             <button
                                 type="button"
@@ -1608,20 +1630,20 @@ export default function AdminDoctorsPage() {
                                 }
                                 className={
                                     selectedDoctor.enabled !== false
-                                        ? "inline-flex items-center gap-2 rounded-xl border border-red-200 px-4 py-2.5 text-sm font-medium text-red-700 hover:bg-red-50 disabled:opacity-50"
-                                        : "inline-flex items-center gap-2 rounded-xl border border-[#CFE0D0] px-4 py-2.5 text-sm font-medium text-[#397044] hover:bg-[#EAF3E8] disabled:opacity-50"
+                                        ? "inline-flex items-center gap-2 rounded-xl border border-[#EBD8D8] bg-[#FAEEEE] px-4 py-2 text-sm font-medium text-[#9A5145] transition hover:bg-[#F4DFDF] disabled:opacity-50"
+                                        : "inline-flex items-center gap-2 rounded-xl border border-[#CFE4D9] bg-[#EAF3EF] px-4 py-2 text-sm font-medium text-[#34765E] transition hover:bg-[#DCECE3] disabled:opacity-50"
                                 }
                             >
 
                                 {statusUpdating === selectedDoctor.id ? (
                                     <RefreshCw
-                                        size={16}
+                                        size={15}
                                         className="animate-spin"
                                     />
                                 ) : selectedDoctor.enabled !== false ? (
-                                    <PowerOff size={16} />
+                                    <PowerOff size={15} />
                                 ) : (
-                                    <Power size={16} />
+                                    <Power size={15} />
                                 )}
 
                                 {selectedDoctor.enabled !== false
@@ -1633,7 +1655,7 @@ export default function AdminDoctorsPage() {
                             <button
                                 type="button"
                                 onClick={closeView}
-                                className="rounded-xl bg-[#1F3D2E] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#294C3A]"
+                                className="rounded-xl bg-[#1F3D2E] px-5 py-2 text-sm font-medium text-white transition hover:bg-[#294C3A]"
                             >
                                 Close
                             </button>
@@ -1650,7 +1672,10 @@ export default function AdminDoctorsPage() {
                 isOpen={isInviteModalOpen}
                 onClose={() => setIsInviteModalOpen(false)}
                 role="DOCTOR"
-                onSuccess={fetchDoctors}
+                onSuccess={() => {
+                    fetchDoctors();
+                    setInvitationRefreshKey((k) => k + 1);
+                }}
             />
 
         </div>
@@ -1698,7 +1723,7 @@ function FormInput({
                 onChange={(e) => onChange(e.target.value)}
                 placeholder={placeholder}
                 required={required}
-                className="w-full rounded-xl border border-[#DDE2D9] bg-white px-4 py-2.5 text-sm text-[#26352B] outline-none transition placeholder:text-[#A0A8A1] focus:border-[#1F3D2E] focus:ring-2 focus:ring-[#1F3D2E]/10"
+                className="w-full rounded-xl border border-[#DED9CE] bg-[#FCFBF8] px-3.5 py-2 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#A0A8A1] focus:border-[#8EAF95] focus:ring-2 focus:ring-[#8EAF95]/20"
             />
 
         </div>
@@ -1721,17 +1746,17 @@ function DetailItem({
     icon,
 }: DetailItemProps) {
     return (
-        <div className="rounded-xl border border-[#E1E5DD] bg-[#FAFBF8] p-4">
+        <div className="rounded-xl border border-[#E7E1D5] bg-[#FAF9F6] p-3.5">
 
-            <div className="mb-2 flex items-center gap-2 text-[#6C786F]">
+            <div className="mb-1.5 flex items-center gap-2 text-[#7B8068]">
                 {icon}
 
-                <span className="text-xs font-medium uppercase tracking-wide">
+                <span className="text-[11px] font-semibold uppercase tracking-wide">
                     {label}
                 </span>
             </div>
 
-            <p className="break-words text-sm font-medium text-[#26352B]">
+            <p className="break-words text-sm font-medium text-[#1F3D2E]">
                 {value}
             </p>
 

@@ -8,6 +8,10 @@ import org.springframework.stereotype.Component;
 @Component
 public class ReceptionistMapper {
 
+    public ReceptionistResponse toResponse(Receptionist receptionist) {
+        return toResponse(receptionist, null);
+    }
+
     public ReceptionistResponse toResponse(Receptionist receptionist, User user) {
         if (receptionist == null) {
             return null;
@@ -25,13 +29,15 @@ public class ReceptionistMapper {
                 .available(receptionist.isAvailable());
 
         if (user != null) {
-            builder.profilePictureUrl(user.getProfilePictureUrl())
+            builder.enabled(user.isEnabled())
+                    .verificationStatus(user.getEffectiveVerificationStatus())
+                    .profilePictureUrl(user.getProfilePictureUrl())
                     .gender(user.getGender())
                     .dateOfBirth(user.getDateOfBirth());
-            if (builder.build().getFullName() == null || builder.build().getFullName().isBlank()) {
+            if (receptionist.getFullName() == null || receptionist.getFullName().isBlank()) {
                 builder.fullName(user.getFullName());
             }
-            if (builder.build().getPhone() == null || builder.build().getPhone().isBlank()) {
+            if (receptionist.getPhone() == null || receptionist.getPhone().isBlank()) {
                 builder.phone(user.getPhone());
             }
         }

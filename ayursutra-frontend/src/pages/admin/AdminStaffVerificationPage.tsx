@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   AlertCircle,
   Building,
@@ -52,24 +52,40 @@ export default function AdminStaffVerificationPage() {
   const [rejectReason, setRejectReason] = useState("");
   const [showRejectBox, setShowRejectBox] = useState(false);
 
-  const fetchApplications = async () => {
+  const fetchApplications = useCallback(async (silent = false) => {
     try {
-      setLoading(true);
+      if (!silent) setLoading(true);
       setError("");
       const roleParam = roleFilter !== "ALL" ? (roleFilter as Role) : undefined;
       const statusParam = statusFilter !== "ALL" ? (statusFilter as VerificationStatus) : undefined;
       const data = await getAllApplications(roleParam, statusParam);
       setApplications(data);
     } catch (err: any) {
-      setError(err?.response?.data?.message || "Failed to load staff applications.");
+      if (!silent) {
+        setError(err?.response?.data?.message || "Failed to load staff applications.");
+      }
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
-  };
+  }, [roleFilter, statusFilter]);
 
   useEffect(() => {
     fetchApplications();
-  }, [roleFilter, statusFilter]);
+  }, [fetchApplications]);
+
+  useEffect(() => {
+    const handleFocusOrVisible = () => {
+      if (document.visibilityState === "visible") {
+        fetchApplications(true);
+      }
+    };
+    window.addEventListener("focus", handleFocusOrVisible);
+    document.addEventListener("visibilitychange", handleFocusOrVisible);
+    return () => {
+      window.removeEventListener("focus", handleFocusOrVisible);
+      document.removeEventListener("visibilitychange", handleFocusOrVisible);
+    };
+  }, [fetchApplications]);
 
   const filteredApplications = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -184,7 +200,7 @@ export default function AdminStaffVerificationPage() {
 
               <div className="flex items-center gap-3">
                 <button
-                  onClick={fetchApplications}
+                  onClick={() => fetchApplications()}
                   className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#DCD7C9] bg-white text-xs font-semibold text-[#40534C] hover:bg-[#F2EFE8] transition"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />

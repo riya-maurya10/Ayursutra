@@ -1,5 +1,6 @@
 package com.ayursutra.dto.response;
 
+import com.ayursutra.entity.PrescribedMedicineItem;
 import com.ayursutra.entity.TherapyPlanItem;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -34,4 +35,20 @@ public class TherapyPlanResponse {
     private List<String> targetedBodyRegions;
 
     private List<String> targetedMarmaPoints;
+
+    private String chiefComplaints;
+
+    private String treatmentObjectives;
+
+    private String clinicalNotes;
+
+    private String ayurvedicAssessment;
+
+    private String dietaryRecommendations;
+
+    private String lifestyleRecommendations;
+
+    private String sessionFrequency;
+
+    private List<PrescribedMedicineItem> prescribedMedicines;
 }

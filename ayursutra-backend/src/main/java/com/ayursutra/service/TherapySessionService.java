@@ -11,11 +11,23 @@ public interface TherapySessionService {
             TherapySessionRequest request
     );
 
+    default TherapySessionResponse createSession(
+            TherapySessionRequest request,
+            boolean sendNotifications
+    ) {
+        return createSession(request);
+    }
+
+    default void sendScheduledNotifications(List<TherapySessionResponse> sessions) {
+    }
+
     List<TherapySessionResponse> getAllSessions();
 
     TherapySessionResponse getSessionById(
             String id
     );
+
+    List<TherapySessionResponse> getMySessions();
 
     List<TherapySessionResponse> getSessionsByPatient(
             String patientId
@@ -52,6 +64,18 @@ public interface TherapySessionService {
             String status,
             String notes
     );
+
+    default TherapySessionResponse updateSessionStatus(
+            String id,
+            String status,
+            String notes,
+            boolean sendNotifications
+    ) {
+        return updateSessionStatus(id, status, notes);
+    }
+
+    default void sendStatusNotification(TherapySessionResponse session) {
+    }
 
     void deleteSession(
             String id

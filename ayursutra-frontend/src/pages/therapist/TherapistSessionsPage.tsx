@@ -6,7 +6,6 @@ import {
   HeartPulse,
   Loader2,
   MapPin,
-  RefreshCw,
   UserRound,
   XCircle,
 } from "lucide-react";
@@ -352,78 +351,65 @@ function TherapistSessionsPage() {
   );
 
   return (
-    <div className="min-h-full bg-[#F7F6F0] px-6 py-7 lg:px-9">
-      <div className="mx-auto max-w-[1400px]">
+    <div className="min-h-full bg-[#F7F6F0] px-5 py-7 sm:px-6 lg:px-9">
+      <div className="mx-auto max-w-[1400px] space-y-8">
 
         {/* =====================================================
             PAGE HEADER
             ===================================================== */}
 
-        <div className="mb-7 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-sm font-medium text-[#9A7337]">
-              Therapy Care
-            </p>
+        <section className="space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9A7337]">
+            Therapy Care
+          </p>
 
-            <h1 className="mt-1 text-3xl font-semibold tracking-tight text-[#173F31]">
-              Today's Sessions
-            </h1>
+          <h1 className="text-3xl font-bold tracking-tight text-[#173F31] sm:text-4xl">
+            Today's Sessions
+          </h1>
 
-            <p className="mt-2 text-sm text-[#72796F]">
-              Manage and update your therapy sessions for today.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={loadData}
-            disabled={loading}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DDDCCF] bg-white px-4 py-2.5 text-sm font-medium text-[#294F3E] shadow-sm transition hover:bg-[#FAFAF6] disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            <RefreshCw
-              size={16}
-              className={loading ? "animate-spin" : ""}
-            />
-            {/* Refresh */}
-          </button>
-        </div>
+          <p className="max-w-2xl text-sm leading-relaxed text-[#72796F]">
+            Manage and update your therapy sessions for today.
+          </p>
+        </section>
 
         {/* =====================================================
             DATE CARD
             ===================================================== */}
 
-        <div className="mb-6 flex items-center gap-4 rounded-2xl border border-[#E2E1D7] bg-white px-5 py-4 shadow-sm">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EDF4EA] text-[#3E7055]">
-            <CalendarDays size={21} />
+        <section className="flex flex-col gap-4 rounded-2xl border border-[#DCE0D5] bg-white px-6 py-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#DCE7D7] bg-[#E8F1E5] text-[#3E7055]">
+              <CalendarDays size={21} />
+            </div>
+
+            <div>
+              <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#8A8E85]">
+                Today
+              </p>
+
+              <p className="mt-1 text-sm font-semibold text-[#244A3A] sm:text-base">
+                {dateLabel}
+              </p>
+            </div>
           </div>
 
-          <div>
+          <div className="border-t border-[#EEECE4] pt-3 sm:border-t-0 sm:pt-0 sm:text-right">
             <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#8A8E85]">
-              Today
-            </p>
-
-            <p className="mt-0.5 text-sm font-semibold text-[#244A3A]">
-              {dateLabel}
-            </p>
-          </div>
-
-          <div className="ml-auto hidden text-right sm:block">
-            <p className="text-xs text-[#8A8E85]">
               Therapist
             </p>
 
-            <p className="mt-0.5 text-sm font-semibold text-[#244A3A]">
+            <p className="mt-1 text-sm font-semibold text-[#244A3A]">
               {therapistName}
             </p>
           </div>
-        </div>
+        </section>
 
         {/* =====================================================
             ERROR
             ===================================================== */}
 
         {error && (
-          <div className="mb-6 rounded-xl border border-[#E8CFCF] bg-[#FFF5F5] px-4 py-3 text-sm text-[#934848]">
+          <div className="rounded-2xl border border-[#E8CFCF] bg-[#FFF5F5] px-5 py-4 text-sm font-medium text-[#934848] shadow-xs">
             {error}
           </div>
         )}
@@ -432,122 +418,122 @@ function TherapistSessionsPage() {
             SUMMARY
             ===================================================== */}
 
-        <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <section className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
 
-          <div className="rounded-2xl border border-[#E2E1D7] bg-white p-5 shadow-sm">
-            <div className="flex items-start justify-between">
+          <div className="h-full rounded-2xl border border-[#D5E1F0] bg-[#EAF1F8] p-6 shadow-sm transition duration-200 hover:border-[#C2D4EB] hover:bg-[#E3ECF6] hover:shadow-md">
+            <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm text-[#777D74]">
+                <p className="text-sm font-semibold text-[#365F91]">
                   Today's Sessions
                 </p>
 
-                <p className="mt-2 text-3xl font-semibold text-[#173F31]">
+                <p className="mt-2.5 text-3xl font-bold tracking-tight text-[#365F91]">
                   {todaysSessions.length}
                 </p>
 
-                <p className="mt-1 text-xs text-[#92968E]">
+                <p className="mt-1.5 text-xs text-[#4E6D94]">
                   Sessions assigned today
                 </p>
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EDF4EA] text-[#3E7055]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#D9E6F3] text-[#365F91]">
                 <CalendarDays size={20} />
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#E2E1D7] bg-white p-5 shadow-sm">
-            <div className="flex items-start justify-between">
+          <div className="h-full rounded-2xl border border-[#E9DCC8] bg-[#F5EFE5] p-6 shadow-sm transition duration-200 hover:border-[#DFCEB3] hover:bg-[#EFE6D8] hover:shadow-md">
+            <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm text-[#777D74]">
+                <p className="text-sm font-semibold text-[#936B3D]">
                   Scheduled
                 </p>
 
-                <p className="mt-2 text-3xl font-semibold text-[#173F31]">
+                <p className="mt-2.5 text-3xl font-bold tracking-tight text-[#936B3D]">
                   {scheduledCount}
                 </p>
 
-                <p className="mt-1 text-xs text-[#92968E]">
+                <p className="mt-1.5 text-xs text-[#7E5D38]">
                   Planned or scheduled
                 </p>
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F5F0E5] text-[#947139]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EADEC9] text-[#936B3D]">
                 <Clock3 size={20} />
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#E2E1D7] bg-white p-5 shadow-sm">
-            <div className="flex items-start justify-between">
+          <div className="h-full rounded-2xl border border-[#CFE4D9] bg-[#EAF3EF] p-6 shadow-sm transition duration-200 hover:border-[#BCD9CB] hover:bg-[#E2EFE9] hover:shadow-md">
+            <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm text-[#777D74]">
+                <p className="text-sm font-semibold text-[#34765E]">
                   In Progress
                 </p>
 
-                <p className="mt-2 text-3xl font-semibold text-[#173F31]">
+                <p className="mt-2.5 text-3xl font-bold tracking-tight text-[#34765E]">
                   {inProgressCount}
                 </p>
 
-                <p className="mt-1 text-xs text-[#92968E]">
+                <p className="mt-1.5 text-xs text-[#4A7565]">
                   Sessions currently active
                 </p>
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF5F8] text-[#315D73]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DCECE4] text-[#34765E]">
                 <HeartPulse size={20} />
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#E2E1D7] bg-white p-5 shadow-sm">
-            <div className="flex items-start justify-between">
+          <div className="h-full rounded-2xl border border-[#DED6ED] bg-[#F0EDF7] p-6 shadow-sm transition duration-200 hover:border-[#CFC4E4] hover:bg-[#EAE5F5] hover:shadow-md">
+            <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm text-[#777D74]">
+                <p className="text-sm font-semibold text-[#76649A]">
                   Completed
                 </p>
 
-                <p className="mt-2 text-3xl font-semibold text-[#173F31]">
+                <p className="mt-2.5 text-3xl font-bold tracking-tight text-[#76649A]">
                   {completedCount}
                 </p>
 
-                <p className="mt-1 text-xs text-[#92968E]">
+                <p className="mt-1.5 text-xs text-[#6E6089]">
                   Completed today
                 </p>
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF5ED] text-[#2F7048]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E4DDF1] text-[#76649A]">
                 <CheckCircle2 size={20} />
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
         {/* =====================================================
             SESSION LIST
             ===================================================== */}
 
-        <section>
-          <div className="mb-4">
-            <h2 className="text-lg font-semibold text-[#173F31]">
+        <section className="pt-2">
+          <div className="mb-5">
+            <h2 className="text-xl font-semibold tracking-tight text-[#173F31]">
               Today's Schedule
             </h2>
 
-            <p className="mt-1 text-sm text-[#777D74]">
+            <p className="mt-1.5 text-sm text-[#777D74]">
               View and update the status of each therapy session.
             </p>
           </div>
 
           {loading ? (
-            <div className="flex min-h-[300px] items-center justify-center rounded-2xl border border-[#E2E1D7] bg-white shadow-sm">
-              <div className="flex items-center gap-3 text-sm text-[#6F776F]">
-                <Loader2 size={20} className="animate-spin" />
+            <div className="flex min-h-[300px] items-center justify-center rounded-2xl border border-[#DCE0D5] bg-white shadow-sm">
+              <div className="flex items-center gap-3 text-sm font-medium text-[#6F776F]">
+                <Loader2 size={20} className="animate-spin text-[#3E7055]" />
                 Loading today's sessions...
               </div>
             </div>
           ) : todaysSessions.length === 0 ? (
-            <div className="rounded-2xl border border-[#E2E1D7] bg-white px-6 py-16 text-center shadow-sm">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EDF4EA] text-[#47745A]">
+            <div className="rounded-2xl border border-[#DCE0D5] bg-white px-6 py-16 text-center shadow-sm">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#DCE7D7] bg-[#EDF4EA] text-[#47745A]">
                 <CalendarDays size={24} />
               </div>
 
@@ -555,25 +541,25 @@ function TherapistSessionsPage() {
                 No sessions today
               </h3>
 
-              <p className="mx-auto mt-2 max-w-md text-sm text-[#7B8179]">
+              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#7B8179]">
                 You don't have any therapy sessions assigned for today.
               </p>
             </div>
           ) : (
-            <div className="space-y-4">
+            <div className="space-y-5">
               {todaysSessions.map((session) => {
                 const patient = patientMap.get(session.patientId);
 
                 return (
                   <div
                     key={session.id}
-                    className="rounded-2xl border border-[#E2E1D7] bg-white p-5 shadow-sm transition hover:shadow-md"
+                    className="rounded-2xl border border-[#DCE0D5] bg-white p-6 shadow-sm transition duration-200 hover:border-[#C9D2C4] hover:shadow-md"
                   >
                     {/* TOP ROW */}
                     <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
 
                       <div className="flex min-w-0 items-start gap-4">
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EDF4EA] text-[#3E7055]">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#DCE7D7] bg-[#EDF4EA] text-[#3E7055]">
                           <HeartPulse size={21} />
                         </div>
 
@@ -631,37 +617,37 @@ function TherapistSessionsPage() {
                     </div>
 
                     {/* DETAILS */}
-                    <div className="mt-5 grid grid-cols-1 gap-3 border-t border-[#ECEBE4] pt-5 md:grid-cols-2 xl:grid-cols-4">
+                    <div className="mt-5 grid grid-cols-1 gap-4 border-t border-[#ECEBE4] pt-5 sm:grid-cols-2">
 
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-start gap-3">
                         <CalendarDays
                           size={17}
-                          className="shrink-0 text-[#96743D]"
+                          className="mt-0.5 shrink-0 text-[#96743D]"
                         />
 
-                        <div>
-                          <p className="text-xs text-[#8B9088]">
+                        <div className="min-w-0">
+                          <p className="text-xs font-medium text-[#8B9088]">
                             Date
                           </p>
 
-                          <p className="mt-0.5 text-sm font-medium text-[#294F3E]">
+                          <p className="mt-1 text-sm font-medium text-[#294F3E]">
                             {formatDate(session.sessionDate)}
                           </p>
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-start gap-3">
                         <Clock3
                           size={17}
-                          className="shrink-0 text-[#96743D]"
+                          className="mt-0.5 shrink-0 text-[#96743D]"
                         />
 
-                        <div>
-                          <p className="text-xs text-[#8B9088]">
+                        <div className="min-w-0">
+                          <p className="text-xs font-medium text-[#8B9088]">
                             Time
                           </p>
 
-                          <p className="mt-0.5 text-sm font-medium text-[#294F3E]">
+                          <p className="mt-1 text-sm font-medium text-[#294F3E]">
                             {formatTime(session.startTime)}{" "}
                             {session.endTime
                               ? `– ${formatTime(session.endTime)}`
@@ -670,35 +656,35 @@ function TherapistSessionsPage() {
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-start gap-3 min-w-0">
                         <UserRound
                           size={17}
-                          className="shrink-0 text-[#96743D]"
+                          className="mt-0.5 shrink-0 text-[#96743D]"
                         />
 
-                        <div className="min-w-0">
-                          <p className="text-xs text-[#8B9088]">
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xs font-medium text-[#8B9088]">
                             Patient
                           </p>
 
-                          <p className="mt-0.5 truncate text-sm font-medium text-[#294F3E]">
+                          <p className="mt-1 break-words text-sm font-medium text-[#294F3E]">
                             {patient?.fullName || "Patient"}
                           </p>
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-start gap-3 min-w-0">
                         <MapPin
                           size={17}
-                          className="shrink-0 text-[#96743D]"
+                          className="mt-0.5 shrink-0 text-[#96743D]"
                         />
 
-                        <div className="min-w-0">
-                          <p className="text-xs text-[#8B9088]">
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xs font-medium text-[#8B9088]">
                             Room
                           </p>
 
-                          <p className="mt-0.5 truncate text-sm font-medium text-[#294F3E]">
+                          <p className="mt-1 break-words text-sm font-medium text-[#294F3E]">
                             {session.roomId
                               ? roomNumbers[session.roomId] || "Room assigned"
                               : "Not assigned"}
@@ -708,18 +694,20 @@ function TherapistSessionsPage() {
                     </div>
 
                     {/* FOOTER */}
-                    <div className="mt-5 flex flex-col gap-2 border-t border-[#ECEBE4] pt-4 sm:flex-row sm:items-center sm:justify-between">
-                      <p className="text-xs text-[#858B83]">
-                        Planned duration:{" "}
-                        <span className="font-medium text-[#5C655D]">
-                          {session.plannedDurationMinutes} minutes
+                    <div className="mt-5 flex flex-col gap-3 border-t border-[#ECEBE4] pt-4">
+                      <div>
+                        <span className="inline-flex items-center gap-2 rounded-lg border border-[#E3E8DB] bg-[#F4F6F0] px-3 py-1.5 text-xs text-[#647065]">
+                          Planned duration:
+                          <span className="font-semibold text-[#294F3E]">
+                            {session.plannedDurationMinutes} minutes
+                          </span>
                         </span>
-                      </p>
+                      </div>
 
                       {session.notes && (
-                        <p className="max-w-xl text-right text-xs text-[#858B83]">
+                        <div className="rounded-xl border border-[#EAE8DF] bg-[#FAF9F5] px-4 py-3 text-xs leading-relaxed text-[#5C655D]">
                           {session.notes}
-                        </p>
+                        </div>
                       )}
                     </div>
                   </div>

@@ -393,7 +393,7 @@ function TherapistDashboard() {
   // =========================================================
 
   return (
-    <div className="min-h-full bg-[#F7F6F1] px-6 py-7 text-[#173D2D] lg:px-8 lg:py-8">
+    <div className="min-h-full bg-[#F7F6F1] px-6 pt-3 pb-7 text-[#173D2D] lg:px-8 lg:pt-4 lg:pb-8">
       <div className="mx-auto w-full max-w-[1380px]">
 
         {/* ===================================================
@@ -405,14 +405,14 @@ function TherapistDashboard() {
 
             <div>
 
-              <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#173D2D] sm:text-4xl">
+              <h1 className="text-3xl font-semibold tracking-tight text-[#173D2D] sm:text-4xl">
                 {greeting},{" "}
                 {displayName}
               </h1>
 
-              <p className="mt-2 text-sm leading-6 text-[#6D655B] sm:text-[15px]">
+              {/* <p className="mt-2 text-sm leading-6 text-[#6D655B] sm:text-[15px]">
                 Your therapy schedule and patient care overview.
-              </p>
+              </p> */}
             </div>
 
             <div className="flex items-center gap-3 rounded-2xl border border-[#DDDCD3] bg-white px-4 py-3 shadow-sm">
@@ -472,24 +472,24 @@ function TherapistDashboard() {
 
             {/* MY PATIENTS */}
 
-            <div className="rounded-2xl border border-[#DDDCD3] bg-white p-5 shadow-sm">
-              <div className="flex items-start justify-between">
+            <div className="h-full min-w-0 rounded-2xl border border-[#D5E1F0] bg-[#EEF3FA] p-5 shadow-sm transition duration-200 hover:border-[#C2D4EB] hover:bg-[#E7EFF9] hover:shadow-md">
+              <div className="flex items-start justify-between gap-3">
 
                 <div>
-                  <p className="text-sm font-medium text-[#665F56]">
+                  <p className="text-sm font-medium text-[#365F91]">
                     My Patients
                   </p>
 
-                  <p className="mt-2 text-3xl font-semibold text-[#173D2D]">
+                  <p className="mt-2 text-3xl font-semibold text-[#365F91]">
                     {assignedPatientCount}
                   </p>
 
-                  <p className="mt-1 text-xs text-[#8B847A]">
+                  <p className="mt-1 text-xs text-[#4E6D94]">
                     Patients under your care
                   </p>
                 </div>
 
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8EFE4] text-[#526B3D]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DFEAF6] text-[#365F91]">
                   <UsersRound className="h-5 w-5" />
                 </div>
 
@@ -498,24 +498,24 @@ function TherapistDashboard() {
 
             {/* TODAY'S SESSIONS */}
 
-            <div className="rounded-2xl border border-[#DDDCD3] bg-white p-5 shadow-sm">
-              <div className="flex items-start justify-between">
+            <div className="h-full min-w-0 rounded-2xl border border-[#CFE4D9] bg-[#EAF3EF] p-5 shadow-sm transition duration-200 hover:border-[#BCD9CB] hover:bg-[#E2EFE9] hover:shadow-md">
+              <div className="flex items-start justify-between gap-3">
 
                 <div>
-                  <p className="text-sm font-medium text-[#665F56]">
+                  <p className="text-sm font-medium text-[#34765E]">
                     Today's Sessions
                   </p>
 
-                  <p className="mt-2 text-3xl font-semibold text-[#173D2D]">
+                  <p className="mt-2 text-3xl font-semibold text-[#34765E]">
                     {todaysSessions.length}
                   </p>
 
-                  <p className="mt-1 text-xs text-[#8B847A]">
+                  <p className="mt-1 text-xs text-[#4A7565]">
                     Scheduled for today
                   </p>
                 </div>
 
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F4EFE3] text-[#806A3B]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DCECE4] text-[#34765E]">
                   <CalendarDays className="h-5 w-5" />
                 </div>
 
@@ -524,24 +524,24 @@ function TherapistDashboard() {
 
             {/* IN PROGRESS */}
 
-            <div className="rounded-2xl border border-[#DDDCD3] bg-white p-5 shadow-sm">
-              <div className="flex items-start justify-between">
+            <div className="h-full min-w-0 rounded-2xl border border-[#EEDCCB] bg-[#FBF1E8] p-5 shadow-sm transition duration-200 hover:border-[#E4CCB5] hover:bg-[#F9EADF] hover:shadow-md">
+              <div className="flex items-start justify-between gap-3">
 
                 <div>
-                  <p className="text-sm font-medium text-[#665F56]">
+                  <p className="text-sm font-medium text-[#A66B43]">
                     In Progress
                   </p>
 
-                  <p className="mt-2 text-3xl font-semibold text-[#173D2D]">
+                  <p className="mt-2 text-3xl font-semibold text-[#A66B43]">
                     {inProgressCount}
                   </p>
 
-                  <p className="mt-1 text-xs text-[#8B847A]">
+                  <p className="mt-1 text-xs text-[#8C6144]">
                     Treatments underway
                   </p>
                 </div>
 
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F7F0E3] text-[#947541]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F4E3D3] text-[#A66B43]">
                   <HeartPulse className="h-5 w-5" />
                 </div>
 
@@ -550,24 +550,24 @@ function TherapistDashboard() {
 
             {/* COMPLETED */}
 
-            <div className="rounded-2xl border border-[#DDDCD3] bg-white p-5 shadow-sm">
-              <div className="flex items-start justify-between">
+            <div className="h-full min-w-0 rounded-2xl border border-[#DED6ED] bg-[#F0EDF7] p-5 shadow-sm transition duration-200 hover:border-[#CFC4E4] hover:bg-[#EAE5F5] hover:shadow-md">
+              <div className="flex items-start justify-between gap-3">
 
                 <div>
-                  <p className="text-sm font-medium text-[#665F56]">
+                  <p className="text-sm font-medium text-[#76649A]">
                     Completed Today
                   </p>
 
-                  <p className="mt-2 text-3xl font-semibold text-[#173D2D]">
+                  <p className="mt-2 text-3xl font-semibold text-[#76649A]">
                     {completedTodayCount}
                   </p>
 
-                  <p className="mt-1 text-xs text-[#8B847A]">
+                  <p className="mt-1 text-xs text-[#6E6089]">
                     Sessions completed
                   </p>
                 </div>
 
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#3C8A70]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E4DDF1] text-[#76649A]">
                   <CheckCircle2 className="h-5 w-5" />
                 </div>
 

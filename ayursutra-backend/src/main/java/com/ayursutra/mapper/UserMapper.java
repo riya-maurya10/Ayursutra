@@ -15,7 +15,8 @@ public class UserMapper {
                 user.getEmail(),
                 user.getPhone(),
                 user.getRole(),
-                user.isEnabled()
+                user.isEnabled(),
+                user.getEffectiveVerificationStatus()
         );
         response.setVerificationStatus(user.getEffectiveVerificationStatus());
         response.setRejectionReason(user.getRejectionReason());

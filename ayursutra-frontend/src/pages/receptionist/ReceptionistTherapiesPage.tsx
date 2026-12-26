@@ -34,7 +34,7 @@ function ReceptionistTherapiesPage() {
   >([]);
 
   const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
+  const [, setRefreshing] = useState(false);
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -512,57 +512,34 @@ function ReceptionistTherapiesPage() {
 
   return (
     <div className="min-h-screen bg-[#F8F6F0] p-6 md:p-8">
+      <div className="mx-auto max-w-7xl">
       {/* =================================================
           HEADER
       ================================================= */}
 
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-[#6B7F4E]">
-            AyurSutra
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#71834F]">
+            THERAPY MANAGEMENT
           </p>
 
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#1F3D2E]">
+          <h1 className="mt-1.5 text-3xl font-semibold tracking-tight text-[#1F3D2E]">
             Therapies
           </h1>
 
-          <p className="mt-2 max-w-2xl text-sm text-[#6A6258] md:text-base">
+          <p className="mt-1.5 max-w-2xl text-sm text-[#6A6258] md:text-base">
             Manage the therapies available at
             AyurSutra and their treatment details.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          {/* REFRESH */}
-
-          <button
-            type="button"
-            onClick={() =>
-              loadTherapies(true)
-            }
-            disabled={
-              loading || refreshing
-            }
-            title="Refresh"
-            aria-label="Refresh"
-            className="flex items-center justify-center rounded-xl border border-[#DCC8A3] bg-white p-3 text-[#1F3D2E] transition hover:bg-[#F4F0E7] disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            <RefreshCw
-              size={18}
-              className={
-                refreshing
-                  ? "animate-spin"
-                  : ""
-              }
-            />
-          </button>
-
+        <div className="flex items-center">
           {/* ADD */}
 
           <button
             type="button"
             onClick={openAddForm}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#1F3D2E] px-4 py-3 text-sm font-medium text-white transition hover:bg-[#6B7F4E]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#1F3D2E] px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[#294C3A]"
           >
             <Plus size={18} />
             Add Therapy
@@ -575,7 +552,7 @@ function ReceptionistTherapiesPage() {
       ================================================= */}
 
       {success && (
-        <div className="mt-6 flex items-center gap-2 rounded-xl border border-[#CFE0CF] bg-[#F0F7F0] px-4 py-3 text-sm text-[#3F6B45]">
+        <div className="mt-6 flex items-center gap-2.5 rounded-2xl border border-[#BFE0CE] bg-[#EAF3EF] px-5 py-3.5 text-sm font-medium text-[#286349]">
           <CheckCircle2 size={17} />
           <span>{success}</span>
 
@@ -584,7 +561,7 @@ function ReceptionistTherapiesPage() {
             onClick={() =>
               setSuccess("")
             }
-            className="ml-auto rounded-lg p-1 hover:bg-[#E4EFE4]"
+            className="ml-auto rounded-lg p-1 transition hover:bg-[#DCECE3]"
           >
             <X size={16} />
           </button>
@@ -596,7 +573,7 @@ function ReceptionistTherapiesPage() {
       ================================================= */}
 
       {error && (
-        <div className="mt-6 flex items-center gap-2 rounded-xl border border-[#E6C7C1] bg-[#FDF0ED] px-4 py-3 text-sm text-[#914D43]">
+        <div className="mt-6 flex items-center gap-2.5 rounded-2xl border border-[#E6C7C1] bg-[#FDF0ED] px-5 py-3.5 text-sm font-medium text-[#914D43]">
           <span>{error}</span>
 
           <button
@@ -604,7 +581,7 @@ function ReceptionistTherapiesPage() {
             onClick={() =>
               setError("")
             }
-            className="ml-auto rounded-lg p-1 hover:bg-[#F7E3DF]"
+            className="ml-auto rounded-lg p-1 transition hover:bg-[#F7E3DF]"
           >
             <X size={16} />
           </button>
@@ -615,72 +592,69 @@ function ReceptionistTherapiesPage() {
           SUMMARY
       ================================================= */}
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+      <div className="mt-8 grid gap-5 sm:grid-cols-3">
         {/* TOTAL */}
 
-        <div className="rounded-2xl border border-[#E8E2D5] bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
+        <div className="h-full rounded-2xl border border-[#D5E1F0] bg-[#EAF1F8] p-6 shadow-sm transition duration-200 hover:border-[#C2D4EB] hover:bg-[#E3ECF6] hover:shadow-md">
+          <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm text-[#7A806F]">
+              <p className="text-sm font-medium text-[#365F91]">
                 Total Therapies
               </p>
 
-              <p className="mt-2 text-2xl font-semibold text-[#1F3D2E]">
+              <p className="mt-2.5 text-3xl font-semibold tracking-tight text-[#365F91]">
                 {loading
                   ? "—"
                   : therapies.length}
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#EEF1E6] p-3">
-              <Sparkles
-                size={20}
-                className="text-[#53683D]"
-              />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DCE8F5] text-[#365F91]">
+              <Sparkles size={20} />
             </div>
           </div>
         </div>
 
         {/* ACTIVE */}
 
-        <div className="rounded-2xl border border-[#E8E2D5] bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
+        <div className="h-full rounded-2xl border border-[#CFE4D9] bg-[#EAF3EF] p-6 shadow-sm transition duration-200 hover:border-[#BCD9CB] hover:bg-[#E2EFE9] hover:shadow-md">
+          <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm text-[#7A806F]">
+              <p className="text-sm font-medium text-[#34765E]">
                 Active Therapies
               </p>
 
-              <p className="mt-2 text-2xl font-semibold text-[#1F3D2E]">
+              <p className="mt-2.5 text-3xl font-semibold tracking-tight text-[#34765E]">
                 {loading
                   ? "—"
                   : activeCount}
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#EEF1E6] p-3">
-              <span className="block h-3 w-3 rounded-full bg-[#6B7F4E]" />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DCECE3] text-[#34765E]">
+              <CheckCircle2 size={20} />
             </div>
           </div>
         </div>
 
         {/* INACTIVE */}
 
-        <div className="rounded-2xl border border-[#E8E2D5] bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
+        <div className="h-full rounded-2xl border border-[#E9DCC8] bg-[#F5EFE5] p-6 shadow-sm transition duration-200 hover:border-[#DEC9AA] hover:bg-[#EFE7DA] hover:shadow-md">
+          <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm text-[#7A806F]">
+              <p className="text-sm font-medium text-[#936B3D]">
                 Inactive Therapies
               </p>
 
-              <p className="mt-2 text-2xl font-semibold text-[#1F3D2E]">
+              <p className="mt-2.5 text-3xl font-semibold tracking-tight text-[#936B3D]">
                 {loading
                   ? "—"
                   : inactiveCount}
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#F1EBDD] p-3">
-              <span className="block h-3 w-3 rounded-full bg-[#B7AFA1]" />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EDE1CF] text-[#936B3D]">
+              <Clock3 size={20} />
             </div>
           </div>
         </div>
@@ -690,14 +664,14 @@ function ReceptionistTherapiesPage() {
           SEARCH + FILTERS
       ================================================= */}
 
-      <div className="mt-6 rounded-2xl border border-[#E8E2D5] bg-white p-5 shadow-sm">
-        <div className="flex flex-col gap-4 lg:flex-row">
+      <div className="mt-7 rounded-2xl border border-[#DCE5D5] bg-white p-5 shadow-sm">
+        <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center">
           {/* SEARCH */}
 
           <div className="relative flex-1">
             <Search
               size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8A8174]"
+              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#71834F]"
             />
 
             <input
@@ -709,7 +683,7 @@ function ReceptionistTherapiesPage() {
                 )
               }
               placeholder="Search by therapy name, stage or description..."
-              className="w-full rounded-xl border border-[#DED8CB] bg-[#FCFBF8] py-3 pl-11 pr-4 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#A39B8E] focus:border-[#9AA88A] focus:ring-2 focus:ring-[#EEF1E6]"
+              className="h-12 w-full rounded-xl border border-[#DCD9CD] bg-[#FCFBF7] pl-11 pr-4 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#8E9588] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
             />
           </div>
 
@@ -722,7 +696,7 @@ function ReceptionistTherapiesPage() {
                 event.target.value
               )
             }
-            className="rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none focus:border-[#9AA88A] focus:ring-2 focus:ring-[#EEF1E6]"
+            className="h-12 rounded-xl border border-[#DCD9CD] bg-[#FCFBF7] px-4 text-sm text-[#1F3D2E] outline-none transition focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
           >
             <option value="ALL">
               All Stages
@@ -747,7 +721,7 @@ function ReceptionistTherapiesPage() {
                 event.target.value
               )
             }
-            className="rounded-xl border border-[#DED8CB] bg-[#FCFBF8] px-4 py-3 text-sm text-[#1F3D2E] outline-none focus:border-[#9AA88A] focus:ring-2 focus:ring-[#EEF1E6]"
+            className="h-12 rounded-xl border border-[#DCD9CD] bg-[#FCFBF7] px-4 text-sm text-[#1F3D2E] outline-none transition focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
           >
             <option value="ALL">
               All Status
@@ -766,7 +740,7 @@ function ReceptionistTherapiesPage() {
             <button
               type="button"
               onClick={clearFilters}
-              className="flex items-center justify-center gap-2 rounded-xl border border-[#DED8CB] px-4 py-3 text-sm font-medium text-[#6A6258] transition hover:bg-[#F4F0E7]"
+              className="inline-flex h-12 items-center justify-center gap-1.5 rounded-xl border border-[#DCE5D5] bg-[#F7F6F0] px-4 text-sm font-medium text-[#5F6F5C] transition hover:border-[#C5D2BD] hover:bg-[#EEF3EA] hover:text-[#1F3D2E]"
             >
               <X size={16} />
               Clear
@@ -779,31 +753,32 @@ function ReceptionistTherapiesPage() {
           THERAPY LIST
       ================================================= */}
 
-      <div className="mt-6">
+      <div className="mt-7">
         {loading ? (
-          <div className="rounded-2xl border border-[#E8E2D5] bg-white px-6 py-16 text-center shadow-sm">
-            <RefreshCw
-              size={24}
-              className="mx-auto animate-spin text-[#6B7F4E]"
-            />
+          <div className="rounded-2xl border border-[#DCE5D5] bg-white px-6 py-16 text-center shadow-sm">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF3EA]">
+              <RefreshCw
+                size={22}
+                className="animate-spin text-[#4F6B43]"
+              />
+            </div>
 
-            <p className="mt-4 text-sm text-[#7A806F]">
+            <p className="mt-4 text-sm font-medium text-[#5F6F5C]">
               Loading therapies...
             </p>
           </div>
         ) : filteredTherapies.length ===
           0 ? (
-          <div className="rounded-2xl border border-dashed border-[#D8D0C1] bg-white px-6 py-16 text-center shadow-sm">
-            <Sparkles
-              size={30}
-              className="mx-auto text-[#9AA08D]"
-            />
+          <div className="rounded-2xl border border-dashed border-[#CFD9C8] bg-white px-6 py-16 text-center shadow-sm">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EEF3EA] text-[#53683D]">
+              <Sparkles size={24} />
+            </div>
 
             <h2 className="mt-4 text-base font-semibold text-[#1F3D2E]">
               No therapies found
             </h2>
 
-            <p className="mt-1 text-sm text-[#8A8174]">
+            <p className="mt-1.5 text-sm text-[#7A806F]">
               Try changing your search or
               filters.
             </p>
@@ -812,7 +787,7 @@ function ReceptionistTherapiesPage() {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="mt-4 rounded-xl bg-[#1F3D2E] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#6B7F4E]"
+                className="mt-5 rounded-xl bg-[#1F3D2E] px-5 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-[#294C3A]"
               >
                 Clear Filters
               </button>
@@ -824,17 +799,14 @@ function ReceptionistTherapiesPage() {
               (therapy) => (
                 <div
                   key={therapy.id}
-                  className="group h-full rounded-2xl border border-[#E8E2D5] bg-white p-5 shadow-[0_2px_10px_rgba(31,61,46,0.04)] transition duration-200 hover:-translate-y-0.5 hover:border-[#D8C9AC] hover:shadow-[0_10px_28px_rgba(31,61,46,0.08)] md:p-6"
+                  className="group flex h-full flex-col rounded-2xl border border-[#C8DCCB] bg-white p-6 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-[#8EAF95] hover:shadow-sm"
                 >
                   {/* CARD HEADER */}
 
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex min-w-0 items-start gap-3">
-                      <div className="rounded-xl bg-[#EEF1E6] p-3">
-                        <Sparkles
-                          size={20}
-                          className="text-[#53683D]"
-                        />
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex min-w-0 items-start gap-3.5">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EEF3EA] text-[#4F6B43]">
+                        <Sparkles size={21} />
                       </div>
 
                       <div className="min-w-0">
@@ -842,17 +814,17 @@ function ReceptionistTherapiesPage() {
                           {therapy.name}
                         </h2>
 
-                        <p className="mt-1 text-xs text-[#7A806F]">
+                        <span className="mt-1.5 inline-flex max-w-full items-center truncate rounded-full border border-[#E5E2D6] bg-[#F7F6F0] px-2.5 py-0.5 text-[11px] font-medium text-[#5F6F5C]">
                           {therapy.stage ||
                             "Stage not specified"}
-                        </p>
+                        </span>
                       </div>
                     </div>
 
                     <span
                       className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium ${therapy.active
-                          ? "bg-[#E8F2E8] text-[#3F6B45]"
-                          : "bg-[#F1EDE7] text-[#81786C]"
+                          ? "border border-[#CFE4D9] bg-[#EAF3EF] text-[#2F684E]"
+                          : "border border-[#E9DCC8] bg-[#F5EFE5] text-[#936B3D]"
                         }`}
                     >
                       {therapy.active
@@ -863,16 +835,16 @@ function ReceptionistTherapiesPage() {
 
                   {/* DESCRIPTION */}
 
-                  <p className="mt-4 line-clamp-3 min-h-[72px] text-sm leading-6 text-[#6A6258]">
+                  <p className="mt-4 line-clamp-3 min-h-[72px] text-sm leading-relaxed text-[#5F665D]">
                     {therapy.description ||
                       "No description available for this therapy."}
                   </p>
 
                   {/* DURATION */}
 
-                  <div className="mt-4 flex items-center justify-between border-t border-[#EEE9DE] pt-4">
-                    <div className="flex items-center gap-2 text-sm text-[#7A806F]">
-                      <Clock3 size={16} />
+                  <div className="mt-auto flex items-center justify-between pt-5">
+                    <div className="inline-flex items-center gap-2 rounded-xl border border-[#DCE5D5] bg-[#F6F8F3] px-3 py-1.5 text-xs font-medium text-[#374B3E]">
+                      <Clock3 size={15} className="text-[#4F6B43]" />
 
                       <span>
                         {formatDuration(
@@ -888,7 +860,7 @@ function ReceptionistTherapiesPage() {
                           therapy
                         )
                       }
-                      className="text-xs font-medium text-[#6B7F4E] transition hover:text-[#1F3D2E]"
+                      className="text-xs font-semibold text-[#4F6B43] transition hover:text-[#1F3D2E]"
                     >
                       View details →
                     </button>
@@ -896,11 +868,11 @@ function ReceptionistTherapiesPage() {
 
                   {/* ACTIONS */}
 
-                  <div className="mt-4 flex items-center gap-2 border-t border-[#EEE9DE] pt-4">
+                  <div className="mt-4 flex items-center gap-2 border-t border-[#ECEFE6] pt-4">
                     <button
                       type="button"
                       onClick={() => openEditForm(therapy)}
-                      className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-xl border border-[#DCC8A3] bg-white px-3 text-sm font-medium text-[#1F3D2E] transition hover:bg-[#F4F0E7] active:scale-[0.98]"
+                      className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-xl border border-[#C7D7C2] bg-white px-3 text-sm font-medium text-[#1F3D2E] transition hover:border-[#9EB89B] hover:bg-[#F3F7F1] active:scale-[0.98]"
                     >
                       <Pencil size={15} />
                       Edit
@@ -911,8 +883,8 @@ function ReceptionistTherapiesPage() {
                       onClick={() => toggleTherapyStatus(therapy)}
                       className={`inline-flex h-10 flex-1 items-center justify-center rounded-xl px-3 text-sm font-medium transition active:scale-[0.98] ${
                         therapy.active
-                          ? "border border-[#E6C7C1] bg-white text-[#914D43] hover:bg-[#FDF0ED]"
-                          : "bg-[#1F3D2E] text-white hover:bg-[#6B7F4E]"
+                          ? "border border-[#E6C7C1] bg-[#FDF6F5] text-[#914D43] hover:bg-[#FAE9E6]"
+                          : "bg-[#1F3D2E] text-white hover:bg-[#294C3A]"
                       }`}
                     >
                       {therapy.active ? "Mark Inactive" : "Mark Active"}
@@ -921,7 +893,7 @@ function ReceptionistTherapiesPage() {
                     <button
                       type="button"
                       onClick={() => handleDelete(therapy)}
-                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E6C7C1] bg-white text-[#A05249] transition hover:bg-[#FDF0ED] hover:text-[#873E36] active:scale-[0.98]"
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E6C7C1] bg-[#FDF6F5] text-[#A05249] transition hover:bg-[#FAE9E6] hover:text-[#873E36] active:scale-[0.98]"
                       title="Delete therapy"
                       aria-label={`Delete ${therapy.name}`}
                     >
@@ -941,26 +913,26 @@ function ReceptionistTherapiesPage() {
 
       {selectedTherapy && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-4 backdrop-blur-[2px]"
           onClick={() =>
             setSelectedTherapy(null)
           }
         >
           <div
-            className="w-full max-w-xl rounded-2xl bg-white shadow-xl"
+            className="w-full max-w-xl overflow-hidden rounded-2xl border border-[#DCE5D5] bg-white shadow-2xl"
             onClick={(event) =>
               event.stopPropagation()
             }
           >
             {/* HEADER */}
 
-            <div className="flex items-start justify-between border-b border-[#EEE9DE] px-6 py-5">
+            <div className="flex items-start justify-between gap-4 border-b border-[#ECE6D8] bg-[#FAF8F2] px-6 py-5">
               <div>
-                <p className="text-xs font-medium uppercase tracking-[0.15em] text-[#6B7F4E]">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#71834F]">
                   Therapy Details
                 </p>
 
-                <h2 className="mt-2 text-xl font-semibold text-[#1F3D2E]">
+                <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#1F3D2E]">
                   {selectedTherapy.name}
                 </h2>
               </div>
@@ -972,7 +944,7 @@ function ReceptionistTherapiesPage() {
                     null
                   )
                 }
-                className="rounded-lg p-2 text-[#7A806F] transition hover:bg-[#F4F0E7] hover:text-[#1F3D2E]"
+                className="rounded-xl p-2 text-[#7A806F] transition hover:bg-[#EFECE3] hover:text-[#1F3D2E]"
               >
                 <X size={19} />
               </button>
@@ -981,16 +953,16 @@ function ReceptionistTherapiesPage() {
             {/* BODY */}
 
             <div className="space-y-5 px-6 py-6">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="rounded-full bg-[#EEF1E6] px-3 py-1.5 text-xs font-medium text-[#53683D]">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="rounded-full border border-[#D5E1F0] bg-[#EAF1F8] px-3 py-1.5 text-xs font-medium text-[#365F91]">
                   {selectedTherapy.stage ||
                     "Stage not specified"}
                 </span>
 
                 <span
                   className={`rounded-full px-3 py-1.5 text-xs font-medium ${selectedTherapy.active
-                      ? "bg-[#E8F2E8] text-[#3F6B45]"
-                      : "bg-[#F1EDE7] text-[#81786C]"
+                      ? "border border-[#CFE4D9] bg-[#EAF3EF] text-[#34765E]"
+                      : "border border-[#E9DCC8] bg-[#F5EFE5] text-[#936B3D]"
                     }`}
                 >
                   {selectedTherapy.active
@@ -998,7 +970,7 @@ function ReceptionistTherapiesPage() {
                     : "Inactive"}
                 </span>
 
-                <span className="flex items-center gap-1.5 rounded-full bg-[#F5F2EB] px-3 py-1.5 text-xs font-medium text-[#6A6258]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE5D5] bg-[#F7F6F0] px-3 py-1.5 text-xs font-medium text-[#53683D]">
                   <Clock3 size={14} />
 
                   {formatDuration(
@@ -1008,36 +980,42 @@ function ReceptionistTherapiesPage() {
               </div>
 
               <div>
-                <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#8A8174]">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7A806F]">
                   Description
                 </p>
 
-                <p className="mt-2 text-sm leading-7 text-[#5F584F]">
+                <p className="mt-2 text-sm leading-7 text-[#4E574E]">
                   {selectedTherapy.description ||
                     "No description available for this therapy."}
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[#F8F6F0] px-4 py-3">
-                <p className="text-xs text-[#8A8174]">
-                  Therapy Duration
-                </p>
+              <div className="flex items-center gap-3.5 rounded-xl border border-[#CFE4D9] bg-[#EAF3EF] px-4 py-3.5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#DCECE3] text-[#34765E]">
+                  <Clock3 size={18} />
+                </div>
 
-                <p className="mt-1 text-sm font-semibold text-[#1F3D2E]">
-                  {formatDuration(
-                    selectedTherapy.durationMinutes
-                  )}
-                </p>
+                <div>
+                  <p className="text-xs font-medium text-[#4A7565]">
+                    Therapy Duration
+                  </p>
+
+                  <p className="mt-0.5 text-sm font-semibold text-[#1F3D2E]">
+                    {formatDuration(
+                      selectedTherapy.durationMinutes
+                    )}
+                  </p>
+                </div>
               </div>
             </div>
 
             {/* ACTIONS */}
 
-            <div className="flex items-center gap-3 border-t border-[#EEE9DE] px-6 py-4">
+            <div className="flex flex-wrap items-center gap-3 border-t border-[#ECE6D8] bg-[#FAF8F2] px-6 py-4">
               <button
                 type="button"
                 onClick={() => openEditForm(selectedTherapy)}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#DCC8A3] bg-white px-4 py-3 text-sm font-medium text-[#1F3D2E] transition hover:bg-[#F4F0E7] active:scale-[0.99]"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#C7D7C2] bg-white px-4 py-3 text-sm font-medium text-[#1F3D2E] transition hover:border-[#9EB89B] hover:bg-[#F3F7F1] active:scale-[0.99]"
               >
                 <Pencil size={16} />
                 Edit Therapy
@@ -1048,8 +1026,8 @@ function ReceptionistTherapiesPage() {
                 onClick={() => toggleTherapyStatus(selectedTherapy)}
                 className={`flex-1 rounded-xl px-4 py-3 text-sm font-medium transition active:scale-[0.99] ${
                   selectedTherapy.active
-                    ? "border border-[#E6C7C1] bg-white text-[#914D43] hover:bg-[#FDF0ED]"
-                    : "bg-[#1F3D2E] text-white hover:bg-[#6B7F4E]"
+                    ? "border border-[#E6C7C1] bg-[#FDF6F5] text-[#914D43] hover:bg-[#FAE9E6]"
+                    : "bg-[#1F3D2E] text-white hover:bg-[#294C3A]"
                 }`}
               >
                 {selectedTherapy.active ? "Mark Inactive" : "Mark Active"}
@@ -1058,7 +1036,7 @@ function ReceptionistTherapiesPage() {
               <button
                 type="button"
                 onClick={() => handleDelete(selectedTherapy)}
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E6C7C1] bg-white text-[#A05249] transition hover:bg-[#FDF0ED] hover:text-[#873E36] active:scale-[0.98]"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E6C7C1] bg-[#FDF6F5] text-[#A05249] transition hover:bg-[#FAE9E6] hover:text-[#873E36] active:scale-[0.98]"
                 title="Delete therapy"
                 aria-label={`Delete ${selectedTherapy.name}`}
               >
@@ -1081,17 +1059,17 @@ function ReceptionistTherapiesPage() {
           <form
             onSubmit={handleSave}
             onClick={(event) => event.stopPropagation()}
-            className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#E8E2D5] bg-white shadow-2xl"
+            className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#DCE5D5] bg-white shadow-2xl"
           >
             {/* FORM HEADER */}
-            <div className="flex items-center justify-between border-b border-[#EEE9DE] bg-[#FCFBF8] px-6 py-5">
-              <div className="flex items-center gap-3">
-                <div className="rounded-xl bg-[#EEF1E6] p-2.5">
-                  <Sparkles size={19} className="text-[#53683D]" />
+            <div className="flex items-center justify-between border-b border-[#ECE6D8] bg-[#FAF8F2] px-6 py-5">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF3EF] text-[#34765E]">
+                  <Sparkles size={20} />
                 </div>
 
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6B7F4E]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#71834F]">
                     Therapy Management
                   </p>
 
@@ -1105,7 +1083,7 @@ function ReceptionistTherapiesPage() {
                 type="button"
                 onClick={closeForm}
                 disabled={saving}
-                className="rounded-lg p-2 text-[#7A806F] transition hover:bg-[#F0ECE3] hover:text-[#1F3D2E] disabled:opacity-50"
+                className="rounded-xl p-2 text-[#7A806F] transition hover:bg-[#EFECE3] hover:text-[#1F3D2E] disabled:opacity-50"
                 aria-label="Close"
               >
                 <X size={19} />
@@ -1115,13 +1093,13 @@ function ReceptionistTherapiesPage() {
             {/* FORM BODY */}
             <div className="overflow-y-auto px-6 py-6">
               {error && (
-                <div className="mb-5 flex items-center justify-between rounded-xl border border-[#E6C7C1] bg-[#FDF0ED] px-4 py-3 text-sm text-[#914D43]">
+                <div className="mb-5 flex items-center justify-between rounded-xl border border-[#E6C7C1] bg-[#FDF0ED] px-4 py-3 text-sm font-medium text-[#914D43]">
                   <span>{error}</span>
 
                   <button
                     type="button"
                     onClick={() => setError("")}
-                    className="ml-3 rounded-md p-1 hover:bg-white/60"
+                    className="ml-3 rounded-md p-1 transition hover:bg-white/60"
                   >
                     <X size={15} />
                   </button>
@@ -1134,7 +1112,7 @@ function ReceptionistTherapiesPage() {
                   <h3 className="text-sm font-semibold text-[#1F3D2E]">
                     Basic Information
                   </h3>
-                  <p className="mt-1 text-xs text-[#8A8174]">
+                  <p className="mt-1 text-xs text-[#7A806F]">
                     Enter the therapy name and treatment stage.
                   </p>
                 </div>
@@ -1143,7 +1121,7 @@ function ReceptionistTherapiesPage() {
                   <div>
                     <label
                       htmlFor="therapyName"
-                      className="mb-2 block text-xs font-semibold text-[#53604F]"
+                      className="mb-2 block text-xs font-semibold text-[#374338]"
                     >
                       Therapy Name <span className="text-[#A65B50]">*</span>
                     </label>
@@ -1156,14 +1134,14 @@ function ReceptionistTherapiesPage() {
                         updateForm("name", event.target.value)
                       }
                       placeholder="e.g. Abhyanga"
-                      className="w-full rounded-xl border border-[#DED8CB] bg-white px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#AAA296] focus:border-[#9AA88A] focus:ring-4 focus:ring-[#EEF1E6]"
+                      className="w-full rounded-xl border border-[#DCD9CD] bg-[#FCFBF7] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#8E9588] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="therapyStage"
-                      className="mb-2 block text-xs font-semibold text-[#53604F]"
+                      className="mb-2 block text-xs font-semibold text-[#374338]"
                     >
                       Treatment Stage <span className="text-[#A65B50]">*</span>
                     </label>
@@ -1176,11 +1154,11 @@ function ReceptionistTherapiesPage() {
                         updateForm("stage", event.target.value)
                       }
                       placeholder="e.g. PURVAKARMA"
-                      className="w-full rounded-xl border border-[#DED8CB] bg-white px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#AAA296] focus:border-[#9AA88A] focus:ring-4 focus:ring-[#EEF1E6]"
+                      className="w-full rounded-xl border border-[#DCD9CD] bg-[#FCFBF7] px-4 py-3 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#8E9588] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
                     />
 
                     {stages.length > 0 && (
-                      <p className="mt-1.5 text-[11px] text-[#9A9287]">
+                      <p className="mt-1.5 text-[11px] text-[#8A8174]">
                         Existing: {stages.join(", ")}
                       </p>
                     )}
@@ -1189,12 +1167,12 @@ function ReceptionistTherapiesPage() {
               </div>
 
               {/* DURATION */}
-              <div className="mt-7 border-t border-[#EEE9DE] pt-6">
+              <div className="mt-7 border-t border-[#ECEFE6] pt-6">
                 <div className="mb-4">
                   <h3 className="text-sm font-semibold text-[#1F3D2E]">
                     Treatment Duration
                   </h3>
-                  <p className="mt-1 text-xs text-[#8A8174]">
+                  <p className="mt-1 text-xs text-[#7A806F]">
                     Set the standard duration used when scheduling this therapy.
                   </p>
                 </div>
@@ -1203,7 +1181,7 @@ function ReceptionistTherapiesPage() {
                   <div>
                     <label
                       htmlFor="therapyDuration"
-                      className="mb-2 block text-xs font-semibold text-[#53604F]"
+                      className="mb-2 block text-xs font-semibold text-[#374338]"
                     >
                       Duration (minutes) <span className="text-[#A65B50]">*</span>
                     </label>
@@ -1211,7 +1189,7 @@ function ReceptionistTherapiesPage() {
                     <div className="relative">
                       <Clock3
                         size={17}
-                        className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8A8174]"
+                        className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#71834F]"
                       />
 
                       <input
@@ -1225,22 +1203,22 @@ function ReceptionistTherapiesPage() {
                             Number(event.target.value)
                           )
                         }
-                        className="w-full rounded-xl border border-[#DED8CB] bg-white py-3 pl-11 pr-4 text-sm text-[#1F3D2E] outline-none transition focus:border-[#9AA88A] focus:ring-4 focus:ring-[#EEF1E6]"
+                        className="w-full rounded-xl border border-[#DCD9CD] bg-[#FCFBF7] py-3 pl-11 pr-4 text-sm text-[#1F3D2E] outline-none transition focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
                       />
                     </div>
 
-                    <p className="mt-1.5 text-[11px] text-[#9A9287]">
+                    <p className="mt-1.5 text-[11px] text-[#8A8174]">
                       Example: 60 minutes = 1 hour.
                     </p>
                   </div>
 
                   <div className="flex items-end">
-                    <div className="w-full rounded-xl border border-[#E8E2D5] bg-[#F8F6F0] px-4 py-3">
-                      <p className="text-xs text-[#8A8174]">
+                    <div className="w-full rounded-xl border border-[#CFE4D9] bg-[#EAF3EF] px-4 py-3">
+                      <p className="text-xs font-medium text-[#4A7565]">
                         Schedule duration
                       </p>
 
-                      <p className="mt-1 text-sm font-semibold text-[#1F3D2E]">
+                      <p className="mt-1 text-sm font-semibold text-[#34765E]">
                         {formatDuration(Number(form.durationMinutes) || 0)}
                       </p>
                     </div>
@@ -1249,12 +1227,12 @@ function ReceptionistTherapiesPage() {
               </div>
 
               {/* DESCRIPTION */}
-              <div className="mt-7 border-t border-[#EEE9DE] pt-6">
+              <div className="mt-7 border-t border-[#ECEFE6] pt-6">
                 <div className="mb-4">
                   <h3 className="text-sm font-semibold text-[#1F3D2E]">
                     Additional Details
                   </h3>
-                  <p className="mt-1 text-xs text-[#8A8174]">
+                  <p className="mt-1 text-xs text-[#7A806F]">
                     Add a short description for staff reference.
                   </p>
                 </div>
@@ -1267,29 +1245,29 @@ function ReceptionistTherapiesPage() {
                     updateForm("description", event.target.value)
                   }
                   placeholder="Describe the therapy, its purpose or useful notes..."
-                  className="w-full resize-none rounded-xl border border-[#DED8CB] bg-white px-4 py-3 text-sm leading-6 text-[#1F3D2E] outline-none transition placeholder:text-[#AAA296] focus:border-[#9AA88A] focus:ring-4 focus:ring-[#EEF1E6]"
+                  className="w-full resize-none rounded-xl border border-[#DCD9CD] bg-[#FCFBF7] px-4 py-3 text-sm leading-6 text-[#1F3D2E] outline-none transition placeholder:text-[#8E9588] focus:border-[#78927F] focus:ring-2 focus:ring-[#78927F]/20"
                 />
               </div>
 
               {/* ACTIVE STATUS */}
-              <div className="mt-7 border-t border-[#EEE9DE] pt-6">
+              <div className="mt-7 border-t border-[#ECEFE6] pt-6">
                 <div
                   className={`flex items-center justify-between gap-4 rounded-xl border px-4 py-4 transition ${
                     form.active
-                      ? "border-[#D6E2D0] bg-[#F4F7F0]"
-                      : "border-[#E6DED3] bg-[#FAF8F4]"
+                      ? "border-[#CFE4D9] bg-[#EAF3EF]/85"
+                      : "border-[#E9DCC8] bg-[#F5EFE5]/80"
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <div
-                      className={`flex h-9 w-9 items-center justify-center rounded-full ${
-                        form.active ? "bg-[#E3ECDC]" : "bg-[#EEE9DE]"
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
+                        form.active ? "bg-[#DCECE3]" : "bg-[#EDE1CF]"
                       }`}
                     >
                       <CheckCircle2
                         size={18}
                         className={
-                          form.active ? "text-[#53683D]" : "text-[#9A9287]"
+                          form.active ? "text-[#34765E]" : "text-[#936B3D]"
                         }
                       />
                     </div>
@@ -1299,7 +1277,7 @@ function ReceptionistTherapiesPage() {
                         Therapy is {form.active ? "Active" : "Inactive"}
                       </p>
 
-                      <p className="mt-0.5 text-xs text-[#8A8174]">
+                      <p className="mt-0.5 text-xs text-[#6A6258]">
                         {form.active
                           ? "This therapy can be used for new scheduling."
                           : "This therapy will remain unavailable for new scheduling."}
@@ -1313,7 +1291,7 @@ function ReceptionistTherapiesPage() {
                       updateForm("active", !form.active)
                     }
                     className={`relative h-6 w-11 shrink-0 rounded-full transition ${
-                      form.active ? "bg-[#6B7F4E]" : "bg-[#C8C1B6]"
+                      form.active ? "bg-[#34765E]" : "bg-[#C8C1B6]"
                     }`}
                     aria-label="Toggle therapy active status"
                   >
@@ -1328,8 +1306,8 @@ function ReceptionistTherapiesPage() {
             </div>
 
             {/* FOOTER */}
-            <div className="flex items-center justify-between border-t border-[#EEE9DE] bg-[#FCFBF8] px-6 py-4">
-              <p className="hidden text-xs text-[#9A9287] sm:block">
+            <div className="flex items-center justify-between border-t border-[#ECE6D8] bg-[#FAF8F2] px-6 py-4">
+              <p className="hidden text-xs text-[#8A8174] sm:block">
                 Fields marked <span className="text-[#A65B50]">*</span> are required
               </p>
 
@@ -1338,7 +1316,7 @@ function ReceptionistTherapiesPage() {
                   type="button"
                   onClick={closeForm}
                   disabled={saving}
-                  className="rounded-lg border border-[#DCC8A3] bg-white px-4 py-2.5 text-xs font-medium text-[#6A6258] transition hover:bg-[#F4F0E7] disabled:opacity-50"
+                  className="rounded-xl border border-[#D4DCCE] bg-white px-4 py-2.5 text-xs font-medium text-[#374338] transition hover:border-[#B6C5B0] hover:bg-[#F5F7F2] disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -1346,7 +1324,7 @@ function ReceptionistTherapiesPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex min-w-[150px] items-center justify-center gap-2 rounded-lg bg-[#1F3D2E] px-4 py-2.5 text-xs font-medium text-white transition hover:bg-[#6B7F4E] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex min-w-[150px] items-center justify-center gap-2 rounded-xl bg-[#1F3D2E] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#294C3A] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {saving && (
                     <RefreshCw size={14} className="animate-spin" />
@@ -1359,6 +1337,7 @@ function ReceptionistTherapiesPage() {
           </form>
         </div>
       )}
+      </div>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 package com.ayursutra.exception;
 
 import com.ayursutra.util.ApiResponse;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.DisabledException;
@@ -38,6 +39,66 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiResponse<Object>> handleBadRequest(
             BadRequestException exception) {
 
+        Object errorData = exception.getErrorCode() != null
+                ? java.util.Map.of("errorCode", exception.getErrorCode())
+                : null;
+
+        ApiResponse<Object> response = new ApiResponse<>(
+                false,
+                exception.getMessage(),
+                errorData
+        );
+
+        return new ResponseEntity<>(
+                response,
+                HttpStatus.BAD_REQUEST
+        );
+    }
+
+    @ExceptionHandler(SchedulingConflictException.class)
+    public ResponseEntity<ApiResponse<Object>> handleSchedulingConflict(
+            SchedulingConflictException exception) {
+
+        Object errorData = exception.getErrorCode() != null
+                ? java.util.Map.of("errorCode", exception.getErrorCode())
+                : null;
+
+        ApiResponse<Object> response = new ApiResponse<>(
+                false,
+                exception.getMessage(),
+                errorData
+        );
+
+        return new ResponseEntity<>(
+                response,
+                HttpStatus.CONFLICT
+        );
+    }
+
+    @ExceptionHandler(SchedulingTransactionException.class)
+    public ResponseEntity<ApiResponse<Object>> handleSchedulingTransactionFailure(
+            SchedulingTransactionException exception) {
+
+        Object errorData = exception.getErrorCode() != null
+                ? java.util.Map.of("errorCode", exception.getErrorCode())
+                : null;
+
+        ApiResponse<Object> response = new ApiResponse<>(
+                false,
+                exception.getMessage(),
+                errorData
+        );
+
+        return new ResponseEntity<>(
+                response,
+                HttpStatus.SERVICE_UNAVAILABLE
+        );
+    }
+
+    @ExceptionHandler(EmailDeliveryException.class)
+    public ResponseEntity<ApiResponse<Object>> handleEmailDeliveryFailure(
+            EmailDeliveryException exception) {
+
         ApiResponse<Object> response = new ApiResponse<>(
                 false,
                 exception.getMessage(),
@@ -46,7 +107,7 @@ public class GlobalExceptionHandler {
 
         return new ResponseEntity<>(
                 response,
-                HttpStatus.BAD_REQUEST
+                HttpStatus.SERVICE_UNAVAILABLE
         );
     }
 
@@ -67,6 +128,22 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(
                 response,
                 HttpStatus.FORBIDDEN
+        );
+    }
+
+    @ExceptionHandler(DuplicateKeyException.class)
+    public ResponseEntity<ApiResponse<Object>> handleDuplicateKeyException(
+            DuplicateKeyException exception) {
+
+        ApiResponse<Object> response = new ApiResponse<>(
+                false,
+                "A record with the same unique identifier already exists.",
+                null
+        );
+
+        return new ResponseEntity<>(
+                response,
+                HttpStatus.CONFLICT
         );
     }
 

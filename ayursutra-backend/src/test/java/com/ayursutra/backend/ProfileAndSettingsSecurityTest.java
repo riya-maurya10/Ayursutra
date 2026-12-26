@@ -12,10 +12,10 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.mockito.ArgumentMatchers.any;
@@ -34,8 +34,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         AuthController.class,
         com.ayursutra.exception.GlobalExceptionHandler.class
 })
-@org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity
-@Import(com.ayursutra.config.SecurityConfig.class)
+@Import({com.ayursutra.config.SecurityConfig.class, com.ayursutra.security.JwtAuthenticationFilter.class})
 public class ProfileAndSettingsSecurityTest {
 
     @Autowired
@@ -44,38 +43,32 @@ public class ProfileAndSettingsSecurityTest {
     @Autowired
     private ObjectMapper objectMapper;
 
-    @MockBean
+    @MockitoBean
     private DoctorService doctorService;
 
-    @MockBean
+    @MockitoBean
     private TherapistService therapistService;
 
-    @MockBean
+    @MockitoBean
     private ReceptionistService receptionistService;
 
-    @MockBean
+    @MockitoBean
     private SettingsService settingsService;
 
-    @MockBean
+    @MockitoBean
     private UserService userService;
 
-    @MockBean
+    @MockitoBean
     private AuthenticationService authenticationService;
 
-    @MockBean
+    @MockitoBean
     private AuditService auditService;
 
-    @MockBean
-    private com.ayursutra.security.JwtAuthenticationFilter jwtAuthenticationFilter;
+    @MockitoBean
+    private com.ayursutra.security.JwtService jwtService;
 
-    @org.junit.jupiter.api.BeforeEach
-    void setUpFilter() throws Exception {
-        org.mockito.Mockito.doAnswer(inv -> {
-            jakarta.servlet.FilterChain chain = inv.getArgument(2);
-            chain.doFilter(inv.getArgument(0), inv.getArgument(1));
-            return null;
-        }).when(jwtAuthenticationFilter).doFilter(any(), any(), any());
-    }
+    @MockitoBean
+    private com.ayursutra.security.UserDetailsServiceImpl userDetailsService;
 
     // =========================================================================
     // 1. Cross-Role Access Prevention Tests

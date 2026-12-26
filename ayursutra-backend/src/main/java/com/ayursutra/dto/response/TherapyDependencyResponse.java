@@ -6,6 +6,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
+
 @Data
 @Builder
 @NoArgsConstructor
@@ -21,6 +23,22 @@ public class TherapyDependencyResponse {
     private TherapyDependency.DependencyType dependencyType;
 
     private Integer minimumGapMinutes;
+
+    private Integer minimumGapDays;
+
+    private Boolean sameDayOnly;
+
+    private TherapyDependency.RuleScope scope;
+
+    private Boolean mandatory;
+
+    private String protocolReference;
+
+    private TherapyDependency.ApprovalStatus approvalStatus;
+
+    private String approvedByDoctorId;
+
+    private LocalDateTime approvedAt;
 
     private String description;
 

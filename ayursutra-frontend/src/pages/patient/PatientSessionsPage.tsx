@@ -15,18 +15,6 @@ import {
 
 import apiClient from "../../services/api/client";
 
-interface PatientProfile {
-  id: string;
-  userId: string;
-  fullName: string;
-  email: string;
-  phone: string;
-  age: number | null;
-  gender: string | null;
-  address: string | null;
-  medicalHistory: string | null;
-}
-
 interface TherapySession {
   id: string;
   therapyPlanId: string;
@@ -98,20 +86,9 @@ function PatientSessionsPage() {
         setLoading(true);
         setErrorMessage("");
 
-        // 1. Get logged-in patient
-        const profileResponse = await apiClient.get<ApiResponse<PatientProfile>>(
-          "/patients/me"
-        );
-
-        const patientId = profileResponse.data.data.id;
-
-        if (!patientId) {
-          throw new Error("Patient ID not found");
-        }
-
-        // 2. Get patient sessions
+        // 1. Get authenticated patient's own sessions directly via JWT-scoped endpoint
         const sessionsResponse = await apiClient.get<ApiResponse<TherapySession[]>>(
-          `/therapy-sessions/patient/${patientId}`
+          "/therapy-sessions/my"
         );
 
         const fetchedSessions = sessionsResponse.data.data || [];

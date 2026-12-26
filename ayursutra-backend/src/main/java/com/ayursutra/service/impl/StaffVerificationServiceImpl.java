@@ -1,16 +1,19 @@
 package com.ayursutra.service.impl;
 
 import com.ayursutra.constant.AuditAction;
+import com.ayursutra.constant.InvitationStatus;
 import com.ayursutra.constant.NotificationType;
 import com.ayursutra.constant.Role;
 import com.ayursutra.constant.VerificationStatus;
 import com.ayursutra.dto.response.StaffVerificationApplicationResponse;
 import com.ayursutra.entity.Doctor;
 import com.ayursutra.entity.Receptionist;
+import com.ayursutra.entity.StaffInvitation;
 import com.ayursutra.entity.Therapist;
 import com.ayursutra.entity.User;
 import com.ayursutra.repository.DoctorRepository;
 import com.ayursutra.repository.ReceptionistRepository;
+import com.ayursutra.repository.StaffInvitationRepository;
 import com.ayursutra.repository.TherapistRepository;
 import com.ayursutra.repository.UserRepository;
 import com.ayursutra.service.AuditService;
@@ -30,6 +33,7 @@ public class StaffVerificationServiceImpl implements StaffVerificationService {
     private final DoctorRepository doctorRepository;
     private final TherapistRepository therapistRepository;
     private final ReceptionistRepository receptionistRepository;
+    private final StaffInvitationRepository staffInvitationRepository;
     private final AuditService auditService;
     private final NotificationService notificationService;
 
@@ -116,7 +120,7 @@ public class StaffVerificationServiceImpl implements StaffVerificationService {
     public List<StaffVerificationApplicationResponse> getPendingApplications(String clinicId, Role role) {
         List<User> users = userRepository.findAll().stream()
                 .filter(u -> STAFF_ROLES.contains(u.getRole()))
-                .filter(u -> u.getEffectiveVerificationStatus() == VerificationStatus.PENDING_VERIFICATION)
+                .filter(u -> u.getVerificationStatus() == VerificationStatus.PENDING_VERIFICATION)
                 .filter(u -> role == null || u.getRole() == role)
                 .filter(u -> clinicId == null || clinicId.isBlank() || Objects.equals(u.getClinicId(), clinicId))
                 .sorted(Comparator.comparing(User::getCreatedAt, Comparator.nullsLast(Comparator.reverseOrder())))
@@ -184,6 +188,8 @@ public class StaffVerificationServiceImpl implements StaffVerificationService {
                     });
         }
 
+        synchronizeAcceptedInvitations(user);
+
         auditService.log(
                 AuditAction.ACTIVATE,
                 "USER",
@@ -209,6 +215,47 @@ public class StaffVerificationServiceImpl implements StaffVerificationService {
         );
 
         return buildApplicationResponse(user);
+    }
+
+    private void synchronizeAcceptedInvitations(User user) {
+        if (user == null || user.getId() == null) {
+            return;
+        }
+
+        List<StaffInvitation> linked = staffInvitationRepository.findByRegisteredUserId(user.getId());
+        if (linked != null && !linked.isEmpty()) {
+            for (StaffInvitation inv : linked) {
+                if (inv.getStatus() != InvitationStatus.ACCEPTED && inv.getStatus() != InvitationStatus.REVOKED) {
+                    inv.setStatus(InvitationStatus.ACCEPTED);
+                    staffInvitationRepository.save(inv);
+                }
+            }
+            return;
+        }
+
+        if (user.getEmail() == null || user.getEmail().isBlank()) {
+            return;
+        }
+
+        List<StaffInvitation> byEmail = staffInvitationRepository.findByEmailIgnoreCase(user.getEmail().trim());
+        if (byEmail == null || byEmail.isEmpty()) {
+            return;
+        }
+
+        boolean alreadyAccepted = byEmail.stream()
+                .anyMatch(inv -> inv.getRole() == user.getRole() && inv.getStatus() == InvitationStatus.ACCEPTED);
+        if (alreadyAccepted) {
+            return;
+        }
+
+        byEmail.stream()
+                .filter(inv -> inv.getRole() == user.getRole() && inv.getStatus() == InvitationStatus.PENDING)
+                .max(Comparator.comparing(StaffInvitation::getCreatedAt, Comparator.nullsFirst(Comparator.naturalOrder())))
+                .ifPresent(inv -> {
+                    inv.setStatus(InvitationStatus.ACCEPTED);
+                    inv.setRegisteredUserId(user.getId());
+                    staffInvitationRepository.save(inv);
+                });
     }
 
     @Override

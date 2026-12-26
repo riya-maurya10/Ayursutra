@@ -26,6 +26,14 @@ public class TherapyPlanMapper {
         plan.setTherapies(request.getTherapies());
         plan.setTargetedBodyRegions(request.getTargetedBodyRegions());
         plan.setTargetedMarmaPoints(request.getTargetedMarmaPoints());
+        plan.setChiefComplaints(request.getChiefComplaints());
+        plan.setTreatmentObjectives(request.getTreatmentObjectives());
+        plan.setClinicalNotes(request.getClinicalNotes());
+        plan.setAyurvedicAssessment(request.getAyurvedicAssessment());
+        plan.setDietaryRecommendations(request.getDietaryRecommendations());
+        plan.setLifestyleRecommendations(request.getLifestyleRecommendations());
+        plan.setSessionFrequency(request.getSessionFrequency());
+        plan.setPrescribedMedicines(request.getPrescribedMedicines());
 
         return plan;
     }
@@ -33,18 +41,26 @@ public class TherapyPlanMapper {
     public TherapyPlanResponse toResponse(
             TherapyPlan plan) {
 
-        return new TherapyPlanResponse(
-                plan.getId(),
-                plan.getPatientId(),
-                plan.getDoctorId(),
-                plan.getPlanName(),
-                plan.getDiagnosis(),
-                plan.getStartDate(),
-                plan.getEndDate(),
-                plan.getStatus(),
-                plan.getTherapies(),
-                plan.getTargetedBodyRegions(),
-                plan.getTargetedMarmaPoints()
-        );
+        TherapyPlanResponse response = new TherapyPlanResponse();
+        response.setId(plan.getId());
+        response.setPatientId(plan.getPatientId());
+        response.setDoctorId(plan.getDoctorId());
+        response.setPlanName(plan.getPlanName());
+        response.setDiagnosis(plan.getDiagnosis());
+        response.setStartDate(plan.getStartDate());
+        response.setEndDate(plan.getEndDate());
+        response.setStatus(plan.getStatus());
+        response.setTherapies(plan.getTherapies());
+        response.setTargetedBodyRegions(plan.getTargetedBodyRegions());
+        response.setTargetedMarmaPoints(plan.getTargetedMarmaPoints());
+        response.setChiefComplaints(plan.getChiefComplaints());
+        response.setTreatmentObjectives(plan.getTreatmentObjectives());
+        response.setClinicalNotes(plan.getClinicalNotes());
+        response.setAyurvedicAssessment(plan.getAyurvedicAssessment());
+        response.setDietaryRecommendations(plan.getDietaryRecommendations());
+        response.setLifestyleRecommendations(plan.getLifestyleRecommendations());
+        response.setSessionFrequency(plan.getSessionFrequency());
+        response.setPrescribedMedicines(plan.getPrescribedMedicines());
+        return response;
     }
 }

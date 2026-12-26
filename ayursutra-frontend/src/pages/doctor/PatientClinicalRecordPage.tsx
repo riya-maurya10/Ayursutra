@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
   FileText,
@@ -40,6 +40,7 @@ import { EditVitalsAndHistoryModal } from "../../components/emr/EditVitalsAndHis
 
 export default function PatientClinicalRecordPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { id } = useParams<{ id: string }>();
   const { user } = useAuth();
 
@@ -47,10 +48,20 @@ export default function PatientClinicalRecordPage() {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>("");
 
+  const requestedTab = (
+    location.state as { activeTab?: "notes" | "history" | "ayurveda" | "therapies" | "body-marma" } | null
+  )?.activeTab;
+
   // Active top-level Tab
   const [activeTab, setActiveTab] = useState<
     "notes" | "history" | "ayurveda" | "therapies" | "body-marma"
-  >("notes");
+  >(requestedTab || "notes");
+
+  useEffect(() => {
+    if (requestedTab) {
+      setActiveTab(requestedTab);
+    }
+  }, [requestedTab]);
 
   // Staged Body & Marma selections for targeted therapy planning
   const [stagedRegions, setStagedRegions] = useState<string[]>([]);

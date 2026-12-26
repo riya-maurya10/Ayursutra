@@ -83,6 +83,7 @@ export default function AdminTherapistsPage() {
   const [therapists, setTherapists] = useState<Therapist[]>([]);
   const [activeTab, setActiveTab] = useState<"ACTIVE" | "PENDING" | "INVITATIONS">("ACTIVE");
   const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
+  const [invitationRefreshKey, setInvitationRefreshKey] = useState(0);
 
   const [loading, setLoading] = useState(true);
 
@@ -584,16 +585,16 @@ export default function AdminTherapistsPage() {
     therapist: Therapist
   ) => {
     return therapist.enabled === false
-      ? "border-red-200 bg-red-50 text-red-700"
-      : "border-emerald-200 bg-emerald-50 text-emerald-700";
+      ? "border-[#EBD8D8] bg-[#FAEEEE] text-[#9A5145]"
+      : "border-[#CFE4D9] bg-[#EAF3EF] text-[#34765E]";
   };
 
   const getAvailabilityClasses = (
     therapist: Therapist
   ) => {
     return therapist.available
-      ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-      : "border-gray-200 bg-gray-50 text-gray-600";
+      ? "border-[#CFE4D9] bg-[#EAF3EF] text-[#34765E]"
+      : "border-[#E3E5DF] bg-[#F3F4F0] text-[#6E7770]";
   };
 
   // =========================================================
@@ -608,8 +609,8 @@ export default function AdminTherapistsPage() {
         <div className="flex min-w-0 flex-1 flex-col lg:ml-72">
           <Topbar title="Therapists" />
 
-          <main className="flex flex-1 items-center justify-center p-8">
-            <div className="text-sm text-gray-500">
+          <main className="flex flex-1 items-center justify-center p-6">
+            <div className="rounded-2xl border border-[#E7E1D5] bg-white px-6 py-4 text-sm font-medium text-[#6F7568] shadow-xs">
               Loading therapists...
             </div>
           </main>
@@ -629,19 +630,23 @@ export default function AdminTherapistsPage() {
       <div className="flex min-w-0 flex-1 flex-col lg:ml-72">
         <Topbar title="Therapists" />
 
-        <main className="flex-1 p-5 md:p-8">
+        <main className="flex-1 p-4 md:p-6">
 
           {/* =================================================
               HEADER
           ================================================= */}
 
-          <div className="mb-7 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div>
-              <h1 className="font-serif text-3xl font-semibold text-[#2F3A32]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7D8C72]">
+                Therapy Staff
+              </p>
+
+              <h1 className="mt-0.5 font-serif text-2xl font-semibold tracking-tight text-[#1F3D2E] md:text-3xl">
                 Therapists
               </h1>
 
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-0.5 text-sm text-[#6F7568]">
                 Manage therapist profiles and account status
               </p>
             </div>
@@ -649,7 +654,7 @@ export default function AdminTherapistsPage() {
             <button
               type="button"
               onClick={() => setIsInviteModalOpen(true)}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#557A5A] px-5 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-[#47694C]"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F3D2E] px-4 py-2 text-sm font-medium text-white shadow-xs transition hover:bg-[#294C3A]"
             >
               <Send className="h-4 w-4" />
               Invite Therapist
@@ -661,12 +666,13 @@ export default function AdminTherapistsPage() {
           ================================================= */}
 
           {error && (
-            <div className="mb-5 flex items-start justify-between gap-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div className="mb-4 flex items-start justify-between gap-4 rounded-xl border border-[#EBD8D8] bg-[#FAEEEE] px-4 py-2.5 text-sm text-[#9A5145]">
               <span>{error}</span>
 
               <button
                 type="button"
                 onClick={() => setError("")}
+                className="rounded-lg p-0.5 transition hover:bg-[#F3DFDF]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -674,12 +680,13 @@ export default function AdminTherapistsPage() {
           )}
 
           {success && (
-            <div className="mb-5 flex items-start justify-between gap-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+            <div className="mb-4 flex items-start justify-between gap-4 rounded-xl border border-[#CFE4D9] bg-[#EAF3EF] px-4 py-2.5 text-sm text-[#34765E]">
               <span>{success}</span>
 
               <button
                 type="button"
                 onClick={() => setSuccess("")}
+                className="rounded-lg p-0.5 transition hover:bg-[#DCECE3]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -687,51 +694,70 @@ export default function AdminTherapistsPage() {
           )}
 
           {/* Navigation Tabs */}
-          <div className="mb-6 flex items-center gap-2 border-b border-[#E1E4DB] pb-px">
+          <div className="mb-4 inline-flex max-w-full flex-wrap items-center gap-1 rounded-2xl border border-[#E7E1D5] bg-white p-1 shadow-xs">
             <button
               type="button"
               onClick={() => setActiveTab("ACTIVE")}
-              className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium transition border-b-2 -mb-px ${
+              className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm transition ${
                 activeTab === "ACTIVE"
-                  ? "border-[#557A5A] text-[#557A5A] font-semibold"
-                  : "border-transparent text-gray-500 hover:text-[#557A5A]"
+                  ? "bg-[#E8EFE5] font-semibold text-[#1F3D2E]"
+                  : "font-medium text-[#68756B] hover:bg-[#F8F6F0] hover:text-[#1F3D2E]"
               }`}
             >
-              <Users className="h-4 w-4" />
-              Active Therapists ({therapists.length})
+              <Users className="h-4 w-4 shrink-0" />
+              <span>Active Therapists</span>
+              <span
+                className={`rounded-full px-2 py-0.5 text-xs ${
+                  activeTab === "ACTIVE"
+                    ? "bg-[#1F3D2E]/10 text-[#1F3D2E]"
+                    : "bg-[#F2F1EC] text-[#68756B]"
+                }`}
+              >
+                {therapists.length}
+              </span>
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("PENDING")}
-              className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium transition border-b-2 -mb-px ${
+              className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm transition ${
                 activeTab === "PENDING"
-                  ? "border-[#557A5A] text-[#557A5A] font-semibold"
-                  : "border-transparent text-gray-500 hover:text-[#557A5A]"
+                  ? "bg-[#E8EFE5] font-semibold text-[#1F3D2E]"
+                  : "font-medium text-[#68756B] hover:bg-[#F8F6F0] hover:text-[#1F3D2E]"
               }`}
             >
-              <Clock className="h-4 w-4" />
-              Pending Verification
+              <Clock className="h-4 w-4 shrink-0" />
+              <span>Pending Verification</span>
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("INVITATIONS")}
-              className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium transition border-b-2 -mb-px ${
+              className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm transition ${
                 activeTab === "INVITATIONS"
-                  ? "border-[#557A5A] text-[#557A5A] font-semibold"
-                  : "border-transparent text-gray-500 hover:text-[#557A5A]"
+                  ? "bg-[#E8EFE5] font-semibold text-[#1F3D2E]"
+                  : "font-medium text-[#68756B] hover:bg-[#F8F6F0] hover:text-[#1F3D2E]"
               }`}
             >
-              <Send className="h-4 w-4" />
-              Invitations
+              <Send className="h-4 w-4 shrink-0" />
+              <span>Invitations</span>
             </button>
           </div>
 
           {activeTab === "PENDING" && (
-            <StaffPendingVerificationTab role="THERAPIST" onRefreshParent={loadTherapists} />
+            <StaffPendingVerificationTab
+              role="THERAPIST"
+              onRefreshParent={() => {
+                loadTherapists();
+                setInvitationRefreshKey((k) => k + 1);
+              }}
+            />
           )}
 
           {activeTab === "INVITATIONS" && (
-            <StaffInvitationsTab role="THERAPIST" onOpenInviteModal={() => setIsInviteModalOpen(true)} />
+            <StaffInvitationsTab
+              role="THERAPIST"
+              refreshTrigger={invitationRefreshKey}
+              onOpenInviteModal={() => setIsInviteModalOpen(true)}
+            />
           )}
 
           {activeTab === "ACTIVE" && (
@@ -740,9 +766,9 @@ export default function AdminTherapistsPage() {
               SEARCH
           ================================================= */}
 
-          <div className="mb-6">
-            <div className="relative w-full sm:max-w-md">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+          <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-[#E7E1D5] bg-white px-4 py-3 shadow-xs md:flex-row md:items-center md:justify-between">
+            <div className="relative w-full md:max-w-md">
+              <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A948C]" />
 
               <input
                 type="text"
@@ -750,9 +776,21 @@ export default function AdminTherapistsPage() {
                 onChange={(event) =>
                   setSearch(event.target.value)
                 }
-                placeholder="Search therapists..."
-                className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-10 pr-4 text-sm outline-none transition focus:border-[#557A5A] focus:ring-2 focus:ring-[#557A5A]/10"
+                placeholder="Search therapists by name, email, phone, or specialization..."
+                className="w-full rounded-xl border border-[#DED9CE] bg-[#FCFBF8] py-2 pl-10 pr-4 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#9AA39C] focus:border-[#8EAF95] focus:ring-2 focus:ring-[#8EAF95]/20"
               />
+            </div>
+
+            <div className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#E7E1D5] bg-[#FAF8F2] px-3 py-1 text-xs text-[#6F7568]">
+              Showing{" "}
+              <span className="font-semibold text-[#1F3D2E]">
+                {filteredTherapists.length}
+              </span>{" "}
+              of{" "}
+              <span className="font-semibold text-[#1F3D2E]">
+                {therapists.length}
+              </span>{" "}
+              therapists
             </div>
           </div>
 
@@ -760,36 +798,36 @@ export default function AdminTherapistsPage() {
               STATS
           ================================================= */}
 
-          <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="mb-4 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
 
             {/* Total */}
-            <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-              <div className="flex items-center justify-between">
+            <div className="rounded-2xl border border-[#D5E1F0] bg-[#EEF3FA] p-4 shadow-xs transition hover:shadow-sm">
+              <div className="flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#4C6482]">
                     Total Therapists
                   </p>
 
-                  <p className="mt-1 text-2xl font-semibold text-[#2F3A32]">
+                  <p className="mt-1 text-2xl font-semibold text-[#1F3D2E]">
                     {therapists.length}
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-[#EAF2EA] p-3 text-[#557A5A]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DCE8F5] text-[#365F91]">
                   <Users className="h-5 w-5" />
                 </div>
               </div>
             </div>
 
             {/* Active Accounts */}
-            <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-              <div className="flex items-center justify-between">
+            <div className="rounded-2xl border border-[#CFE4D9] bg-[#EAF3EF] p-4 shadow-xs transition hover:shadow-sm">
+              <div className="flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#3F6C5A]">
                     Active Accounts
                   </p>
 
-                  <p className="mt-1 text-2xl font-semibold text-[#2F3A32]">
+                  <p className="mt-1 text-2xl font-semibold text-[#1F3D2E]">
                     {
                       therapists.filter(
                         (therapist) =>
@@ -799,21 +837,21 @@ export default function AdminTherapistsPage() {
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-emerald-50 p-3 text-emerald-600">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DCECE3] text-[#34765E]">
                   <Power className="h-5 w-5" />
                 </div>
               </div>
             </div>
 
             {/* Inactive Accounts */}
-            <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-              <div className="flex items-center justify-between">
+            <div className="rounded-2xl border border-[#EDD8CE] bg-[#FAEEE9] p-4 shadow-xs transition hover:shadow-sm">
+              <div className="flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#8B5D44]">
                     Inactive Accounts
                   </p>
 
-                  <p className="mt-1 text-2xl font-semibold text-[#2F3A32]">
+                  <p className="mt-1 text-2xl font-semibold text-[#1F3D2E]">
                     {
                       therapists.filter(
                         (therapist) =>
@@ -823,7 +861,7 @@ export default function AdminTherapistsPage() {
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-red-50 p-3 text-red-600">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F3DFD5] text-[#A46A4C]">
                   <PowerOff className="h-5 w-5" />
                 </div>
               </div>
@@ -832,279 +870,427 @@ export default function AdminTherapistsPage() {
           </div>
 
           {/* =================================================
-              TABLE
+              TABLE & MOBILE LIST
           ================================================= */}
 
-          <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+          {filteredTherapists.length === 0 ? (
+            <div className="flex flex-col items-center justify-center rounded-2xl border border-[#E7E1D5] bg-white px-6 py-12 text-center shadow-xs">
 
-            {filteredTherapists.length === 0 ? (
-              <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
-
-                <div className="mb-4 rounded-full bg-[#EAF2EA] p-4 text-[#557A5A]">
-                  <UserRound className="h-7 w-7" />
-                </div>
-
-                <h3 className="text-lg font-semibold text-[#2F3A32]">
-                  {search
-                    ? "No therapists found"
-                    : "No therapists yet"}
-                </h3>
-
-                <p className="mt-1 max-w-md text-sm text-gray-500">
-                  {search
-                    ? "Try changing your search."
-                    : "Add your first therapist to get started."}
-                </p>
-
-                {!search && (
-                  <button
-                    type="button"
-                    onClick={openAddForm}
-                    className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#557A5A] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#47694C]"
-                  >
-                    <Plus className="h-4 w-4" />
-                    Add Therapist
-                  </button>
-                )}
-
+              <div className="mb-3 rounded-2xl border border-[#CFE4D9] bg-[#EAF3EF] p-3.5 text-[#34765E]">
+                <UserRound className="h-6 w-6" />
               </div>
-            ) : (
-              <div className="overflow-x-auto">
 
-                <table className="min-w-[1250px] w-full">
+              <h3 className="text-base font-semibold text-[#1F3D2E]">
+                {search
+                  ? "No therapists found"
+                  : "No therapists yet"}
+              </h3>
 
-                  <thead>
-                    <tr className="border-b border-gray-100 bg-[#FBFAF7] text-left">
+              <p className="mt-1 max-w-md text-sm text-[#6F7568]">
+                {search
+                  ? "Try changing your search."
+                  : "Add your first therapist to get started."}
+              </p>
 
-                      <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-gray-500">
-                        Therapist
-                      </th>
+              {!search && (
+                <button
+                  type="button"
+                  onClick={openAddForm}
+                  className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#1F3D2E] px-4 py-2 text-sm font-medium text-white shadow-xs transition hover:bg-[#294C3A]"
+                >
+                  <Plus className="h-4 w-4" />
+                  Add Therapist
+                </button>
+              )}
 
-                      <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-gray-500">
-                        Contact
-                      </th>
+            </div>
+          ) : (
+            <>
+              {/* Desktop Table */}
+              <div className="hidden overflow-hidden rounded-2xl border border-[#E7E1D5] bg-white shadow-xs md:block">
+                <div className="w-full">
+                  <table className="w-full table-auto border-collapse">
+                    <thead>
+                      <tr className="border-b border-[#EAE5DA] bg-[#FAF8F2] text-left">
+                        <th className="py-3 pl-4 pr-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#7B8068]">
+                          Therapist
+                        </th>
 
-                      <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-gray-500">
-                        Specialization
-                      </th>
+                        <th className="px-2.5 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#7B8068]">
+                          Contact
+                        </th>
 
-                      <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-gray-500">
-                        Experience
-                      </th>
+                        <th className="px-2.5 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#7B8068]">
+                          Specialization
+                        </th>
 
-                      <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-gray-500">
-                        Availability
-                      </th>
+                        <th className="px-2.5 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#7B8068]">
+                          Experience
+                        </th>
 
-                      <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-gray-500">
-                        Account Status
-                      </th>
+                        <th className="px-2.5 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#7B8068]">
+                          Availability
+                        </th>
 
-                      <th className="px-6 py-4 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">
-                        Actions
-                      </th>
+                        <th className="px-2.5 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#7B8068]">
+                          Account Status
+                        </th>
 
-                    </tr>
-                  </thead>
+                        <th className="py-3 pl-2.5 pr-4 text-right text-[11px] font-semibold uppercase tracking-wider text-[#7B8068]">
+                          Actions
+                        </th>
+                      </tr>
+                    </thead>
 
-                  <tbody>
+                    <tbody className="divide-y divide-[#EFECE4]">
+                      {filteredTherapists.map(
+                        (therapist) => {
+                          const isUpdating =
+                            statusUpdatingId ===
+                            therapist.id;
 
-                    {filteredTherapists.map(
-                      (therapist) => {
+                          return (
+                            <tr
+                              key={therapist.id}
+                              className="transition-colors even:bg-[#FCFBF8]/60 hover:bg-[#F3F7F1]"
+                            >
+                              {/* Therapist */}
+                              <td className="py-3 pl-4 pr-2.5">
+                                <div className="flex min-w-0 items-center gap-2.5">
+                                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#CFE4D9] bg-[#EAF3EF] text-xs font-semibold text-[#34765E]">
+                                    {getInitials(
+                                      therapist.fullName
+                                    )}
+                                  </div>
 
-                        const isUpdating =
-                          statusUpdatingId ===
-                          therapist.id;
+                                  <div className="min-w-0">
+                                    <p
+                                      title={therapist.fullName}
+                                      className="truncate text-sm font-semibold text-[#1F3D2E]"
+                                    >
+                                      {therapist.fullName}
+                                    </p>
 
-                        return (
-                          <tr
-                            key={therapist.id}
-                            className="border-b border-gray-100 last:border-0 hover:bg-[#FCFBF8]"
-                          >
+                                    <p
+                                      title={therapist.therapistType}
+                                      className="truncate text-xs text-[#7E8880]"
+                                    >
+                                      {therapist.therapistType}
+                                    </p>
+                                  </div>
+                                </div>
+                              </td>
 
-                            {/* Therapist */}
-                            <td className="px-6 py-4">
-                              <div className="flex items-center gap-3">
+                              {/* Contact */}
+                              <td className="px-2.5 py-3">
+                                <div className="min-w-0 space-y-0.5 text-xs">
+                                  <div
+                                    title={therapist.email}
+                                    className="flex min-w-0 items-center gap-1.5 text-[#4E5B52]"
+                                  >
+                                    <Mail className="h-3.5 w-3.5 shrink-0 text-[#8A948C]" />
+                                    <span className="max-w-[170px] truncate xl:max-w-[220px]">
+                                      {therapist.email}
+                                    </span>
+                                  </div>
 
-                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EAF2EA] text-sm font-semibold text-[#557A5A]">
-                                  {getInitials(
-                                    therapist.fullName
+                                  <div className="flex items-center gap-1.5 whitespace-nowrap text-[#6B766E]">
+                                    <Phone className="h-3.5 w-3.5 shrink-0 text-[#8A948C]" />
+                                    <span>{therapist.phone}</span>
+                                  </div>
+                                </div>
+                              </td>
+
+                              {/* Specialization */}
+                              <td className="px-2.5 py-3">
+                                <span
+                                  title={therapist.specialization}
+                                  className="inline-block max-w-[165px] truncate rounded-lg border border-[#E9DCC8]/90 bg-[#F5EFE5] px-2.5 py-0.5 text-xs font-medium text-[#936B43]"
+                                >
+                                  {therapist.specialization}
+                                </span>
+
+                                <p
+                                  title={therapist.qualification}
+                                  className="mt-1 max-w-[165px] truncate text-xs text-[#7E8880]"
+                                >
+                                  {therapist.qualification}
+                                </p>
+                              </td>
+
+                              {/* Experience */}
+                              <td className="whitespace-nowrap px-2.5 py-3 text-xs font-medium text-[#4F5D54]">
+                                {therapist.experienceYears}{" "}
+                                {therapist.experienceYears === 1
+                                  ? "year"
+                                  : "years"}
+                              </td>
+
+                              {/* Availability */}
+                              <td className="whitespace-nowrap px-2.5 py-3">
+                                <span
+                                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${getAvailabilityClasses(
+                                    therapist
+                                  )}`}
+                                >
+                                  <span
+                                    className={`h-1.5 w-1.5 rounded-full ${
+                                      therapist.available
+                                        ? "bg-[#34765E]"
+                                        : "bg-[#8D968E]"
+                                    }`}
+                                  />
+
+                                  {therapist.available
+                                    ? "Available"
+                                    : "Unavailable"}
+                                </span>
+                              </td>
+
+                              {/* Account Status */}
+                              <td className="whitespace-nowrap px-2.5 py-3">
+                                <span
+                                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${getAccountStatusClasses(
+                                    therapist
+                                  )}`}
+                                >
+                                  <span
+                                    className={`h-1.5 w-1.5 rounded-full ${
+                                      therapist.enabled === false
+                                        ? "bg-[#B25E53]"
+                                        : "bg-[#34765E]"
+                                    }`}
+                                  />
+
+                                  {getAccountStatus(
+                                    therapist
                                   )}
+                                </span>
+                              </td>
+
+                              {/* Actions */}
+                              <td className="whitespace-nowrap py-3 pl-2.5 pr-4">
+                                <div className="flex items-center justify-end gap-1">
+                                  {/* View */}
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setSelectedTherapist(
+                                        therapist
+                                      )
+                                    }
+                                    title="View therapist"
+                                    className="rounded-lg p-1.5 text-[#557060] transition hover:bg-[#E8EFE5] hover:text-[#1F3D2E]"
+                                  >
+                                    <Eye className="h-4 w-4" />
+                                  </button>
+
+                                  {/* Edit */}
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      openEditForm(
+                                        therapist
+                                      )
+                                    }
+                                    title="Edit therapist"
+                                    className="rounded-lg p-1.5 text-[#557060] transition hover:bg-[#E8EFE5] hover:text-[#1F3D2E]"
+                                  >
+                                    <Pencil className="h-4 w-4" />
+                                  </button>
+
+                                  {/* Activate / Deactivate */}
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      handleAccountStatus(
+                                        therapist
+                                      )
+                                    }
+                                    disabled={isUpdating}
+                                    title={
+                                      therapist.enabled === false
+                                        ? "Activate account"
+                                        : "Deactivate account"
+                                    }
+                                    className={`rounded-lg p-1.5 transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                                      therapist.enabled === false
+                                        ? "text-[#34765E] hover:bg-[#EAF3EF] hover:text-[#1F3D2E]"
+                                        : "text-[#9A5145] hover:bg-[#FAEEEE] hover:text-[#863B30]"
+                                    }`}
+                                  >
+                                    {isUpdating ? (
+                                      <span className="px-0.5 text-xs">
+                                        ...
+                                      </span>
+                                    ) : therapist.enabled ===
+                                      false ? (
+                                      <Power className="h-4 w-4" />
+                                    ) : (
+                                      <PowerOff className="h-4 w-4" />
+                                    )}
+                                  </button>
                                 </div>
+                              </td>
+                            </tr>
+                          );
+                        }
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
 
-                                <div className="min-w-0">
-                                  <p className="truncate font-medium text-[#2F3A32]">
-                                    {therapist.fullName}
-                                  </p>
+              {/* Mobile Cards */}
+              <div className="space-y-3 md:hidden">
+                {filteredTherapists.map((therapist) => {
+                  const isUpdating =
+                    statusUpdatingId === therapist.id;
 
-                                  <p className="truncate text-xs text-gray-500">
-                                    {therapist.therapistType}
-                                  </p>
-                                </div>
+                  return (
+                    <div
+                      key={therapist.id}
+                      className="rounded-2xl border border-[#E7E1D5] bg-white p-4 shadow-xs transition hover:border-[#C8DCCB]"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#CFE4D9] bg-[#EAF3EF] text-xs font-semibold text-[#34765E]">
+                            {getInitials(therapist.fullName)}
+                          </div>
 
-                              </div>
-                            </td>
+                          <div className="min-w-0">
+                            <p className="truncate font-semibold text-[#1F3D2E]">
+                              {therapist.fullName}
+                            </p>
 
-                            {/* Contact */}
-                            <td className="px-6 py-4">
-                              <div className="space-y-1.5">
+                            <p className="truncate text-xs text-[#7E8880]">
+                              {therapist.therapistType}
+                            </p>
+                          </div>
+                        </div>
 
-                                <div className="flex items-center gap-2 text-sm text-gray-600">
-                                  <Mail className="h-3.5 w-3.5 text-gray-400" />
-                                  {therapist.email}
-                                </div>
+                        <span
+                          className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${getAccountStatusClasses(
+                            therapist
+                          )}`}
+                        >
+                          <span
+                            className={`h-1.5 w-1.5 rounded-full ${
+                              therapist.enabled === false
+                                ? "bg-[#B25E53]"
+                                : "bg-[#34765E]"
+                            }`}
+                          />
+                          {getAccountStatus(therapist)}
+                        </span>
+                      </div>
 
-                                <div className="flex items-center gap-2 text-sm text-gray-600">
-                                  <Phone className="h-3.5 w-3.5 text-gray-400" />
-                                  {therapist.phone}
-                                </div>
+                      <div className="mt-3 space-y-1.5 text-xs text-[#536057]">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="inline-block max-w-full truncate rounded-md border border-[#E9DCC8]/90 bg-[#F5EFE5] px-2 py-0.5 text-[11px] font-medium text-[#936B43]">
+                            {therapist.specialization}
+                          </span>
+                          <span className="text-[#7E8880]">
+                            {therapist.qualification}
+                          </span>
+                        </div>
 
-                              </div>
-                            </td>
+                        <div className="flex min-w-0 items-center gap-2">
+                          <Mail className="h-3.5 w-3.5 shrink-0 text-[#8A948C]" />
+                          <span className="truncate">{therapist.email}</span>
+                        </div>
 
-                            {/* Specialization */}
-                            <td className="px-6 py-4">
-                              <p className="max-w-[220px] truncate text-sm text-gray-600">
-                                {therapist.specialization}
-                              </p>
+                        <div className="flex items-center gap-2">
+                          <Phone className="h-3.5 w-3.5 shrink-0 text-[#8A948C]" />
+                          <span>{therapist.phone}</span>
+                        </div>
 
-                              <p className="mt-1 max-w-[220px] truncate text-xs text-gray-400">
-                                {therapist.qualification}
-                              </p>
-                            </td>
-
-                            {/* Experience */}
-                            <td className="px-6 py-4 text-sm text-gray-600">
+                        <div className="flex flex-wrap items-center gap-3 pt-1">
+                          <div className="flex items-center gap-1.5">
+                            <BriefcaseBusiness className="h-3.5 w-3.5 shrink-0 text-[#A46A4C]" />
+                            <span>
                               {therapist.experienceYears}{" "}
                               {therapist.experienceYears === 1
                                 ? "year"
-                                : "years"}
-                            </td>
+                                : "years"}{" "}
+                              experience
+                            </span>
+                          </div>
 
-                            {/* Availability */}
-                            <td className="px-6 py-4">
-                              <span
-                                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${getAvailabilityClasses(
-                                  therapist
-                                )}`}
-                              >
-                                <span
-                                  className={`h-1.5 w-1.5 rounded-full ${
-                                    therapist.available
-                                      ? "bg-emerald-500"
-                                      : "bg-gray-400"
-                                  }`}
-                                />
+                          <span
+                            className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${getAvailabilityClasses(
+                              therapist
+                            )}`}
+                          >
+                            <span
+                              className={`h-1.5 w-1.5 rounded-full ${
+                                therapist.available
+                                  ? "bg-[#34765E]"
+                                  : "bg-[#8D968E]"
+                              }`}
+                            />
+                            {therapist.available
+                              ? "Available"
+                              : "Unavailable"}
+                          </span>
+                        </div>
+                      </div>
 
-                                {therapist.available
-                                  ? "Available"
-                                  : "Unavailable"}
-                              </span>
-                            </td>
+                      <div className="mt-3 flex justify-end gap-1.5 border-t border-[#EFECE4] pt-3">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSelectedTherapist(therapist)
+                          }
+                          title="View therapist"
+                          className="rounded-lg p-1.5 text-[#557060] transition hover:bg-[#E8EFE5] hover:text-[#1F3D2E]"
+                        >
+                          <Eye className="h-4 w-4" />
+                        </button>
 
-                            {/* Account Status */}
-                            <td className="px-6 py-4">
-                              <span
-                                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${getAccountStatusClasses(
-                                  therapist
-                                )}`}
-                              >
-                                <span
-                                  className={`h-1.5 w-1.5 rounded-full ${
-                                    therapist.enabled === false
-                                      ? "bg-red-500"
-                                      : "bg-emerald-500"
-                                  }`}
-                                />
+                        <button
+                          type="button"
+                          onClick={() => openEditForm(therapist)}
+                          title="Edit therapist"
+                          className="rounded-lg p-1.5 text-[#557060] transition hover:bg-[#E8EFE5] hover:text-[#1F3D2E]"
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </button>
 
-                                {getAccountStatus(
-                                  therapist
-                                )}
-                              </span>
-                            </td>
-
-                            {/* Actions */}
-                            <td className="px-6 py-4">
-
-                              <div className="flex items-center justify-end gap-2">
-
-                                {/* View */}
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setSelectedTherapist(
-                                      therapist
-                                    )
-                                  }
-                                  title="View therapist"
-                                  className="rounded-lg p-2 text-gray-500 transition hover:bg-gray-100 hover:text-gray-800"
-                                >
-                                  <Eye className="h-4 w-4" />
-                                </button>
-
-                                {/* Edit */}
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    openEditForm(
-                                      therapist
-                                    )
-                                  }
-                                  title="Edit therapist"
-                                  className="rounded-lg p-2 text-gray-500 transition hover:bg-gray-100 hover:text-gray-800"
-                                >
-                                  <Pencil className="h-4 w-4" />
-                                </button>
-
-                                {/* Activate / Deactivate */}
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    handleAccountStatus(
-                                      therapist
-                                    )
-                                  }
-                                  disabled={isUpdating}
-                                  title={
-                                    therapist.enabled === false
-                                      ? "Activate account"
-                                      : "Deactivate account"
-                                  }
-                                  className={`rounded-lg p-2 transition disabled:cursor-not-allowed disabled:opacity-50 ${
-                                    therapist.enabled === false
-                                      ? "text-emerald-600 hover:bg-emerald-50"
-                                      : "text-red-500 hover:bg-red-50"
-                                  }`}
-                                >
-                                  {isUpdating ? (
-                                    <span className="text-xs">
-                                      ...
-                                    </span>
-                                  ) : therapist.enabled ===
-                                    false ? (
-                                    <Power className="h-4 w-4" />
-                                  ) : (
-                                    <PowerOff className="h-4 w-4" />
-                                  )}
-                                </button>
-
-                              </div>
-
-                            </td>
-
-                          </tr>
-                        );
-                      }
-                    )}
-
-                  </tbody>
-
-                </table>
-
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleAccountStatus(therapist)
+                          }
+                          disabled={isUpdating}
+                          title={
+                            therapist.enabled === false
+                              ? "Activate account"
+                              : "Deactivate account"
+                          }
+                          className={`rounded-lg p-1.5 transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                            therapist.enabled === false
+                              ? "text-[#34765E] hover:bg-[#EAF3EF]"
+                              : "text-[#9A5145] hover:bg-[#FAEEEE]"
+                          }`}
+                        >
+                          {isUpdating ? (
+                            <span className="px-0.5 text-xs">
+                              ...
+                            </span>
+                          ) : therapist.enabled === false ? (
+                            <Power className="h-4 w-4" />
+                          ) : (
+                            <PowerOff className="h-4 w-4" />
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-            )}
-
-          </div>
+            </>
+          )}
 
             </>
           )}
@@ -1117,27 +1303,27 @@ export default function AdminTherapistsPage() {
       ===================================================== */}
 
       {selectedTherapist && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-[1px]">
 
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-xl">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#E7E1D5] bg-white shadow-2xl">
 
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-gray-100 px-6 py-5">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#EEE9DF] bg-[#FAF8F2] px-6 py-4">
 
               <div className="flex items-center gap-3">
 
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#EAF2EA] text-sm font-semibold text-[#557A5A]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#CFE4D9] bg-[#EAF3EF] text-sm font-semibold text-[#34765E]">
                   {getInitials(
                     selectedTherapist.fullName
                   )}
                 </div>
 
                 <div>
-                  <h2 className="font-serif text-xl font-semibold text-[#2F3A32]">
+                  <h2 className="font-serif text-xl font-semibold text-[#1F3D2E]">
                     {selectedTherapist.fullName}
                   </h2>
 
-                  <p className="text-sm text-gray-500">
+                  <p className="text-xs font-medium text-[#6F7568]">
                     Therapist Details
                   </p>
                 </div>
@@ -1149,7 +1335,7 @@ export default function AdminTherapistsPage() {
                 onClick={() =>
                   setSelectedTherapist(null)
                 }
-                className="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-700"
+                className="rounded-xl p-2 text-[#69756D] transition hover:bg-[#EFECE3]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -1157,69 +1343,69 @@ export default function AdminTherapistsPage() {
             </div>
 
             {/* Body */}
-            <div className="space-y-5 p-6">
+            <div className="space-y-4 p-5 sm:p-6">
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-3.5 sm:grid-cols-2">
 
                 {/* Email */}
-                <div className="rounded-xl bg-[#FBFAF7] p-4">
-                  <div className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-gray-400">
+                <div className="rounded-xl border border-[#E7E1D5] bg-[#FAF9F6] p-3.5">
+                  <div className="mb-1.5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-[#7B8068]">
                     <Mail className="h-3.5 w-3.5" />
                     Email
                   </div>
 
-                  <p className="break-all text-sm text-gray-700">
+                  <p className="break-all text-sm font-medium text-[#1F3D2E]">
                     {selectedTherapist.email ||
                       "—"}
                   </p>
                 </div>
 
                 {/* Phone */}
-                <div className="rounded-xl bg-[#FBFAF7] p-4">
-                  <div className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-gray-400">
+                <div className="rounded-xl border border-[#E7E1D5] bg-[#FAF9F6] p-3.5">
+                  <div className="mb-1.5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-[#7B8068]">
                     <Phone className="h-3.5 w-3.5" />
                     Phone
                   </div>
 
-                  <p className="text-sm text-gray-700">
+                  <p className="text-sm font-medium text-[#1F3D2E]">
                     {selectedTherapist.phone ||
                       "—"}
                   </p>
                 </div>
 
                 {/* Specialization */}
-                <div className="rounded-xl bg-[#FBFAF7] p-4">
-                  <div className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-gray-400">
+                <div className="rounded-xl border border-[#E7E1D5] bg-[#FAF9F6] p-3.5">
+                  <div className="mb-1.5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-[#7B8068]">
                     <BriefcaseBusiness className="h-3.5 w-3.5" />
                     Specialization
                   </div>
 
-                  <p className="text-sm text-gray-700">
+                  <p className="text-sm font-medium text-[#1F3D2E]">
                     {selectedTherapist.specialization ||
                       "—"}
                   </p>
                 </div>
 
                 {/* Qualification */}
-                <div className="rounded-xl bg-[#FBFAF7] p-4">
-                  <div className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-gray-400">
+                <div className="rounded-xl border border-[#E7E1D5] bg-[#FAF9F6] p-3.5">
+                  <div className="mb-1.5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-[#7B8068]">
                     <GraduationCap className="h-3.5 w-3.5" />
                     Qualification
                   </div>
 
-                  <p className="text-sm text-gray-700">
+                  <p className="text-sm font-medium text-[#1F3D2E]">
                     {selectedTherapist.qualification ||
                       "—"}
                   </p>
                 </div>
 
                 {/* Experience */}
-                <div className="rounded-xl bg-[#FBFAF7] p-4">
-                  <div className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-400">
+                <div className="rounded-xl border border-[#E7E1D5] bg-[#FAF9F6] p-3.5">
+                  <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#7B8068]">
                     Experience
                   </div>
 
-                  <p className="text-sm text-gray-700">
+                  <p className="text-sm font-medium text-[#1F3D2E]">
                     {selectedTherapist.experienceYears}{" "}
                     {selectedTherapist.experienceYears ===
                     1
@@ -1229,33 +1415,33 @@ export default function AdminTherapistsPage() {
                 </div>
 
                 {/* Therapist Type */}
-                <div className="rounded-xl bg-[#FBFAF7] p-4">
-                  <div className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-400">
+                <div className="rounded-xl border border-[#E7E1D5] bg-[#FAF9F6] p-3.5">
+                  <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#7B8068]">
                     Therapist Type
                   </div>
 
-                  <p className="text-sm text-gray-700">
+                  <p className="text-sm font-medium text-[#1F3D2E]">
                     {selectedTherapist.therapistType ||
                       "—"}
                   </p>
                 </div>
 
                 {/* Availability */}
-                <div className="rounded-xl bg-[#FBFAF7] p-4">
-                  <div className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-400">
+                <div className="rounded-xl border border-[#E7E1D5] bg-[#FAF9F6] p-3.5">
+                  <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#7B8068]">
                     Availability
                   </div>
 
                   <span
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${getAvailabilityClasses(
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${getAvailabilityClasses(
                       selectedTherapist
                     )}`}
                   >
                     <span
                       className={`h-1.5 w-1.5 rounded-full ${
                         selectedTherapist.available
-                          ? "bg-emerald-500"
-                          : "bg-gray-400"
+                          ? "bg-[#34765E]"
+                          : "bg-[#8D968E]"
                       }`}
                     />
 
@@ -1266,21 +1452,21 @@ export default function AdminTherapistsPage() {
                 </div>
 
                 {/* Account Status */}
-                <div className="rounded-xl bg-[#FBFAF7] p-4">
-                  <div className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-400">
+                <div className="rounded-xl border border-[#E7E1D5] bg-[#FAF9F6] p-3.5">
+                  <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#7B8068]">
                     Account Status
                   </div>
 
                   <span
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${getAccountStatusClasses(
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${getAccountStatusClasses(
                       selectedTherapist
                     )}`}
                   >
                     <span
                       className={`h-1.5 w-1.5 rounded-full ${
                         selectedTherapist.enabled === false
-                          ? "bg-red-500"
-                          : "bg-emerald-500"
+                          ? "bg-[#B25E53]"
+                          : "bg-[#34765E]"
                       }`}
                     />
 
@@ -1295,14 +1481,14 @@ export default function AdminTherapistsPage() {
             </div>
 
             {/* Footer */}
-            <div className="flex flex-col-reverse gap-3 border-t border-gray-100 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col-reverse gap-3 border-t border-[#EEE9DF] bg-[#FAF8F2] px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
 
               <button
                 type="button"
                 onClick={() =>
                   setSelectedTherapist(null)
                 }
-                className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                className="rounded-xl border border-[#DED9CE] bg-white px-4 py-2 text-sm font-medium text-[#4D5A52] transition hover:bg-[#F8F6F0]"
               >
                 Close
               </button>
@@ -1317,7 +1503,7 @@ export default function AdminTherapistsPage() {
                     );
                     setSelectedTherapist(null);
                   }}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DED9CE] bg-white px-4 py-2 text-sm font-medium text-[#1F3D2E] transition hover:bg-[#F4F6F1]"
                 >
                   <Pencil className="h-4 w-4" />
                   Edit Therapist
@@ -1334,10 +1520,10 @@ export default function AdminTherapistsPage() {
                     statusUpdatingId ===
                     selectedTherapist.id
                   }
-                  className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                  className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
                     selectedTherapist.enabled === false
-                      ? "bg-[#557A5A] text-white hover:bg-[#47694C]"
-                      : "bg-red-50 text-red-700 hover:bg-red-100"
+                      ? "border border-[#CFE4D9] bg-[#EAF3EF] text-[#34765E] hover:bg-[#DCECE3]"
+                      : "border border-[#EBD8D8] bg-[#FAEEEE] text-[#9A5145] hover:bg-[#F4DFDF]"
                   }`}
                 >
                   {statusUpdatingId ===
@@ -1371,21 +1557,21 @@ export default function AdminTherapistsPage() {
       ===================================================== */}
 
       {showForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-[1px]">
 
-          <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-xl">
+          <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#E7E1D5] bg-white shadow-2xl">
 
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-gray-100 px-6 py-5">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#EEE9DF] bg-[#FAF8F2] px-6 py-4">
 
               <div>
-                <h2 className="font-serif text-xl font-semibold text-[#2F3A32]">
+                <h2 className="font-serif text-2xl font-medium text-[#1F3D2E]">
                   {editingTherapist
                     ? "Edit Therapist"
                     : "Add Therapist"}
                 </h2>
 
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-0.5 text-sm text-[#6F7568]">
                   {editingTherapist
                     ? "Update therapist information"
                     : "Create a new therapist account"}
@@ -1396,7 +1582,7 @@ export default function AdminTherapistsPage() {
                 type="button"
                 onClick={closeForm}
                 disabled={saving}
-                className="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-700 disabled:opacity-50"
+                className="rounded-xl p-2 text-[#69756D] transition hover:bg-[#EFECE3] disabled:opacity-50"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -1406,233 +1592,257 @@ export default function AdminTherapistsPage() {
             {/* Form */}
             <form onSubmit={handleSubmit}>
 
-              <div className="space-y-5 p-6">
+              <div className="space-y-6 p-6">
 
-                {/* Full Name */}
-                <div>
-                  <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                    Full Name
-                  </label>
-
-                  <input
-                    type="text"
-                    value={form.fullName}
-                    onChange={(event) =>
-                      handleFormChange(
-                        "fullName",
-                        event.target.value
-                      )
-                    }
-                    placeholder="Enter full name"
-                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#557A5A] focus:ring-2 focus:ring-[#557A5A]/10"
-                  />
-                </div>
-
-                {/* Email + Phone */}
-                <div className="grid gap-5 sm:grid-cols-2">
-
-                  <div>
-                    <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                      Email
-                    </label>
-
-                    <input
-                      type="email"
-                      value={form.email}
-                      onChange={(event) =>
-                        handleFormChange(
-                          "email",
-                          event.target.value
-                        )
-                      }
-                      placeholder="therapist@example.com"
-                      className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#557A5A] focus:ring-2 focus:ring-[#557A5A]/10"
-                    />
+                {/* Account Information */}
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2">
+                    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF3EF] text-[#34765E]">
+                      <UserRound className="h-4 w-4" />
+                    </div>
+                    <h3 className="text-sm font-semibold uppercase tracking-wide text-[#1F3D2E]">
+                      Account Information
+                    </h3>
                   </div>
 
+                  {/* Full Name */}
                   <div>
-                    <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                      Phone
-                    </label>
-
-                    <input
-                      type="tel"
-                      value={form.phone}
-                      onChange={(event) =>
-                        handleFormChange(
-                          "phone",
-                          event.target.value
-                        )
-                      }
-                      placeholder="Enter phone number"
-                      className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#557A5A] focus:ring-2 focus:ring-[#557A5A]/10"
-                    />
-                  </div>
-
-                </div>
-
-                {/* Password */}
-                {!editingTherapist && (
-                  <div>
-                    <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                      Password
-                    </label>
-
-                    <input
-                      type="password"
-                      value={form.password}
-                      onChange={(event) =>
-                        handleFormChange(
-                          "password",
-                          event.target.value
-                        )
-                      }
-                      placeholder="Minimum 6 characters"
-                      className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#557A5A] focus:ring-2 focus:ring-[#557A5A]/10"
-                    />
-                  </div>
-                )}
-
-                {/* Specialization + Qualification */}
-                <div className="grid gap-5 sm:grid-cols-2">
-
-                  <div>
-                    <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                      Specialization
+                    <label className="mb-1.5 block text-sm font-medium text-[#35443A]">
+                      Full Name
                     </label>
 
                     <input
                       type="text"
-                      value={form.specialization}
+                      value={form.fullName}
                       onChange={(event) =>
                         handleFormChange(
-                          "specialization",
+                          "fullName",
                           event.target.value
                         )
                       }
-                      placeholder="e.g. Panchakarma"
-                      className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#557A5A] focus:ring-2 focus:ring-[#557A5A]/10"
+                      placeholder="Enter full name"
+                      className="w-full rounded-xl border border-[#DED9CE] bg-[#FCFBF8] px-3.5 py-2 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#A0A8A1] focus:border-[#8EAF95] focus:ring-2 focus:ring-[#8EAF95]/20"
                     />
                   </div>
 
-                  <div>
-                    <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                      Qualification
-                    </label>
-
-                    <input
-                      type="text"
-                      value={form.qualification}
-                      onChange={(event) =>
-                        handleFormChange(
-                          "qualification",
-                          event.target.value
-                        )
-                      }
-                      placeholder="Enter qualification"
-                      className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#557A5A] focus:ring-2 focus:ring-[#557A5A]/10"
-                    />
-                  </div>
-
-                </div>
-
-                {/* Experience + Therapist Type */}
-                <div className="grid gap-5 sm:grid-cols-2">
-
-                  <div>
-                    <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                      Experience (Years)
-                    </label>
-
-                    <input
-                      type="number"
-                      min="0"
-                      value={form.experienceYears}
-                      onChange={(event) =>
-                        handleFormChange(
-                          "experienceYears",
-                          event.target.value
-                        )
-                      }
-                      placeholder="Enter years"
-                      className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#557A5A] focus:ring-2 focus:ring-[#557A5A]/10"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                      Therapist Type
-                    </label>
-
-                    <input
-                      type="text"
-                      value={form.therapistType}
-                      onChange={(event) =>
-                        handleFormChange(
-                          "therapistType",
-                          event.target.value
-                        )
-                      }
-                      placeholder="Enter therapist type"
-                      className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#557A5A] focus:ring-2 focus:ring-[#557A5A]/10"
-                    />
-                  </div>
-
-                </div>
-
-                {/* Availability */}
-                <div className="rounded-xl border border-gray-200 bg-[#FBFAF7] p-4">
-
-                  <label className="flex cursor-pointer items-center justify-between gap-4">
+                  {/* Email + Phone */}
+                  <div className="grid gap-4 sm:grid-cols-2">
 
                     <div>
-                      <p className="text-sm font-medium text-gray-700">
-                        Available for Therapy Sessions
-                      </p>
+                      <label className="mb-1.5 block text-sm font-medium text-[#35443A]">
+                        Email
+                      </label>
 
-                      <p className="mt-1 text-xs text-gray-500">
-                        Controls whether this therapist is currently available.
-                      </p>
+                      <input
+                        type="email"
+                        value={form.email}
+                        onChange={(event) =>
+                          handleFormChange(
+                            "email",
+                            event.target.value
+                          )
+                        }
+                        placeholder="therapist@example.com"
+                        className="w-full rounded-xl border border-[#DED9CE] bg-[#FCFBF8] px-3.5 py-2 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#A0A8A1] focus:border-[#8EAF95] focus:ring-2 focus:ring-[#8EAF95]/20"
+                      />
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() =>
-                        handleFormChange(
-                          "available",
-                          !form.available
-                        )
-                      }
-                      className={`relative h-6 w-11 rounded-full transition ${
-                        form.available
-                          ? "bg-[#557A5A]"
-                          : "bg-gray-300"
-                      }`}
-                      aria-label="Toggle availability"
-                    >
-                      <span
-                        className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow transition ${
-                          form.available
-                            ? "left-6"
-                            : "left-1"
-                        }`}
+                    <div>
+                      <label className="mb-1.5 block text-sm font-medium text-[#35443A]">
+                        Phone
+                      </label>
+
+                      <input
+                        type="tel"
+                        value={form.phone}
+                        onChange={(event) =>
+                          handleFormChange(
+                            "phone",
+                            event.target.value
+                          )
+                        }
+                        placeholder="Enter phone number"
+                        className="w-full rounded-xl border border-[#DED9CE] bg-[#FCFBF8] px-3.5 py-2 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#A0A8A1] focus:border-[#8EAF95] focus:ring-2 focus:ring-[#8EAF95]/20"
                       />
-                    </button>
+                    </div>
 
-                  </label>
+                  </div>
 
+                  {/* Password */}
+                  {!editingTherapist && (
+                    <div>
+                      <label className="mb-1.5 block text-sm font-medium text-[#35443A]">
+                        Password
+                      </label>
+
+                      <input
+                        type="password"
+                        value={form.password}
+                        onChange={(event) =>
+                          handleFormChange(
+                            "password",
+                            event.target.value
+                          )
+                        }
+                        placeholder="Minimum 6 characters"
+                        className="w-full rounded-xl border border-[#DED9CE] bg-[#FCFBF8] px-3.5 py-2 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#A0A8A1] focus:border-[#8EAF95] focus:ring-2 focus:ring-[#8EAF95]/20"
+                      />
+                    </div>
+                  )}
+                </div>
+
+                {/* Professional Information */}
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2">
+                    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EEF3FA] text-[#365F91]">
+                      <BriefcaseBusiness className="h-4 w-4" />
+                    </div>
+                    <h3 className="text-sm font-semibold uppercase tracking-wide text-[#1F3D2E]">
+                      Professional Information
+                    </h3>
+                  </div>
+
+                  {/* Specialization + Qualification */}
+                  <div className="grid gap-4 sm:grid-cols-2">
+
+                    <div>
+                      <label className="mb-1.5 block text-sm font-medium text-[#35443A]">
+                        Specialization
+                      </label>
+
+                      <input
+                        type="text"
+                        value={form.specialization}
+                        onChange={(event) =>
+                          handleFormChange(
+                            "specialization",
+                            event.target.value
+                          )
+                        }
+                        placeholder="e.g. Panchakarma"
+                        className="w-full rounded-xl border border-[#DED9CE] bg-[#FCFBF8] px-3.5 py-2 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#A0A8A1] focus:border-[#8EAF95] focus:ring-2 focus:ring-[#8EAF95]/20"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="mb-1.5 block text-sm font-medium text-[#35443A]">
+                        Qualification
+                      </label>
+
+                      <input
+                        type="text"
+                        value={form.qualification}
+                        onChange={(event) =>
+                          handleFormChange(
+                            "qualification",
+                            event.target.value
+                          )
+                        }
+                        placeholder="Enter qualification"
+                        className="w-full rounded-xl border border-[#DED9CE] bg-[#FCFBF8] px-3.5 py-2 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#A0A8A1] focus:border-[#8EAF95] focus:ring-2 focus:ring-[#8EAF95]/20"
+                      />
+                    </div>
+
+                  </div>
+
+                  {/* Experience + Therapist Type */}
+                  <div className="grid gap-4 sm:grid-cols-2">
+
+                    <div>
+                      <label className="mb-1.5 block text-sm font-medium text-[#35443A]">
+                        Experience (Years)
+                      </label>
+
+                      <input
+                        type="number"
+                        min="0"
+                        value={form.experienceYears}
+                        onChange={(event) =>
+                          handleFormChange(
+                            "experienceYears",
+                            event.target.value
+                          )
+                        }
+                        placeholder="Enter years"
+                        className="w-full rounded-xl border border-[#DED9CE] bg-[#FCFBF8] px-3.5 py-2 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#A0A8A1] focus:border-[#8EAF95] focus:ring-2 focus:ring-[#8EAF95]/20"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="mb-1.5 block text-sm font-medium text-[#35443A]">
+                        Therapist Type
+                      </label>
+
+                      <input
+                        type="text"
+                        value={form.therapistType}
+                        onChange={(event) =>
+                          handleFormChange(
+                            "therapistType",
+                            event.target.value
+                          )
+                        }
+                        placeholder="Enter therapist type"
+                        className="w-full rounded-xl border border-[#DED9CE] bg-[#FCFBF8] px-3.5 py-2 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#A0A8A1] focus:border-[#8EAF95] focus:ring-2 focus:ring-[#8EAF95]/20"
+                      />
+                    </div>
+
+                  </div>
+
+                  {/* Availability */}
+                  <div className="rounded-xl border border-[#E7E1D5] bg-[#FAF8F2] px-4 py-3">
+
+                    <label className="flex cursor-pointer items-center justify-between gap-4">
+
+                      <div>
+                        <p className="text-sm font-medium text-[#1F3D2E]">
+                          Available for Therapy Sessions
+                        </p>
+
+                        <p className="mt-0.5 text-xs text-[#6F7568]">
+                          Controls whether this therapist is currently available.
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleFormChange(
+                            "available",
+                            !form.available
+                          )
+                        }
+                        className={`relative h-6 w-11 shrink-0 rounded-full transition ${
+                          form.available
+                            ? "bg-[#1F3D2E]"
+                            : "bg-[#D6D3C8]"
+                        }`}
+                        aria-label="Toggle availability"
+                      >
+                        <span
+                          className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow-xs transition ${
+                            form.available
+                              ? "left-6"
+                              : "left-1"
+                          }`}
+                        />
+                      </button>
+
+                    </label>
+
+                  </div>
                 </div>
 
               </div>
 
               {/* Footer */}
-              <div className="flex flex-col-reverse gap-3 border-t border-gray-100 px-6 py-4 sm:flex-row sm:justify-end">
+              <div className="flex flex-col-reverse gap-3 border-t border-[#EEE9DF] bg-[#FAF8F2] px-6 py-4 sm:flex-row sm:justify-end">
 
                 <button
                   type="button"
                   onClick={closeForm}
                   disabled={saving}
-                  className="rounded-xl border border-gray-200 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:opacity-50"
+                  className="rounded-xl border border-[#DED9CE] bg-white px-5 py-2 text-sm font-medium text-[#4D5A52] transition hover:bg-[#F8F6F0] disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -1640,7 +1850,7 @@ export default function AdminTherapistsPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#557A5A] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#47694C] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F3D2E] px-5 py-2 text-sm font-medium text-white transition hover:bg-[#294C3A] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {saving && (
                     <span className="text-xs">
@@ -1667,7 +1877,10 @@ export default function AdminTherapistsPage() {
         isOpen={isInviteModalOpen}
         onClose={() => setIsInviteModalOpen(false)}
         role="THERAPIST"
-        onSuccess={loadTherapists}
+        onSuccess={() => {
+          loadTherapists();
+          setInvitationRefreshKey((k) => k + 1);
+        }}
       />
 
     </div>

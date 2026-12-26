@@ -1,4 +1,5 @@
 import apiClient from "../api/client";
+import type { PrescribedMedicineItem } from "../../types/emr";
 
 export interface TherapyPlanItem {
   day: number;
@@ -20,6 +21,14 @@ export interface TherapyPlan {
   therapies: TherapyPlanItem[];
   targetedBodyRegions?: string[];
   targetedMarmaPoints?: string[];
+  chiefComplaints?: string;
+  treatmentObjectives?: string;
+  clinicalNotes?: string;
+  ayurvedicAssessment?: string;
+  dietaryRecommendations?: string;
+  lifestyleRecommendations?: string;
+  sessionFrequency?: string;
+  prescribedMedicines?: PrescribedMedicineItem[];
 }
 
 export interface CreateTherapyPlanRequest {
@@ -33,6 +42,14 @@ export interface CreateTherapyPlanRequest {
   therapies: TherapyPlanItem[];
   targetedBodyRegions?: string[];
   targetedMarmaPoints?: string[];
+  chiefComplaints?: string;
+  treatmentObjectives?: string;
+  clinicalNotes?: string;
+  ayurvedicAssessment?: string;
+  dietaryRecommendations?: string;
+  lifestyleRecommendations?: string;
+  sessionFrequency?: string;
+  prescribedMedicines?: PrescribedMedicineItem[];
 }
 
 interface ApiResponse<T> {

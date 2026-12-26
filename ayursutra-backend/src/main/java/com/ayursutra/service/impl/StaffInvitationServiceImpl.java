@@ -8,20 +8,25 @@ import com.ayursutra.dto.request.CreateStaffInvitationRequest;
 import com.ayursutra.dto.request.StaffRegistrationRequest;
 import com.ayursutra.dto.response.StaffInvitationResponse;
 import com.ayursutra.entity.*;
+import com.ayursutra.exception.BadRequestException;
 import com.ayursutra.repository.*;
 import com.ayursutra.service.AuditService;
+import com.ayursutra.service.EmailService;
 import com.ayursutra.service.NotificationService;
 import com.ayursutra.service.StaffInvitationService;
 import com.ayursutra.constant.NotificationType;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
+import java.util.Locale;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -35,8 +40,24 @@ public class StaffInvitationServiceImpl implements StaffInvitationService {
     private final PasswordEncoder passwordEncoder;
     private final AuditService auditService;
     private final NotificationService notificationService;
+    private final EmailService emailService;
 
     private static final String DEFAULT_FRONTEND_URL = "http://localhost:5173";
+
+    @Value("${app.frontend-url:" + DEFAULT_FRONTEND_URL + "}")
+    private String frontendUrl = DEFAULT_FRONTEND_URL;
+
+    private String resolveFrontendBaseUrl() {
+        if (frontendUrl == null || frontendUrl.isBlank()) {
+            return DEFAULT_FRONTEND_URL;
+        }
+        String normalized = frontendUrl.trim().replaceAll("/+$", "");
+        return normalized.isEmpty() ? DEFAULT_FRONTEND_URL : normalized;
+    }
+
+    private String buildInvitationLink(String token) {
+        return resolveFrontendBaseUrl() + "/staff/register?token=" + token;
+    }
 
     private String generateSecureToken() {
         SecureRandom random = new SecureRandom();
@@ -49,9 +70,54 @@ public class StaffInvitationServiceImpl implements StaffInvitationService {
         return sb.toString();
     }
 
+    private boolean isAcceptedOrRegistered(StaffInvitation invitation) {
+        return invitation.getStatus() == InvitationStatus.ACCEPTED
+                || (invitation.getRegisteredUserId() != null && !invitation.getRegisteredUserId().isBlank());
+    }
+
+    private StaffInvitation reconcileAcceptedStatus(StaffInvitation invitation) {
+        if (invitation.getStatus() == InvitationStatus.REVOKED) {
+            return invitation;
+        }
+
+        if (invitation.getRegisteredUserId() != null && !invitation.getRegisteredUserId().isBlank()) {
+            if (invitation.getStatus() != InvitationStatus.ACCEPTED) {
+                invitation.setStatus(InvitationStatus.ACCEPTED);
+                return staffInvitationRepository.save(invitation);
+            }
+            return invitation;
+        }
+
+        if ((invitation.getStatus() == InvitationStatus.PENDING || invitation.getStatus() == InvitationStatus.EXPIRED)
+                && invitation.getEmail() != null && !invitation.getEmail().isBlank()) {
+            String normalizedEmail = invitation.getEmail().trim().toLowerCase();
+            Optional<User> existingUserOpt = userRepository.findByEmailIgnoreCase(normalizedEmail)
+                    .or(() -> userRepository.findByEmail(normalizedEmail));
+
+            if (existingUserOpt.isPresent()) {
+                User existingUser = existingUserOpt.get();
+                VerificationStatus vs = existingUser.getEffectiveVerificationStatus();
+                boolean userRegisteredStaff = existingUser.getRole() == invitation.getRole()
+                        && (vs == VerificationStatus.APPROVED || vs == VerificationStatus.PENDING_VERIFICATION);
+
+                if (userRegisteredStaff) {
+                    List<StaffInvitation> linked = staffInvitationRepository.findByRegisteredUserId(existingUser.getId());
+                    boolean alreadyTracked = linked != null && !linked.isEmpty();
+                    if (!alreadyTracked && invitation.getStatus() == InvitationStatus.PENDING) {
+                        invitation.setStatus(InvitationStatus.ACCEPTED);
+                        invitation.setRegisteredUserId(existingUser.getId());
+                        return staffInvitationRepository.save(invitation);
+                    }
+                }
+            }
+        }
+
+        return invitation;
+    }
+
     private StaffInvitationResponse toResponse(StaffInvitation invitation) {
         boolean isExpired = invitation.isExpired();
-        String link = DEFAULT_FRONTEND_URL + "/staff/register?token=" + invitation.getInvitationToken();
+        String link = buildInvitationLink(invitation.getInvitationToken());
 
         return StaffInvitationResponse.builder()
                 .id(invitation.getId())
@@ -74,21 +140,63 @@ public class StaffInvitationServiceImpl implements StaffInvitationService {
 
     @Override
     public StaffInvitationResponse createInvitation(CreateStaffInvitationRequest request, String adminEmail) {
-        String email = request.getEmail().trim().toLowerCase();
+        if (request == null || request.getEmail() == null || request.getEmail().isBlank()) {
+            throw new BadRequestException("Invitation email is required.");
+        }
+        String email = request.getEmail().trim().toLowerCase(Locale.ROOT);
 
-        if (userRepository.existsByEmail(email)) {
-            User existing = userRepository.findByEmail(email).orElse(null);
-            if (existing != null && existing.getEffectiveVerificationStatus() == VerificationStatus.APPROVED) {
-                throw new RuntimeException("An approved staff or user account already exists with email: " + email);
+        Optional<User> existingOpt = userRepository.findByEmailIgnoreCase(email)
+                .or(() -> userRepository.findByEmail(email));
+        if (existingOpt.isPresent()) {
+            User existing = existingOpt.get();
+            VerificationStatus existingStatus = existing.getEffectiveVerificationStatus();
+            VerificationStatus rawStatus = existing.getVerificationStatus();
+            if (existingStatus == VerificationStatus.APPROVED) {
+                throw new BadRequestException("An approved staff or user account already exists with email: " + email);
+            }
+            if (existingStatus == VerificationStatus.PENDING_VERIFICATION) {
+                throw new BadRequestException("A staff registration is already submitted and pending verification for email: " + email);
+            }
+            if (rawStatus == VerificationStatus.REJECTED || existingStatus == VerificationStatus.REJECTED) {
+                throw new BadRequestException(
+                        "An application for email " + email + " was previously rejected. Re-inviting is blocked to preserve existing review records."
+                );
+            }
+            if (rawStatus == VerificationStatus.SUSPENDED || existingStatus == VerificationStatus.SUSPENDED) {
+                throw new BadRequestException(
+                        "A suspended staff account already exists with email: " + email + ". Manage account status in Staff Verification Center instead of sending a new invitation."
+                );
+            }
+            if (existingStatus == null && !existing.isEnabled()) {
+                throw new BadRequestException(
+                        "A deactivated staff account already exists with email: " + email + ". Reactivate the existing account instead of sending a new invitation."
+                );
+            }
+        }
+
+        if (doctorRepository.existsByEmailIgnoreCase(email)
+                || therapistRepository.existsByEmailIgnoreCase(email)
+                || receptionistRepository.existsByEmailIgnoreCase(email)) {
+            throw new BadRequestException("A staff profile already exists with email: " + email);
+        }
+
+        List<StaffInvitation> existingInvitations = staffInvitationRepository.findByEmailIgnoreCase(email);
+        if (existingInvitations != null) {
+            for (StaffInvitation existingInv : existingInvitations) {
+                StaffInvitation reconciled = reconcileAcceptedStatus(existingInv);
+                if (reconciled.getStatus() == InvitationStatus.ACCEPTED) {
+                    throw new BadRequestException("This candidate has already accepted an invitation for email: " + email);
+                }
             }
         }
 
         // Check if pending invitation already exists for this email
-        staffInvitationRepository.findByEmailAndStatus(email, InvitationStatus.PENDING)
-                .ifPresent(inv -> {
-                    inv.setStatus(InvitationStatus.REVOKED);
-                    staffInvitationRepository.save(inv);
-                });
+        Optional<StaffInvitation> previousPendingOpt =
+                staffInvitationRepository.findByEmailAndStatus(email, InvitationStatus.PENDING);
+        previousPendingOpt.ifPresent(inv -> {
+            inv.setStatus(InvitationStatus.REVOKED);
+            staffInvitationRepository.save(inv);
+        });
 
         StaffInvitation invitation = new StaffInvitation();
         invitation.setEmail(email);
@@ -105,6 +213,23 @@ public class StaffInvitationServiceImpl implements StaffInvitationService {
         invitation.setInvitedByEmail(adminEmail != null ? adminEmail : "admin@ayursutra.com");
 
         StaffInvitation saved = staffInvitationRepository.save(invitation);
+        String invitationLink = buildInvitationLink(saved.getInvitationToken());
+
+        try {
+            emailService.sendStaffInvitationEmail(
+                    saved.getEmail(),
+                    saved.getFullName(),
+                    saved.getRole(),
+                    invitationLink
+            );
+        } catch (RuntimeException ex) {
+            staffInvitationRepository.delete(saved);
+            previousPendingOpt.ifPresent(prev -> {
+                prev.setStatus(InvitationStatus.PENDING);
+                staffInvitationRepository.save(prev);
+            });
+            throw ex;
+        }
 
         auditService.log(
                 AuditAction.CREATE,
@@ -126,6 +251,8 @@ public class StaffInvitationServiceImpl implements StaffInvitationService {
         LocalDateTime now = LocalDateTime.now();
 
         for (StaffInvitation inv : invitations) {
+            inv = reconcileAcceptedStatus(inv);
+
             // Check expiry and update if needed
             if (inv.getStatus() == InvitationStatus.PENDING && inv.getExpiresAt() != null && inv.getExpiresAt().isBefore(now)) {
                 inv.setStatus(InvitationStatus.EXPIRED);
@@ -154,6 +281,8 @@ public class StaffInvitationServiceImpl implements StaffInvitationService {
         StaffInvitation invitation = staffInvitationRepository.findByInvitationToken(token.trim())
                 .orElseThrow(() -> new RuntimeException("Invalid or unrecognized invitation link."));
 
+        invitation = reconcileAcceptedStatus(invitation);
+
         if (invitation.getStatus() == InvitationStatus.REVOKED) {
             throw new RuntimeException("This invitation has been revoked by the clinic administration.");
         }
@@ -176,11 +305,41 @@ public class StaffInvitationServiceImpl implements StaffInvitationService {
         StaffInvitation invitation = staffInvitationRepository.findById(invitationId)
                 .orElseThrow(() -> new RuntimeException("Invitation not found with ID: " + invitationId));
 
+        invitation = reconcileAcceptedStatus(invitation);
+
+        if (isAcceptedOrRegistered(invitation)) {
+            throw new BadRequestException("Cannot resend an invitation that has already been accepted.");
+        }
+
+        if (invitation.getStatus() == InvitationStatus.REVOKED) {
+            throw new BadRequestException("Cannot resend a revoked invitation. Please send a new invitation instead.");
+        }
+
+        InvitationStatus previousStatus = invitation.getStatus();
+        LocalDateTime previousExpiresAt = invitation.getExpiresAt();
+        String previousToken = invitation.getInvitationToken();
+
         invitation.setExpiresAt(LocalDateTime.now().plusDays(7));
         invitation.setStatus(InvitationStatus.PENDING);
-        // refresh token if desired
+        // refresh token so previously issued token is invalidated
         invitation.setInvitationToken(generateSecureToken());
         StaffInvitation saved = staffInvitationRepository.save(invitation);
+        String invitationLink = buildInvitationLink(saved.getInvitationToken());
+
+        try {
+            emailService.sendStaffInvitationEmail(
+                    saved.getEmail(),
+                    saved.getFullName(),
+                    saved.getRole(),
+                    invitationLink
+            );
+        } catch (RuntimeException ex) {
+            saved.setStatus(previousStatus);
+            saved.setExpiresAt(previousExpiresAt);
+            saved.setInvitationToken(previousToken);
+            staffInvitationRepository.save(saved);
+            throw ex;
+        }
 
         auditService.log(
                 AuditAction.UPDATE,
@@ -198,6 +357,12 @@ public class StaffInvitationServiceImpl implements StaffInvitationService {
         StaffInvitation invitation = staffInvitationRepository.findById(invitationId)
                 .orElseThrow(() -> new RuntimeException("Invitation not found with ID: " + invitationId));
 
+        invitation = reconcileAcceptedStatus(invitation);
+
+        if (isAcceptedOrRegistered(invitation)) {
+            throw new BadRequestException("Cannot revoke an invitation that has already been accepted.");
+        }
+
         invitation.setStatus(InvitationStatus.REVOKED);
         StaffInvitation saved = staffInvitationRepository.save(invitation);
 
@@ -213,34 +378,54 @@ public class StaffInvitationServiceImpl implements StaffInvitationService {
     }
 
     @Override
+    @Transactional
     public String registerStaff(StaffRegistrationRequest request) {
         String rawToken = request.getToken();
         if (rawToken == null || rawToken.isBlank()) {
-            throw new RuntimeException("Invitation token is required.");
+            throw new BadRequestException("Invitation token is required.");
         }
 
         StaffInvitation invitation = staffInvitationRepository.findByInvitationToken(rawToken.trim())
-                .orElseThrow(() -> new RuntimeException("Invalid invitation token."));
+                .orElseThrow(() -> new BadRequestException("Invalid invitation token."));
+
+        invitation = reconcileAcceptedStatus(invitation);
 
         if (invitation.getStatus() != InvitationStatus.PENDING || invitation.isExpired()) {
-            throw new RuntimeException("This invitation is no longer valid or has expired.");
+            throw new BadRequestException("This invitation is no longer valid or has expired.");
         }
 
+        String invitationEmail = invitation.getEmail().trim().toLowerCase(Locale.ROOT);
         String email = (request.getEmail() != null && !request.getEmail().isBlank())
-                ? request.getEmail().trim().toLowerCase()
-                : invitation.getEmail().trim().toLowerCase();
+                ? request.getEmail().trim().toLowerCase(Locale.ROOT)
+                : invitationEmail;
 
-        if (!email.equalsIgnoreCase(invitation.getEmail().trim().toLowerCase())) {
-            throw new RuntimeException("Registration email does not match the invitation email (" + invitation.getEmail() + ").");
+        if (!email.equalsIgnoreCase(invitationEmail)) {
+            throw new BadRequestException("Registration email does not match the invitation email (" + invitation.getEmail() + ").");
         }
 
-        if (userRepository.existsByEmail(email)) {
-            throw new RuntimeException("An account already exists with email: " + email);
+        if (userRepository.existsByEmailIgnoreCase(email) || userRepository.existsByEmail(email)) {
+            throw new BadRequestException("An account already exists with email: " + email);
+        }
+
+        if (doctorRepository.existsByEmailIgnoreCase(email)
+                || therapistRepository.existsByEmailIgnoreCase(email)
+                || receptionistRepository.existsByEmailIgnoreCase(email)) {
+            throw new BadRequestException("A staff profile already exists with email: " + email);
         }
 
         // Role and clinic are strictly derived from the verified invitation - applicant cannot alter role!
         Role assignedRole = invitation.getRole();
         String clinicId = invitation.getClinicId() != null ? invitation.getClinicId() : "CLINIC-MAIN";
+
+        String licenseNumber = "REG-PENDING";
+        if (assignedRole == Role.DOCTOR) {
+            licenseNumber = request.getMedicalRegistrationNumber() != null && !request.getMedicalRegistrationNumber().isBlank()
+                    ? request.getMedicalRegistrationNumber().trim()
+                    : "REG-PENDING";
+            if (!"REG-PENDING".equalsIgnoreCase(licenseNumber) && doctorRepository.existsByLicenseNumber(licenseNumber)) {
+                throw new BadRequestException("A doctor with license number " + licenseNumber + " already exists.");
+            }
+        }
 
         // 1. Create User
         User user = new User();
@@ -255,8 +440,11 @@ public class StaffInvitationServiceImpl implements StaffInvitationService {
 
         User savedUser = userRepository.save(user);
 
-        // 2. Create Role Profile
+        // 2. Create Role Profile (with userId duplicate safeguard inside same transaction)
         if (assignedRole == Role.DOCTOR) {
+            if (doctorRepository.existsByUserId(savedUser.getId())) {
+                throw new BadRequestException("A doctor profile already exists for this user.");
+            }
             Doctor doctor = new Doctor();
             doctor.setUserId(savedUser.getId());
             doctor.setFullName(savedUser.getFullName());
@@ -264,7 +452,7 @@ public class StaffInvitationServiceImpl implements StaffInvitationService {
             doctor.setPhone(savedUser.getPhone());
             doctor.setQualification(request.getQualification() != null ? request.getQualification().trim() : "BAMS");
             doctor.setSpecialization(request.getSpecialization() != null ? request.getSpecialization().trim() : "Ayurveda & Panchakarma");
-            doctor.setLicenseNumber(request.getMedicalRegistrationNumber() != null ? request.getMedicalRegistrationNumber().trim() : "REG-PENDING");
+            doctor.setLicenseNumber(licenseNumber);
             doctor.setStateCouncil(request.getStateCouncil() != null ? request.getStateCouncil().trim() : "");
             doctor.setExperienceYears(request.getExperienceYears() != null ? request.getExperienceYears() : 0);
             doctor.setAddress(request.getAddress());
@@ -275,6 +463,9 @@ public class StaffInvitationServiceImpl implements StaffInvitationService {
             doctor.setAvailable(false);
             doctorRepository.save(doctor);
         } else if (assignedRole == Role.THERAPIST) {
+            if (therapistRepository.existsByUserId(savedUser.getId())) {
+                throw new BadRequestException("A therapist profile already exists for this user.");
+            }
             Therapist therapist = new Therapist();
             therapist.setUserId(savedUser.getId());
             therapist.setFullName(savedUser.getFullName());
@@ -293,6 +484,9 @@ public class StaffInvitationServiceImpl implements StaffInvitationService {
             therapist.setAvailable(false);
             therapistRepository.save(therapist);
         } else if (assignedRole == Role.RECEPTIONIST) {
+            if (receptionistRepository.existsByUserId(savedUser.getId())) {
+                throw new BadRequestException("A receptionist profile already exists for this user.");
+            }
             Receptionist receptionist = new Receptionist();
             receptionist.setUserId(savedUser.getId());
             receptionist.setFullName(savedUser.getFullName());

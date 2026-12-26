@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   CalendarDays,
+  Check,
   CheckCircle2,
   Clock3,
   HeartPulse,
   Loader2,
   MapPin,
-  RefreshCw,
   Search,
   UserRound,
   XCircle,
@@ -182,6 +182,10 @@ function TherapistSessionHistoryPage() {
 
   const [searchTerm, setSearchTerm] = useState("");
 
+  const [selectedStatus, setSelectedStatus] = useState<
+    "ALL" | "COMPLETED" | "CANCELLED" | "SKIPPED"
+  >("ALL");
+
   const [loading, setLoading] = useState(true);
 
   const [error, setError] = useState("");
@@ -278,13 +282,20 @@ function TherapistSessionHistoryPage() {
    */
 
   const filteredSessions = useMemo(() => {
+    const statusFiltered =
+      selectedStatus === "ALL"
+        ? historySessions
+        : historySessions.filter(
+            (session) => session.status === selectedStatus
+          );
+
     const query = searchTerm.trim().toLowerCase();
 
     if (!query) {
-      return historySessions;
+      return statusFiltered;
     }
 
-    return historySessions.filter((session) => {
+    return statusFiltered.filter((session) => {
       const patient = patientMap.get(session.patientId);
 
       return (
@@ -295,7 +306,7 @@ function TherapistSessionHistoryPage() {
         patient?.phone?.toLowerCase().includes(query)
       );
     });
-  }, [historySessions, patientMap, searchTerm]);
+  }, [historySessions, patientMap, searchTerm, selectedStatus]);
 
   /*
    * ============================================================
@@ -464,79 +475,65 @@ function TherapistSessionHistoryPage() {
   }, [loadData]);
 
   return (
-    <div className="min-h-full bg-[#F7F6F0] px-6 py-7 lg:px-9">
-      <div className="mx-auto max-w-[1400px]">
+    <div className="min-h-full bg-[#F7F6F0] px-5 py-7 sm:px-6 lg:px-9">
+      <div className="mx-auto max-w-[1400px] space-y-8">
 
         {/* =====================================================
             PAGE HEADER
             ===================================================== */}
 
-        <div className="mb-7 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-sm font-medium text-[#9A7337]">
-              Therapy Care
-            </p>
+        <section className="space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9A7337]">
+            Therapy Care
+          </p>
 
-            <h1 className="mt-1 text-3xl font-semibold tracking-tight text-[#173F31]">
-              Session History
-            </h1>
+          <h1 className="text-3xl font-bold tracking-tight text-[#173F31] sm:text-4xl">
+            Session History
+          </h1>
 
-            <p className="mt-2 text-sm text-[#72796F]">
-              Review your completed and past therapy sessions.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={loadData}
-            disabled={loading}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DDDCCF] bg-white px-4 py-2.5 text-sm font-medium text-[#294F3E] shadow-sm transition hover:bg-[#FAFAF6] disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            <RefreshCw
-              size={16}
-              className={loading ? "animate-spin" : ""}
-            />
-
-            {/* Refresh */}
-          </button>
-        </div>
+          <p className="max-w-2xl text-sm leading-relaxed text-[#72796F]">
+            Review your completed and past therapy sessions.
+          </p>
+        </section>
 
         {/* =====================================================
             HISTORY / THERAPIST CARD
             ===================================================== */}
 
-        <div className="mb-6 flex items-center gap-4 rounded-2xl border border-[#E2E1D7] bg-white px-5 py-4 shadow-sm">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EDF4EA] text-[#3E7055]">
-            <CalendarDays size={21} />
+        <section className="flex flex-col gap-4 rounded-2xl border border-[#D5E1CE] bg-[#EEF3EA] px-6 py-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#C8D8C1] bg-[#DFEAD9] text-[#3E7055]">
+              <CalendarDays size={21} />
+            </div>
+
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5D755A]">
+                History
+              </p>
+
+              <p className="mt-1 text-sm font-semibold text-[#173F31] sm:text-base">
+                Previous therapy sessions
+              </p>
+            </div>
           </div>
 
-          <div>
-            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#8A8E85]">
-              History
-            </p>
-
-            <p className="mt-0.5 text-sm font-semibold text-[#244A3A]">
-              Previous therapy sessions
-            </p>
-          </div>
-
-          <div className="ml-auto hidden text-right sm:block">
-            <p className="text-xs text-[#8A8E85]">
+          <div className="border-t border-[#DAE4D4] pt-3 sm:border-t-0 sm:pt-0 sm:text-right">
+            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#5D755A]">
               Therapist
             </p>
 
-            <p className="mt-0.5 text-sm font-semibold text-[#244A3A]">
+            <p className="mt-1 text-sm font-semibold text-[#173F31]">
               {therapistName}
             </p>
           </div>
-        </div>
+        </section>
 
         {/* =====================================================
             ERROR
             ===================================================== */}
 
         {error && (
-          <div className="mb-6 rounded-xl border border-[#E8CFCF] bg-[#FFF5F5] px-4 py-3 text-sm text-[#934848]">
+          <div className="rounded-2xl border border-[#E8CFCF] bg-[#FFF5F5] px-5 py-4 text-sm font-medium text-[#934848] shadow-xs">
             {error}
           </div>
         )}
@@ -545,115 +542,132 @@ function TherapistSessionHistoryPage() {
             SUMMARY
             ===================================================== */}
 
-        <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <section className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {[
+            {
+              key: "ALL" as const,
+              label: "Total History",
+              count: historySessions.length,
+              description: "Previous sessions",
+              icon: <CalendarDays size={20} />,
+              baseClasses:
+                "border-[#D5E1F0] bg-[#EAF1F8] hover:border-[#B6CBE4] hover:bg-[#E3ECF6] focus-visible:ring-[#365F91]",
+              activeClasses:
+                "border-[#365F91] bg-[#EAF1F8] ring-2 ring-[#365F91]/25 shadow-md",
+              accentText: "text-[#365F91]",
+              descText: "text-[#4E6D94]",
+              iconBox: "bg-[#D9E6F3] text-[#365F91]",
+              badgeBox: "bg-[#D9E6F3] text-[#365F91]",
+            },
+            {
+              key: "COMPLETED" as const,
+              label: "Completed",
+              count: completedCount,
+              description: "Successfully completed",
+              icon: <CheckCircle2 size={20} />,
+              baseClasses:
+                "border-[#CFE4D9] bg-[#EAF3EF] hover:border-[#AECFC0] hover:bg-[#E2EFE9] focus-visible:ring-[#34765E]",
+              activeClasses:
+                "border-[#34765E] bg-[#EAF3EF] ring-2 ring-[#34765E]/25 shadow-md",
+              accentText: "text-[#34765E]",
+              descText: "text-[#4A7565]",
+              iconBox: "bg-[#DCECE4] text-[#34765E]",
+              badgeBox: "bg-[#DCECE4] text-[#34765E]",
+            },
+            {
+              key: "CANCELLED" as const,
+              label: "Cancelled",
+              count: cancelledCount,
+              description: "Cancelled sessions",
+              icon: <XCircle size={20} />,
+              baseClasses:
+                "border-[#EBD8D8] bg-[#FAEEEE] hover:border-[#DBB8B8] hover:bg-[#F7E5E5] focus-visible:ring-[#9A5145]",
+              activeClasses:
+                "border-[#9A5145] bg-[#FAEEEE] ring-2 ring-[#9A5145]/25 shadow-md",
+              accentText: "text-[#9A5145]",
+              descText: "text-[#7F4A42]",
+              iconBox: "bg-[#F2DFDF] text-[#9A5145]",
+              badgeBox: "bg-[#F2DFDF] text-[#9A5145]",
+            },
+            {
+              key: "SKIPPED" as const,
+              label: "Skipped",
+              count: skippedCount,
+              description: "Skipped sessions",
+              icon: <Clock3 size={20} />,
+              baseClasses:
+                "border-[#DED6ED] bg-[#F0EDF7] hover:border-[#C3B5DF] hover:bg-[#EAE5F5] focus-visible:ring-[#76649A]",
+              activeClasses:
+                "border-[#76649A] bg-[#F0EDF7] ring-2 ring-[#76649A]/25 shadow-md",
+              accentText: "text-[#76649A]",
+              descText: "text-[#6E6089]",
+              iconBox: "bg-[#E4DDF1] text-[#76649A]",
+              badgeBox: "bg-[#E4DDF1] text-[#76649A]",
+            },
+          ].map((card) => {
+            const isSelected = selectedStatus === card.key;
+            return (
+              <button
+                key={card.key}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => setSelectedStatus(card.key)}
+                className={`flex h-full w-full cursor-pointer flex-col justify-between rounded-2xl border p-6 text-left shadow-sm transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
+                  isSelected ? card.activeClasses : card.baseClasses
+                }`}
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className={`text-sm font-semibold ${card.accentText}`}>
+                      {card.label}
+                    </p>
 
-          {/* TOTAL */}
+                    <p
+                      className={`mt-2.5 text-3xl font-bold tracking-tight ${card.accentText}`}
+                    >
+                      {card.count}
+                    </p>
+                  </div>
 
-          <div className="rounded-2xl border border-[#E2E1D7] bg-white p-5 shadow-sm">
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="text-sm text-[#777D74]">
-                  Total History
-                </p>
+                  <div
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${card.iconBox}`}
+                  >
+                    {card.icon}
+                  </div>
+                </div>
 
-                <p className="mt-2 text-3xl font-semibold text-[#173F31]">
-                  {historySessions.length}
-                </p>
+                <div className="mt-2 flex min-h-[22px] items-center justify-between gap-2">
+                  <p className={`text-xs ${card.descText}`}>
+                    {card.description}
+                  </p>
 
-                <p className="mt-1 text-xs text-[#92968E]">
-                  Previous sessions
-                </p>
-              </div>
-
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EDF4EA] text-[#3E7055]">
-                <CalendarDays size={20} />
-              </div>
-            </div>
-          </div>
-
-          {/* COMPLETED */}
-
-          <div className="rounded-2xl border border-[#E2E1D7] bg-white p-5 shadow-sm">
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="text-sm text-[#777D74]">
-                  Completed
-                </p>
-
-                <p className="mt-2 text-3xl font-semibold text-[#173F31]">
-                  {completedCount}
-                </p>
-
-                <p className="mt-1 text-xs text-[#92968E]">
-                  Successfully completed
-                </p>
-              </div>
-
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF5ED] text-[#2F7048]">
-                <CheckCircle2 size={20} />
-              </div>
-            </div>
-          </div>
-
-          {/* CANCELLED */}
-
-          <div className="rounded-2xl border border-[#E2E1D7] bg-white p-5 shadow-sm">
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="text-sm text-[#777D74]">
-                  Cancelled
-                </p>
-
-                <p className="mt-2 text-3xl font-semibold text-[#173F31]">
-                  {cancelledCount}
-                </p>
-
-                <p className="mt-1 text-xs text-[#92968E]">
-                  Cancelled sessions
-                </p>
-              </div>
-
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FAEEEE] text-[#9A4545]">
-                <XCircle size={20} />
-              </div>
-            </div>
-          </div>
-
-          {/* SKIPPED */}
-
-          <div className="rounded-2xl border border-[#E2E1D7] bg-white p-5 shadow-sm">
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="text-sm text-[#777D74]">
-                  Skipped
-                </p>
-
-                <p className="mt-2 text-3xl font-semibold text-[#173F31]">
-                  {skippedCount}
-                </p>
-
-                <p className="mt-1 text-xs text-[#92968E]">
-                  Skipped sessions
-                </p>
-              </div>
-
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F3F1F1] text-[#6F6B6B]">
-                <Clock3 size={20} />
-              </div>
-            </div>
-          </div>
-
-        </div>
+                  {isSelected && (
+                    <span
+                      className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${card.badgeBox}`}
+                    >
+                      <Check size={11} />
+                      Selected
+                    </span>
+                  )}
+                </div>
+              </button>
+            );
+          })}
+        </section>
 
         {/* =====================================================
             SEARCH
             ===================================================== */}
 
-        <div className="mb-7 rounded-2xl border border-[#E2E1D7] bg-white p-4 shadow-sm">
+        <section className="rounded-2xl border border-[#DCE0D5] bg-white p-5 shadow-sm sm:p-6">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#5F6D5A]">
+            Find a session
+          </p>
+
           <div className="relative">
             <Search
-              size={19}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8B9189]"
+              size={18}
+              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#6F826C]"
             />
 
             <input
@@ -663,56 +677,71 @@ function TherapistSessionHistoryPage() {
                 setSearchTerm(event.target.value)
               }
               placeholder="Search by patient, therapy, email, phone or status..."
-              className="w-full rounded-xl border border-[#DDDCCF] bg-[#FCFCF9] py-3 pl-11 pr-4 text-sm text-[#294F3E] outline-none transition placeholder:text-[#A0A59E] focus:border-[#B8CDBB] focus:ring-2 focus:ring-[#E5EEE6]"
+              className="h-[50px] w-full rounded-xl border border-[#DDDCCF] bg-[#FCFCF9] pl-12 pr-4 text-sm text-[#294F3E] outline-none transition placeholder:text-[#A0A59E] focus:border-[#9BB89F] focus:bg-white focus:ring-2 focus:ring-[#E5EEE6]"
             />
           </div>
-        </div>
+        </section>
 
         {/* =====================================================
             SESSION HISTORY
             ===================================================== */}
 
-        <section>
+        <section className="pt-2">
 
-          <div className="mb-4">
-            <h2 className="text-lg font-semibold text-[#173F31]">
-              Previous Sessions
-            </h2>
+          <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-xl font-semibold tracking-tight text-[#173F31]">
+                Previous Sessions
+              </h2>
 
-            <p className="mt-1 text-sm text-[#777D74]">
-              Completed, cancelled and skipped therapy sessions.
-            </p>
+              <p className="mt-1.5 text-sm text-[#777D74]">
+                Completed, cancelled and skipped therapy sessions.
+              </p>
+            </div>
+
+            {!loading && (
+              <span className="inline-flex w-fit items-center rounded-full border border-[#DCE2D4] bg-white px-3.5 py-1 text-xs font-medium text-[#556455] shadow-xs">
+                {filteredSessions.length}{" "}
+                {filteredSessions.length === 1 ? "session" : "sessions"}
+              </span>
+            )}
           </div>
 
           {loading ? (
-            <div className="flex min-h-[300px] items-center justify-center rounded-2xl border border-[#E2E1D7] bg-white shadow-sm">
-              <div className="flex items-center gap-3 text-sm text-[#6F776F]">
+            <div className="flex min-h-[300px] items-center justify-center rounded-2xl border border-[#DCE0D5] bg-white shadow-sm">
+              <div className="flex items-center gap-3 text-sm font-medium text-[#6F776F]">
                 <Loader2
                   size={20}
-                  className="animate-spin"
+                  className="animate-spin text-[#3E7055]"
                 />
 
                 Loading session history...
               </div>
             </div>
           ) : filteredSessions.length === 0 ? (
-            <div className="rounded-2xl border border-[#E2E1D7] bg-white px-6 py-16 text-center shadow-sm">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EDF4EA] text-[#47745A]">
+            <div className="rounded-2xl border border-[#DCE0D5] bg-white px-6 py-16 text-center shadow-sm">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#DCE7D7] bg-[#EDF4EA] text-[#47745A]">
                 <CalendarDays size={24} />
               </div>
 
               <h3 className="mt-5 text-lg font-semibold text-[#244A3A]">
-                No session history found
+                {selectedStatus !== "ALL"
+                  ? `No ${formatStatus(selectedStatus).toLowerCase()} sessions found`
+                  : "No session history found"}
               </h3>
 
-              <p className="mx-auto mt-2 max-w-md text-sm text-[#7B8179]">
-                {searchTerm
+              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#7B8179]">
+                {selectedStatus !== "ALL" && searchTerm.trim()
+                  ? `No ${formatStatus(selectedStatus).toLowerCase()} sessions match your current filter and search.`
+                  : selectedStatus !== "ALL"
+                  ? `No ${formatStatus(selectedStatus).toLowerCase()} sessions found.`
+                  : searchTerm.trim()
                   ? "No previous sessions match your search."
                   : "You don't have any previous therapy sessions yet."}
               </p>
             </div>
           ) : (
-            <div className="space-y-4">
+            <div className="space-y-5">
 
               {filteredSessions.map((session) => {
                 const patient = patientMap.get(
@@ -726,7 +755,7 @@ function TherapistSessionHistoryPage() {
                 return (
                   <div
                     key={session.id}
-                    className="rounded-2xl border border-[#E2E1D7] bg-white p-5 shadow-sm transition hover:shadow-md"
+                    className="rounded-2xl border border-[#DCE0D5] bg-white p-6 shadow-sm transition duration-200 hover:border-[#C9D2C4] hover:shadow-md md:p-7"
                   >
 
                     {/* =================================================
@@ -737,7 +766,7 @@ function TherapistSessionHistoryPage() {
 
                       <div className="flex min-w-0 items-start gap-4">
 
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EDF4EA] text-[#3E7055]">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#DCE7D7] bg-[#EDF4EA] text-[#3E7055]">
                           <HeartPulse size={21} />
                         </div>
 
@@ -757,11 +786,11 @@ function TherapistSessionHistoryPage() {
 
                       {/* STATUS */}
 
-                      <div className="flex flex-col items-start gap-2 xl:items-end">
+                      <div className="flex flex-col items-start gap-1.5 xl:items-end">
 
-                        <label className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#8A8E85]">
+                        <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#8A8E85]">
                           Status
-                        </label>
+                        </span>
 
                         <div
                           className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium ${getStatusClasses(
@@ -781,24 +810,24 @@ function TherapistSessionHistoryPage() {
                         DETAILS
                         ================================================= */}
 
-                    <div className="mt-5 grid grid-cols-1 gap-3 border-t border-[#ECEBE4] pt-5 md:grid-cols-2 xl:grid-cols-4">
+                    <div className="mt-6 grid grid-cols-1 gap-4 border-t border-[#ECEBE4] pt-5 md:grid-cols-2 xl:grid-cols-4">
 
                       {/* DATE */}
 
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-start gap-3">
 
                         <CalendarDays
                           size={17}
-                          className="shrink-0 text-[#96743D]"
+                          className="mt-0.5 shrink-0 text-[#96743D]"
                         />
 
-                        <div>
+                        <div className="min-w-0">
 
-                          <p className="text-xs text-[#8B9088]">
+                          <p className="text-xs font-medium text-[#8B9088]">
                             Date
                           </p>
 
-                          <p className="mt-0.5 text-sm font-medium text-[#294F3E]">
+                          <p className="mt-1 text-sm font-semibold text-[#244A3A]">
                             {formatDate(
                               session.sessionDate
                             )}
@@ -810,20 +839,20 @@ function TherapistSessionHistoryPage() {
 
                       {/* TIME */}
 
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-start gap-3">
 
                         <Clock3
                           size={17}
-                          className="shrink-0 text-[#96743D]"
+                          className="mt-0.5 shrink-0 text-[#96743D]"
                         />
 
-                        <div>
+                        <div className="min-w-0">
 
-                          <p className="text-xs text-[#8B9088]">
+                          <p className="text-xs font-medium text-[#8B9088]">
                             Time
                           </p>
 
-                          <p className="mt-0.5 text-sm font-medium text-[#294F3E]">
+                          <p className="mt-1 text-sm font-semibold text-[#244A3A]">
                             {formatTime(
                               session.startTime
                             )}{" "}
@@ -840,20 +869,20 @@ function TherapistSessionHistoryPage() {
 
                       {/* PATIENT */}
 
-                      <div className="flex items-center gap-3">
+                      <div className="flex min-w-0 items-start gap-3">
 
                         <UserRound
                           size={17}
-                          className="shrink-0 text-[#96743D]"
+                          className="mt-0.5 shrink-0 text-[#96743D]"
                         />
 
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1">
 
-                          <p className="text-xs text-[#8B9088]">
+                          <p className="text-xs font-medium text-[#8B9088]">
                             Patient
                           </p>
 
-                          <p className="mt-0.5 truncate text-sm font-medium text-[#294F3E]">
+                          <p className="mt-1 break-words text-sm font-semibold text-[#244A3A]">
                             {patient?.fullName ||
                               "Patient"}
                           </p>
@@ -864,20 +893,20 @@ function TherapistSessionHistoryPage() {
 
                       {/* ROOM */}
 
-                      <div className="flex items-center gap-3">
+                      <div className="flex min-w-0 items-start gap-3">
 
                         <MapPin
                           size={17}
-                          className="shrink-0 text-[#96743D]"
+                          className="mt-0.5 shrink-0 text-[#96743D]"
                         />
 
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1">
 
-                          <p className="text-xs text-[#8B9088]">
+                          <p className="text-xs font-medium text-[#8B9088]">
                             Room
                           </p>
 
-                          <p className="mt-0.5 truncate text-sm font-medium text-[#294F3E]">
+                          <p className="mt-1 break-words text-sm font-semibold text-[#244A3A]">
                             {session.roomId
                               ? room?.roomNumber ||
                                 "Room not found"
@@ -894,41 +923,37 @@ function TherapistSessionHistoryPage() {
                         FOOTER
                         ================================================= */}
 
-                    <div className="mt-5 flex flex-col gap-2 border-t border-[#ECEBE4] pt-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="mt-5 flex flex-col gap-3 border-t border-[#ECEBE4] pt-4">
 
-                      <p className="text-xs text-[#858B83]">
-
-                        Planned duration:{" "}
-
-                        <span className="font-medium text-[#5C655D]">
-                          {
-                            session.plannedDurationMinutes
-                          }{" "}
-                          minutes
-                        </span>
-
-                      </p>
-
-                      {session.actualDurationMinutes !==
-                        null && (
-                        <p className="text-xs text-[#858B83]">
-
-                          Actual duration:{" "}
-
-                          <span className="font-medium text-[#5C655D]">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#E3E8DB] bg-[#F4F6F0] px-3 py-1.5 text-xs text-[#647065]">
+                          Planned duration:
+                          <span className="font-semibold text-[#244A3A]">
                             {
-                              session.actualDurationMinutes
+                              session.plannedDurationMinutes
                             }{" "}
                             minutes
                           </span>
+                        </span>
 
-                        </p>
-                      )}
+                        {session.actualDurationMinutes !==
+                          null && (
+                          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DCE5D5] bg-[#EFF4EC] px-3 py-1.5 text-xs text-[#4D634E]">
+                            Actual duration:
+                            <span className="font-semibold text-[#244A3A]">
+                              {
+                                session.actualDurationMinutes
+                              }{" "}
+                              minutes
+                            </span>
+                          </span>
+                        )}
+                      </div>
 
                       {session.notes && (
-                        <p className="max-w-xl text-right text-xs text-[#858B83]">
+                        <div className="rounded-xl border border-[#EAE8DF] bg-[#FAF9F5] px-4 py-3.5 text-sm leading-relaxed text-[#4E463D]">
                           {session.notes}
-                        </p>
+                        </div>
                       )}
 
                     </div>

@@ -30,6 +30,7 @@ public class TherapistController {
     // =========================
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ApiResponse<TherapistResponse> createTherapist(
             @Valid @RequestBody TherapistRequest request) {
 
@@ -61,6 +62,7 @@ public class TherapistController {
     // =========================
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR','RECEPTIONIST','THERAPIST')")
     public ApiResponse<List<TherapistResponse>>
     getAllTherapists() {
 
@@ -114,6 +116,7 @@ public class TherapistController {
     // =========================
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','DOCTOR','RECEPTIONIST','THERAPIST','PATIENT')")
     public ApiResponse<TherapistResponse> getTherapistById(
             @PathVariable String id) {
 
@@ -130,7 +133,7 @@ public class TherapistController {
     // =========================
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR', 'THERAPIST')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'THERAPIST')")
     public ApiResponse<TherapistResponse> updateTherapist(
             @PathVariable String id,
             @Valid @RequestBody TherapistRequest request) {
@@ -166,6 +169,7 @@ public class TherapistController {
     // =========================
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ApiResponse<String> deleteTherapist(
             @PathVariable String id) {
 

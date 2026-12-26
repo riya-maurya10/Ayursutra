@@ -120,7 +120,7 @@ public class AppointmentModuleTest {
                     return a;
                 });
 
-        LocalDate targetDate = LocalDate.now().plusDays(2);
+        LocalDate targetDate = nextWorkingDay(2);
         BookAppointmentRequest request = BookAppointmentRequest.builder()
                 .doctorId(DOCTOR_ID)
                 .appointmentType(AppointmentType.INITIAL_CONSULTATION)
@@ -154,7 +154,7 @@ public class AppointmentModuleTest {
         when(doctorRepository.findById(DOCTOR_ID)).thenReturn(Optional.of(doc));
         when(clinicSettingsRepository.findByClinicId(any())).thenReturn(Optional.empty());
 
-        LocalDate targetDate = LocalDate.now().plusDays(2);
+        LocalDate targetDate = nextWorkingDay(2);
 
         Appointment conflict = new Appointment();
         conflict.setId("EXISTING-1");
@@ -214,7 +214,7 @@ public class AppointmentModuleTest {
         when(doctorRepository.findById(DOCTOR_ID)).thenReturn(Optional.of(doc));
         when(clinicSettingsRepository.findByClinicId(any())).thenReturn(Optional.empty());
 
-        LocalDate futureDate = LocalDate.now().plusDays(3);
+        LocalDate futureDate = nextWorkingDay(3);
 
         Appointment booked = new Appointment();
         booked.setStartTime(LocalTime.of(11, 0));
@@ -285,5 +285,12 @@ public class AppointmentModuleTest {
         assertTrue(response.getArrivalRecorded());
         assertNotNull(response.getArrivalTime());
         verify(appointmentRepository, times(1)).save(appt);
+    }
+
+    private LocalDate nextWorkingDay(int minDaysAhead) {
+        LocalDate candidate = LocalDate.now().plusDays(minDaysAhead);
+        return candidate.getDayOfWeek() == java.time.DayOfWeek.SUNDAY
+                ? candidate.plusDays(1)
+                : candidate;
     }
 }

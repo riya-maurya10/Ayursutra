@@ -3,7 +3,6 @@ import {
   Calendar as CalendarIcon,
   List as ListIcon,
   Plus,
-  RefreshCw,
   Clock,
   CheckCircle2,
   UserCheck,
@@ -84,22 +83,11 @@ export default function ReceptionistAppointmentsPage() {
             Patient Appointments & Check-ins
           </h1>
           <p className="text-xs text-[#6F7D6D] mt-1">
-            Book patient consultations, verify daily practitioner schedules, and record patient arrivals.
+            Manage patient appointments, doctor schedules, and daily check-ins.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={fetchData}
-            disabled={loading}
-            className="flex items-center gap-1.5 rounded-2xl border border-[#D5DDD2] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#173D2D] hover:bg-[#F3F6F1] transition shadow-xs"
-            title="Refresh schedule"
-          >
-            <RefreshCw size={14} className={loading ? "animate-spin" : ""} />
-            <span>Refresh</span>
-          </button>
-
           <button
             type="button"
             onClick={() => {

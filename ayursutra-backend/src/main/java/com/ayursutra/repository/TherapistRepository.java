@@ -11,11 +11,17 @@ public interface TherapistRepository
 
     Optional<Therapist> findByEmail(String email);
 
+    Optional<Therapist> findByEmailIgnoreCase(String email);
+
     Optional<Therapist> findByUserId(String userId);
+
+    boolean existsByUserId(String userId);
 
     List<Therapist> findByClinicId(String clinicId);
 
     boolean existsByEmail(String email);
+
+    boolean existsByEmailIgnoreCase(String email);
 
     List<Therapist> findBySpecializationAndAvailableTrue(
             String specialization

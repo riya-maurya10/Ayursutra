@@ -27,4 +27,8 @@ public class SchedulingRequest {
     private String roomId;
 
     private String notes;
+
+    private Integer dayNumber;
+
+    private Integer sequenceOrder;
 }
