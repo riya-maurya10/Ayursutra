@@ -27,6 +27,7 @@ import {
 } from "../../services/therapyPlan/therapyPlanService";
 import type { PrescribedMedicineItem } from "../../types/emr";
 import BodyMapSelector from "../../components/common/BodyMapSelector";
+import { DoctorPageHeading } from "../../components/doctor/DoctorPageHeading";
 
 type FrequencyMode = "SINGLE_DAY" | "EVERY_DAY" | "ALTERNATE_DAYS" | "CUSTOM_SESSIONS";
 
@@ -667,16 +668,11 @@ function DoctorTherapyPlanPage() {
           HEADER
           ================================================= */}
 
-      <div className="mb-6">
-        <h1 className="mt-2 text-3xl font-semibold text-[#173F32]">
-          {editPlanId ? "Edit Therapy Plan & Body Mapping" : "Create Therapy Plan"}
-        </h1>
-
-        <p className="mt-2 text-[#665849]">
-          Create a personalized Panchakarma
-          therapy schedule for your patient.
-        </p>
-      </div>
+      <DoctorPageHeading
+        className="mb-6 mt-2"
+        title={editPlanId ? "Edit Therapy Plan & Body Mapping" : "Create Therapy Plan"}
+        subtitle="Create a personalized Panchakarma therapy schedule for your patient."
+      />
 
       {/* =================================================
           PATIENT SUMMARY

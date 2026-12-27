@@ -35,8 +35,7 @@ import AdminReportsPage from "./pages/admin/AdminReportsPage";
 import AdminAuditHistoryPage from "./pages/admin/AdminAuditHistoryPage";
 import AdminStaffVerificationPage from "./pages/admin/AdminStaffVerificationPage";
 import AdminAppointmentsPage from "./pages/admin/AdminAppointmentsPage";
-import AdminInventoryPage from "./pages/admin/AdminInventoryPage";
-import AdminBillingPage from "./pages/admin/AdminBillingPage";
+import AdminFinancialOverviewPage from "./pages/admin/AdminFinancialOverviewPage";
 import AdminProfilePage from "./pages/admin/AdminProfilePage";
 import AdminSettingsPage from "./pages/admin/AdminSettingsPage";
 
@@ -85,6 +84,8 @@ import ReceptionistTherapiesPage from "./pages/receptionist/ReceptionistTherapie
 import ReceptionistRoomsPage from "./pages/receptionist/ReceptionistRoomsPage";
 import ReceptionistTherapySessionsPage from "./pages/receptionist/ReceptionistTherapySessionsPage";
 import ReceptionistEquipmentPage from "./pages/receptionist/ReceptionistEquipmentPage";
+import ReceptionistInventoryPage from "./pages/receptionist/ReceptionistInventoryPage";
+import ReceptionistBillingPage from "./pages/receptionist/ReceptionistBillingPage";
 import ReceptionistProfilePage from "./pages/receptionist/ReceptionistProfilePage";
 import ReceptionistSettingsPage from "./pages/receptionist/ReceptionistSettingsPage";
 
@@ -236,12 +237,8 @@ function App() {
           element={<AdminTherapiesPage />}
         />
         <Route
-          path="/admin/inventory"
-          element={<AdminInventoryPage />}
-        />
-        <Route
-          path="/admin/billing"
-          element={<AdminBillingPage />}
+          path="/admin/financial-overview"
+          element={<AdminFinancialOverviewPage />}
         />
         <Route
           path="/admin/profile"
@@ -432,6 +429,16 @@ function App() {
           <Route
             path="sessions"
             element={<ReceptionistTherapySessionsPage />}
+          />
+
+          <Route
+            path="inventory"
+            element={<ReceptionistInventoryPage />}
+          />
+
+          <Route
+            path="billing"
+            element={<ReceptionistBillingPage />}
           />
         </Route>
 

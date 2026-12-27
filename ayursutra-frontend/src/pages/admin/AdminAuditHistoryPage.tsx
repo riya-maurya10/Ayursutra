@@ -113,34 +113,34 @@ const formatAction = (value?: string) => {
 const getActionClasses = (action?: string) => {
   switch (normalize(action)) {
     case "CREATE":
-      return "bg-[#EAF3EC] text-[#315C46]";
+      return "border border-[#CFE4D9] bg-[#EAF3EF] text-[#34765E]";
 
     case "UPDATE":
-      return "bg-[#EEF2E8] text-[#63744D]";
+      return "border border-[#D4E2D6] bg-[#EAF0E3] text-[#1F3D2E]";
 
     case "DELETE":
-      return "bg-[#F9ECE9] text-[#A45B4E]";
+      return "border border-[#EBD8D8] bg-[#FAEEEE] text-[#9A5145]";
 
     case "ACTIVATE":
-      return "bg-[#E8F3EA] text-[#315C46]";
+      return "border border-[#CFE4D9] bg-[#EAF3EF] text-[#34765E]";
 
     case "DEACTIVATE":
-      return "bg-[#F4ECE8] text-[#9A6254]";
+      return "border border-[#EEDCCB] bg-[#FBF1E8] text-[#A46A4C]";
 
     case "STATUS_CHANGE":
-      return "bg-[#EEF2E8] text-[#63744D]";
+      return "border border-[#DED6ED] bg-[#F0EDF7] text-[#76649A]";
 
     case "LOGIN":
-      return "bg-[#EDF3F1] text-[#46685A]";
+      return "border border-[#D5E1F0] bg-[#EEF3FA] text-[#365F91]";
 
     case "LOGOUT":
-      return "bg-[#F2EFE8] text-[#766F62]";
+      return "border border-[#E9DCC8] bg-[#F5EFE5] text-[#936B43]";
 
     case "READ":
-      return "bg-[#EEF1F3] text-[#65747C]";
+      return "border border-[#D4E2D6] bg-[#F4F7F4] text-[#4C5C4E]";
 
     default:
-      return "bg-[#F2EFE8] text-[#766F62]";
+      return "border border-[#E9DCC8] bg-[#F5EFE5] text-[#7B6448]";
   }
 };
 
@@ -458,23 +458,23 @@ export default function AdminAuditHistoryPage() {
 
             {/* Header */}
             <div className="mb-7">
-              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7C8B82]">
-                Governance & Traceability
-              </p>
-
-              <div className="flex flex-col gap-2 lg:flex-row lg:items-end lg:justify-between">
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                 <div>
-                  <h1 className="text-3xl font-semibold tracking-tight text-[#26362E]">
+                  <p className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#A46A4C]">
+                    Governance & Traceability
+                  </p>
+
+                  <h1 className="font-serif text-[30px] leading-tight font-semibold tracking-[-0.02em] text-[#1F3D2E] md:text-[32px]">
                     Audit & History
                   </h1>
 
-                  <p className="mt-2 text-sm text-[#718078]">
+                  <p className="mt-2 text-sm font-normal leading-relaxed text-[#6B7468]">
                     Track important activities and changes across the clinic
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2 text-xs text-[#7D8983]">
-                  <FileClock size={16} />
+                <div className="inline-flex w-fit items-center gap-2 rounded-xl border border-[#C8DCCB] bg-[#EAF0E3] px-4 py-2.5 text-sm font-medium text-[#1F3D2E] shadow-xs">
+                  <FileClock size={17} className="text-[#34765E]" />
 
                   <span>
                     {filteredLogs.length} record
@@ -487,14 +487,14 @@ export default function AdminAuditHistoryPage() {
             </div>
 
             {/* Filters */}
-            <section className="mb-6 rounded-2xl border border-[#E5E1D7] bg-white p-4 shadow-[0_5px_20px_rgba(48,64,55,0.035)]">
+            <section className="mb-6 rounded-2xl border border-[#E7E1D5] bg-[#FAF8F2] p-4 shadow-xs">
               <div className="flex flex-col gap-3 xl:flex-row">
 
                 {/* Search */}
                 <div className="relative min-w-0 flex-1">
                   <Search
                     size={17}
-                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#87928C]"
+                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6B8771]"
                   />
 
                   <input
@@ -504,7 +504,7 @@ export default function AdminAuditHistoryPage() {
                       setSearch(e.target.value)
                     }
                     placeholder="Search user, email, action, module, entity or description..."
-                    className="h-11 w-full rounded-xl border border-[#E3E0D6] bg-[#FCFBF8] pl-10 pr-4 text-sm text-[#3E4C45] outline-none transition placeholder:text-[#A0A8A3] focus:border-[#315C46] focus:bg-white"
+                    className="h-11 w-full rounded-xl border border-[#D4E2D6] bg-white pl-10 pr-4 text-sm text-[#1F3D2E] shadow-2xs outline-none transition placeholder:text-[#8A948C] hover:border-[#B8CEBC] focus:border-[#1F3D2E] focus:ring-2 focus:ring-[#8EAF95]/25"
                   />
                 </div>
 
@@ -512,7 +512,7 @@ export default function AdminAuditHistoryPage() {
                 <div className="relative">
                   <Activity
                     size={16}
-                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#87928C]"
+                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#6B8771]"
                   />
 
                   <select
@@ -522,7 +522,7 @@ export default function AdminAuditHistoryPage() {
                         e.target.value as ActionFilter,
                       )
                     }
-                    className="h-11 w-full appearance-none rounded-xl border border-[#E3E0D6] bg-[#FCFBF8] pl-9 pr-9 text-sm font-medium text-[#46544D] outline-none focus:border-[#315C46] xl:w-[170px]"
+                    className="h-11 w-full appearance-none rounded-xl border border-[#D4E2D6] bg-[#F7FAF4] pl-9 pr-9 text-sm font-medium text-[#1F3D2E] outline-none transition hover:border-[#B8CEBC] focus:border-[#1F3D2E] focus:bg-white focus:ring-2 focus:ring-[#8EAF95]/25 cursor-pointer xl:w-[170px]"
                   >
                     <option value="ALL">
                       All Actions
@@ -567,7 +567,7 @@ export default function AdminAuditHistoryPage() {
 
                   <ChevronDown
                     size={15}
-                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#87928C]"
+                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#6B8771]"
                   />
                 </div>
 
@@ -575,7 +575,7 @@ export default function AdminAuditHistoryPage() {
                 <div className="relative">
                   <Filter
                     size={16}
-                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#87928C]"
+                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#6B8771]"
                   />
 
                   <select
@@ -585,7 +585,7 @@ export default function AdminAuditHistoryPage() {
                         e.target.value,
                       )
                     }
-                    className="h-11 w-full appearance-none rounded-xl border border-[#E3E0D6] bg-[#FCFBF8] pl-9 pr-9 text-sm font-medium text-[#46544D] outline-none focus:border-[#315C46] xl:w-[180px]"
+                    className="h-11 w-full appearance-none rounded-xl border border-[#D4E2D6] bg-[#F7FAF4] pl-9 pr-9 text-sm font-medium text-[#1F3D2E] outline-none transition hover:border-[#B8CEBC] focus:border-[#1F3D2E] focus:bg-white focus:ring-2 focus:ring-[#8EAF95]/25 cursor-pointer xl:w-[180px]"
                   >
                     <option value="ALL">
                       All Modules
@@ -607,7 +607,7 @@ export default function AdminAuditHistoryPage() {
 
                   <ChevronDown
                     size={15}
-                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#87928C]"
+                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#6B8771]"
                   />
                 </div>
 
@@ -615,7 +615,7 @@ export default function AdminAuditHistoryPage() {
                 <div className="relative">
                   <CalendarDays
                     size={16}
-                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#87928C]"
+                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#6B8771]"
                   />
 
                   <input
@@ -626,7 +626,7 @@ export default function AdminAuditHistoryPage() {
                         e.target.value,
                       )
                     }
-                    className="h-11 w-full rounded-xl border border-[#E3E0D6] bg-[#FCFBF8] pl-9 pr-3 text-sm font-medium text-[#46544D] outline-none focus:border-[#315C46] xl:w-[165px]"
+                    className="h-11 w-full rounded-xl border border-[#D4E2D6] bg-[#F7FAF4] pl-9 pr-3 text-sm font-medium text-[#1F3D2E] outline-none transition hover:border-[#B8CEBC] focus:border-[#1F3D2E] focus:bg-white focus:ring-2 focus:ring-[#8EAF95]/25 cursor-pointer xl:w-[165px]"
                   />
                 </div>
 
@@ -635,7 +635,7 @@ export default function AdminAuditHistoryPage() {
                   <button
                     type="button"
                     onClick={clearFilters}
-                    className="flex h-11 items-center justify-center gap-2 rounded-xl border border-[#E3E0D6] bg-white px-4 text-sm font-medium text-[#69766F] transition hover:border-[#315C46] hover:text-[#315C46]"
+                    className="flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#EBD8D8] bg-[#FAEEEE] px-3.5 text-sm font-medium text-[#9A5145] transition hover:border-[#D9B1B1] hover:bg-[#F3DFDF] cursor-pointer"
                   >
                     <X size={15} />
                     Clear
@@ -646,45 +646,55 @@ export default function AdminAuditHistoryPage() {
 
             {/* Content */}
             {loading ? (
-              <div className="flex min-h-[500px] items-center justify-center rounded-2xl border border-[#E5E1D7] bg-white">
-                <div className="flex flex-col items-center gap-3 text-[#718078]">
-                  <Loader2
-                    size={28}
-                    className="animate-spin text-[#315C46]"
-                  />
+              <div className="flex min-h-[440px] items-center justify-center rounded-2xl border border-[#E7E1D5] bg-[#FCFBF8] shadow-xs">
+                <div className="flex flex-col items-center gap-3 text-center">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#D4E2D6] bg-[#EAF0E3]">
+                    <Loader2
+                      size={24}
+                      className="animate-spin text-[#1F3D2E]"
+                    />
+                  </div>
 
-                  <p className="text-sm">
+                  <p className="text-sm font-medium text-[#1F3D2E]">
                     Loading audit history...
+                  </p>
+
+                  <p className="text-xs text-[#6B7468]">
+                    Retrieving clinic activity logs and user details.
                   </p>
                 </div>
               </div>
             ) : error ? (
-              <div className="rounded-2xl border border-[#E8D4D0] bg-white p-10 text-center">
-                <p className="text-sm font-medium text-[#A45B4E]">
+              <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#EBD8D8] bg-[#FAEEEE] p-10 text-center shadow-xs">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F3DFDF] text-[#9A5145]">
+                  <Activity size={20} />
+                </div>
+
+                <p className="text-sm font-medium text-[#9A5145]">
                   {error}
                 </p>
               </div>
             ) : filteredLogs.length === 0 ? (
-              <div className="rounded-2xl border border-[#E5E1D7] bg-white px-6 py-16 text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF4EE] text-[#315C46]">
+              <div className="rounded-2xl border border-dashed border-[#C8DCCB] bg-[#FCFBF8] px-6 py-16 text-center shadow-xs">
+                <div className="mx-auto flex h-13 w-13 items-center justify-center rounded-2xl border border-[#D4E2D6] bg-[#EAF0E3] text-[#1F3D2E]">
                   <FileClock size={22} />
                 </div>
 
-                <h2 className="mt-4 text-base font-semibold text-[#34443C]">
+                <h2 className="mt-4 font-serif text-xl font-semibold text-[#1F3D2E]">
                   No audit records found
                 </h2>
 
-                <p className="mx-auto mt-1 max-w-md text-sm text-[#849089]">
+                <p className="mx-auto mt-1.5 max-w-md text-sm text-[#6B7468]">
                   {hasFilters
                     ? "Try changing or clearing the filters."
                     : "No audit activity has been recorded yet."}
                 </p>
               </div>
             ) : (
-              <section className="overflow-hidden rounded-2xl border border-[#E5E1D7] bg-white shadow-[0_5px_20px_rgba(48,64,55,0.035)]">
+              <section className="overflow-hidden rounded-2xl border border-[#E7E1D5] bg-white shadow-xs">
 
                 {/* Desktop header */}
-                <div className="hidden grid-cols-[1.25fr_1fr_1fr_1.7fr_180px] gap-5 border-b border-[#ECE9E1] bg-[#FBFAF7] px-6 py-4 lg:grid">
+                <div className="hidden grid-cols-[1.25fr_1fr_1fr_1.7fr_195px] gap-5 border-b border-[#E7E1D5] bg-[#EAF0E3]/65 px-6 py-3.5 lg:grid">
                   <HeaderCell>
                     USER
                   </HeaderCell>
@@ -736,32 +746,32 @@ export default function AdminAuditHistoryPage() {
                               log,
                             )
                           }
-                          className="group block w-full border-b border-[#F0EEE8] px-5 py-5 text-left transition last:border-0 hover:bg-[#FCFBF8] lg:px-6"
+                          className="group block w-full border-b border-[#EFEBE0] px-4 py-4 text-left transition-colors last:border-0 hover:bg-[#FAF8F2] lg:px-6 cursor-pointer"
                         >
                           {/* Desktop */}
-                          <div className="hidden grid-cols-[1.25fr_1fr_1fr_1.7fr_180px] items-center gap-5 lg:grid">
+                          <div className="hidden grid-cols-[1.25fr_1fr_1fr_1.7fr_195px] items-center gap-5 lg:grid">
 
                             {/* USER */}
                             <div className="flex min-w-0 items-center gap-3">
-                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF4EE] text-[#315C46]">
+                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#C8DCCB] bg-[#EAF0E3] text-[#1F3D2E]">
                                 <UserRound
                                   size={16}
                                 />
                               </div>
 
                               <div className="min-w-0">
-                                <p className="truncate text-sm font-semibold text-[#3D4C44]">
+                                <p className="truncate text-sm font-semibold text-[#1F3D2E]">
                                   {userName}
                                 </p>
 
                                 {userEmail && (
-                                  <p className="mt-0.5 truncate text-[11px] text-[#8B958F]">
+                                  <p className="mt-0.5 truncate text-[11px] text-[#6B7468]">
                                     {userEmail}
                                   </p>
                                 )}
 
                                 {role && (
-                                  <p className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#929B96]">
+                                  <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#A46A4C]">
                                     {role}
                                   </p>
                                 )}
@@ -771,7 +781,7 @@ export default function AdminAuditHistoryPage() {
                             {/* ACTION */}
                             <div>
                               <span
-                                className={`inline-flex rounded-full px-3 py-1.5 text-xs font-semibold ${getActionClasses(
+                                className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${getActionClasses(
                                   log.action,
                                 )}`}
                               >
@@ -782,15 +792,15 @@ export default function AdminAuditHistoryPage() {
                             </div>
 
                             {/* MODULE */}
-                            <div>
-                              <p className="text-sm font-medium text-[#46554D]">
+                            <div className="min-w-0">
+                              <p className="truncate text-sm font-semibold text-[#1F3D2E]">
                                 {formatEntityType(
                                   log.entityType,
                                 )}
                               </p>
 
                               {log.entityId && (
-                                <p className="mt-0.5 truncate font-mono text-[10px] text-[#98A09B]">
+                                <p className="mt-0.5 truncate font-mono text-[10px] text-[#8A948C]">
                                   {log.entityId}
                                 </p>
                               )}
@@ -798,7 +808,7 @@ export default function AdminAuditHistoryPage() {
 
                             {/* DESCRIPTION */}
                             <div className="min-w-0">
-                              <p className="truncate text-sm text-[#68766E]">
+                              <p className="truncate text-sm text-[#4C5C4E]">
                                 {log.description ||
                                   "—"}
                               </p>
@@ -807,7 +817,7 @@ export default function AdminAuditHistoryPage() {
                             {/* DATE */}
                             <div className="flex items-center justify-end gap-3">
                               <div className="text-right">
-                                <p className="text-xs font-medium text-[#56645D]">
+                                <p className="text-xs font-medium text-[#4C5C4E] tabular-nums">
                                   {formatDateTime(
                                     getTimestamp(
                                       log,
@@ -816,36 +826,35 @@ export default function AdminAuditHistoryPage() {
                                 </p>
                               </div>
 
-                              <Eye
-                                size={16}
-                                className="text-[#9BA49F] transition group-hover:text-[#315C46]"
-                              />
+                              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D4E2D6] bg-[#FAF8F2] text-[#6B8771] transition group-hover:border-[#1F3D2E] group-hover:bg-[#1F3D2E] group-hover:text-white">
+                                <Eye size={15} />
+                              </span>
                             </div>
                           </div>
 
                           {/* Mobile */}
                           <div className="lg:hidden">
-                            <div className="flex items-start justify-between gap-4">
+                            <div className="flex items-start justify-between gap-3">
                               <div className="flex min-w-0 items-center gap-3">
-                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF4EE] text-[#315C46]">
+                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#C8DCCB] bg-[#EAF0E3] text-[#1F3D2E]">
                                   <UserRound
                                     size={16}
                                   />
                                 </div>
 
                                 <div className="min-w-0">
-                                  <p className="truncate text-sm font-semibold text-[#3D4C44]">
+                                  <p className="truncate text-sm font-semibold text-[#1F3D2E]">
                                     {userName}
                                   </p>
 
                                   {userEmail && (
-                                    <p className="mt-0.5 truncate text-[11px] text-[#8B958F]">
+                                    <p className="mt-0.5 truncate text-[11px] text-[#6B7468]">
                                       {userEmail}
                                     </p>
                                   )}
 
                                   {role && (
-                                    <p className="mt-0.5 text-[10px] uppercase tracking-[0.1em] text-[#929B96]">
+                                    <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#A46A4C]">
                                       {role}
                                     </p>
                                   )}
@@ -853,7 +862,7 @@ export default function AdminAuditHistoryPage() {
                               </div>
 
                               <span
-                                className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold ${getActionClasses(
+                                className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${getActionClasses(
                                   log.action,
                                 )}`}
                               >
@@ -863,23 +872,24 @@ export default function AdminAuditHistoryPage() {
                               </span>
                             </div>
 
-                            <div className="mt-4">
-                              <p className="text-sm font-medium text-[#46554D]">
+                            <div className="mt-3.5 rounded-xl border border-[#EFEBE0] bg-[#FCFBF8] p-3.5">
+                              <p className="text-sm font-semibold text-[#1F3D2E]">
                                 {formatEntityType(
                                   log.entityType,
                                 )}
                               </p>
 
-                              <p className="mt-1 text-sm leading-5 text-[#68766E]">
+                              <p className="mt-1 text-sm leading-5 text-[#4C5C4E]">
                                 {log.description ||
                                   "—"}
                               </p>
                             </div>
 
-                            <div className="mt-4 flex items-center justify-between border-t border-[#F0EEE8] pt-3">
-                              <span className="flex items-center gap-1.5 text-xs text-[#89938E]">
+                            <div className="mt-3.5 flex items-center justify-between border-t border-[#EFEBE0] pt-3">
+                              <span className="flex items-center gap-1.5 text-xs text-[#6B7468] tabular-nums">
                                 <Clock3
                                   size={13}
+                                  className="text-[#6B8771]"
                                 />
 
                                 {formatDateTime(
@@ -889,7 +899,7 @@ export default function AdminAuditHistoryPage() {
                                 )}
                               </span>
 
-                              <span className="flex items-center gap-1 text-xs font-medium text-[#315C46]">
+                              <span className="flex items-center gap-1.5 text-xs font-semibold text-[#1F3D2E]">
                                 View details
                                 <Eye
                                   size={14}
@@ -910,17 +920,17 @@ export default function AdminAuditHistoryPage() {
 
       {/* Detail Modal */}
       {selectedAudit && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#1D2B24]/35 p-4 backdrop-blur-[2px]">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#E2DED4] bg-white shadow-[0_25px_80px_rgba(30,45,37,0.18)]">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#1F3D2E]/45 p-4 backdrop-blur-xs">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#E7E1D5] bg-[#F8F6F0] shadow-2xl">
 
             {/* Modal Header */}
-            <div className="flex items-start justify-between border-b border-[#ECE9E1] px-6 py-5">
+            <div className="sticky top-0 z-10 flex items-start justify-between border-b border-[#E7E1D5] bg-[#F3EFE5] px-6 py-5">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8A958F]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#A46A4C]">
                   Audit Record
                 </p>
 
-                <h2 className="mt-1 text-xl font-semibold text-[#304139]">
+                <h2 className="mt-1 font-serif text-2xl font-semibold text-[#1F3D2E]">
                   {formatAction(
                     selectedAudit.action,
                   )}
@@ -932,7 +942,8 @@ export default function AdminAuditHistoryPage() {
                 onClick={() =>
                   setSelectedAudit(null)
                 }
-                className="flex h-9 w-9 items-center justify-center rounded-xl text-[#7E8983] transition hover:bg-[#F3F1EA] hover:text-[#315C46]"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#D4E2D6] bg-white text-[#6B7468] transition hover:bg-[#EAF0E3] hover:text-[#1F3D2E] cursor-pointer"
+                aria-label="Close"
               >
                 <X size={18} />
               </button>
@@ -941,14 +952,14 @@ export default function AdminAuditHistoryPage() {
             <div className="space-y-5 p-6">
 
               {/* User */}
-              <div className="rounded-xl bg-[#F7F7F1] p-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#EAF2EB] text-[#315C46]">
+              <div className="rounded-2xl border border-[#C8DCCB] bg-[#EAF0E3]/70 p-4">
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#C8DCCB] bg-white text-[#1F3D2E]">
                     <UserRound size={18} />
                   </div>
 
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-[#3D4C44]">
+                    <p className="text-sm font-semibold text-[#1F3D2E]">
                       {getUserName(
                         selectedAudit,
                         users,
@@ -959,7 +970,7 @@ export default function AdminAuditHistoryPage() {
                       selectedAudit,
                       users,
                     ) && (
-                      <p className="mt-0.5 truncate text-xs text-[#718078]">
+                      <p className="mt-0.5 truncate text-xs text-[#4C5C4E]">
                         {getUserEmail(
                           selectedAudit,
                           users,
@@ -971,12 +982,12 @@ export default function AdminAuditHistoryPage() {
                       selectedAudit,
                       users,
                     ) && (
-                      <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.1em] text-[#8B958F]">
+                      <span className="mt-1.5 inline-block rounded-full border border-[#C8DCCB] bg-white/85 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#A46A4C]">
                         {getUserRole(
                           selectedAudit,
                           users,
                         )}
-                      </p>
+                      </span>
                     )}
                   </div>
                 </div>
@@ -990,9 +1001,10 @@ export default function AdminAuditHistoryPage() {
                   value={formatAction(
                     selectedAudit.action,
                   )}
+                  tone="green"
                   badge={
                     <span
-                      className={`rounded-full px-3 py-1 text-xs font-semibold ${getActionClasses(
+                      className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${getActionClasses(
                         selectedAudit.action,
                       )}`}
                     >
@@ -1008,6 +1020,7 @@ export default function AdminAuditHistoryPage() {
                   value={formatEntityType(
                     selectedAudit.entityType,
                   )}
+                  tone="blue"
                 />
 
                 <DetailItem
@@ -1016,6 +1029,7 @@ export default function AdminAuditHistoryPage() {
                     selectedAudit.entityId ||
                     "—"
                   }
+                  tone="lavender"
                   mono
                 />
 
@@ -1026,17 +1040,18 @@ export default function AdminAuditHistoryPage() {
                       selectedAudit,
                     ),
                   )}
+                  tone="beige"
                 />
               </div>
 
               {/* Description */}
               <div>
-                <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8A958F]">
+                <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6B8771]">
                   Description
                 </p>
 
-                <div className="rounded-xl border border-[#E9E6DE] bg-[#FBFAF7] px-4 py-4">
-                  <p className="text-sm leading-6 text-[#59675F]">
+                <div className="rounded-2xl border border-[#E7E1D5] bg-white px-4 py-4">
+                  <p className="text-sm leading-6 text-[#1F3D2E]">
                     {selectedAudit.description ||
                       "No description available."}
                   </p>
@@ -1046,11 +1061,11 @@ export default function AdminAuditHistoryPage() {
               {/* User ID */}
               {selectedAudit.userId && (
                 <div>
-                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8A958F]">
+                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6B8771]">
                     User ID
                   </p>
 
-                  <p className="rounded-xl bg-[#F7F6F0] px-4 py-3 font-mono text-xs text-[#68766E]">
+                  <p className="break-all rounded-xl border border-[#E7E1D5] bg-[#FAF8F2] px-4 py-3 font-mono text-xs text-[#4C5C4E]">
                     {selectedAudit.userId}
                   </p>
                 </div>
@@ -1058,13 +1073,13 @@ export default function AdminAuditHistoryPage() {
             </div>
 
             {/* Footer */}
-            <div className="border-t border-[#ECE9E1] px-6 py-4">
+            <div className="border-t border-[#E7E1D5] bg-[#F3EFE5] px-6 py-4">
               <button
                 type="button"
                 onClick={() =>
                   setSelectedAudit(null)
                 }
-                className="ml-auto block rounded-xl bg-[#315C46] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#274B39]"
+                className="ml-auto block rounded-xl bg-[#1F3D2E] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#173F32] cursor-pointer"
               >
                 Close
               </button>
@@ -1085,7 +1100,7 @@ function HeaderCell({
 }) {
   return (
     <p
-      className={`text-[10px] font-semibold tracking-[0.14em] text-[#8A958F] ${
+      className={`text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4C5C4E] ${
         align === "right"
           ? "text-right"
           : "text-left"
@@ -1096,20 +1111,49 @@ function HeaderCell({
   );
 }
 
+const DETAIL_ITEM_TONES = {
+  cream: {
+    card: "border-[#E7E1D5] bg-[#FCFBF8]",
+    label: "text-[#6B8771]",
+  },
+  green: {
+    card: "border-[#CFE4D9] bg-[#EAF3EF]/65",
+    label: "text-[#34765E]",
+  },
+  blue: {
+    card: "border-[#D5E1F0] bg-[#EEF3FA]/75",
+    label: "text-[#365F91]",
+  },
+  lavender: {
+    card: "border-[#DED6ED] bg-[#F0EDF7]/75",
+    label: "text-[#76649A]",
+  },
+  beige: {
+    card: "border-[#E9DCC8] bg-[#F5EFE5]/75",
+    label: "text-[#936B43]",
+  },
+} as const;
+
+type DetailItemTone = keyof typeof DETAIL_ITEM_TONES;
+
 function DetailItem({
   label,
   value,
   badge,
   mono = false,
+  tone = "cream",
 }: {
   label: string;
   value: string;
   badge?: React.ReactNode;
   mono?: boolean;
+  tone?: DetailItemTone;
 }) {
+  const styles = DETAIL_ITEM_TONES[tone];
+
   return (
-    <div className="rounded-xl border border-[#E9E6DE] bg-[#FBFAF7] px-4 py-3.5">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.13em] text-[#8A958F]">
+    <div className={`rounded-xl border px-4 py-3.5 ${styles.card}`}>
+      <p className={`text-[10px] font-semibold uppercase tracking-[0.13em] ${styles.label}`}>
         {label}
       </p>
 
@@ -1119,10 +1163,10 @@ function DetailItem({
         </div>
       ) : (
         <p
-          className={`mt-1.5 text-sm font-medium text-[#45534B] ${
+          className={`mt-1.5 font-semibold text-[#1F3D2E] ${
             mono
-              ? "font-mono text-xs"
-              : ""
+              ? "break-all font-mono text-xs"
+              : "text-sm"
           }`}
         >
           {value}

@@ -7,6 +7,7 @@ import {
   createDietPlan,
   getMyDoctorProfile,
 } from "../../services/doctor/doctorService";
+import { DoctorPageHeading } from "../../components/doctor/DoctorPageHeading";
 
 import type {
   PatientResponse,
@@ -440,13 +441,11 @@ function PatientDietPlanPage() {
               Patient Care
             </p>
 
-            <h1 className="mt-1 text-2xl font-semibold text-[#173F32]">
-              Diet Plan
-            </h1>
-
-            <p className="mt-1 text-sm text-[#665849]">
-              {patient?.fullName}
-            </p>
+            <DoctorPageHeading
+              className="mt-1"
+              title="Diet Plan"
+              subtitle={patient?.fullName}
+            />
 
             {doctor && (
               <p className="mt-2 text-xs font-medium text-[#766F63]">

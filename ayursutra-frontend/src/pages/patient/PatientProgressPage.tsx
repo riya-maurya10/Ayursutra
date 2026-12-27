@@ -54,31 +54,57 @@ const formatDate = (value?: string) => {
     });
 };
 
+type DetailTone = "symptoms" | "observations" | "response" | "warning";
+
+const DETAIL_TONE_CLASSES: Record<
+  DetailTone,
+  { container: string; icon: string; title: string }
+> = {
+  symptoms: {
+    container: "border-[#E7EBE3] bg-[#F7F8F5]",
+    icon: "text-[#637D5D]",
+    title: "text-[#526C50]",
+  },
+  observations: {
+    container: "border-[#EAE4F0] bg-[#F4F1F8]",
+    icon: "text-[#85749C]",
+    title: "text-[#71618D]",
+  },
+  response: {
+    container: "border-[#E1EAF3] bg-[#EDF3F9]",
+    icon: "text-[#647F9D]",
+    title: "text-[#526F91]",
+  },
+  warning: {
+    container: "border-[#F1E3CB] bg-[#FFF5E9]",
+    icon: "text-[#A47B43]",
+    title: "text-[#9A7138]",
+  },
+};
+
 const Detail = ({
-  icon, title, children, tone = "neutral",
+  icon, title, children, tone = "symptoms",
 }: {
   icon: React.ReactNode;
   title: string;
   children: React.ReactNode;
-  tone?: "neutral" | "warning";
-}) => (
-  <div className={`rounded-xl border p-4 ${tone === "warning"
-      ? "border-[#F0DDAF] bg-[#FFFBF0]"
-      : "border-[#E5DDC9] bg-[#F3F0E6]"
-    }`}>
-    <div className={`flex items-center gap-2 ${tone === "warning" ? "text-[#9A702C]" : "text-[#71834F]"
-      }`}>
-      {icon}
-      <h4 className="text-[11px] font-semibold uppercase tracking-[0.13em] text-[#526645]">
-        {title}
-      </h4>
+  tone?: DetailTone;
+}) => {
+  const styles = DETAIL_TONE_CLASSES[tone];
+  return (
+    <div className={`rounded-xl border p-4 ${styles.container}`}>
+      <div className="flex items-center gap-2">
+        <span className={styles.icon}>{icon}</span>
+        <h4 className={`text-[11px] font-semibold uppercase tracking-[0.13em] ${styles.title}`}>
+          {title}
+        </h4>
+      </div>
+      <p className="mt-2.5 text-sm leading-6 text-[#53635A]">
+        {children}
+      </p>
     </div>
-    <p className={`mt-2.5 text-sm leading-6 ${tone === "warning" ? "text-[#765B2C]" : "text-[#53635A]"
-      }`}>
-      {children}
-    </p>
-  </div>
-);
+  );
+};
 
 const PatientProgressPage: React.FC = () => {
   const [progress, setProgress] = useState<PatientProgress[]>([]);
@@ -143,22 +169,22 @@ const PatientProgressPage: React.FC = () => {
     : null;
 
   const heading = (
-    <header className="mb-8">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#71834F]">
+    <header className="mb-6">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A46A4C]">
         YOUR AYURVEDIC CARE
       </p>
-      <div className="mt-2 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+      <div className="mt-1 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight text-[#173D2D] sm:text-[2.15rem]">
+          <h1 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-[#1F3D2E] sm:text-[30px]">
             My Progress
           </h1>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-[#68736C] sm:text-base">
+          <p className="mt-1 max-w-2xl text-sm leading-6 text-[#68736C]">
             A clear view of your therapy journey, session observations and doctor-reviewed progress.
           </p>
         </div>
         {progress.length > 0 && (
-          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#DDE3D8] bg-white px-3.5 py-2 text-xs font-medium text-[#526645]">
-            <Activity size={15} />
+          <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-[#E9E4DB] bg-[#FFFDF9] px-3.5 py-2 text-xs font-medium text-[#1F3D2E] shadow-2xs">
+            <Activity size={15} className="text-[#A46A4C]" />
             {progress.length} {progress.length === 1 ? "assessment" : "assessments"}
           </span>
         )}
@@ -168,235 +194,248 @@ const PatientProgressPage: React.FC = () => {
 
   if (loading || error || progress.length === 0) {
     return (
-      <div className="min-h-full bg-[#F8F6F0]">
-        <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 lg:py-10">
-          {heading}
-          <div className="rounded-3xl border border-[#E1E5DA] bg-white px-6 py-14 text-center">
-            {loading ? (
-              <>
-                <Loader2 className="mx-auto animate-spin text-[#71834F]" size={28} />
-                <p className="mt-3 text-sm text-[#68736C]">Loading your progress...</p>
-              </>
-            ) : error ? (
-              <>
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F8EEEB] text-[#9A594D]">
-                  <AlertTriangle size={22} />
-                </div>
-                <h2 className="mt-4 text-lg font-semibold text-[#173D2D]">
-                  Unable to load your progress
-                </h2>
-                <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-[#68736C]">{error}</p>
-              </>
-            ) : (
-              <>
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EEF2E8] text-[#71834F]">
-                  <TrendingUp size={26} />
-                </div>
-                <h2 className="mt-5 text-xl font-semibold text-[#173D2D]">
-                  Your progress journey starts here
-                </h2>
-                <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-[#68736C]">
-                  Your therapist will add an assessment after each completed therapy session.
-                  You will see those updates here along with your doctor&apos;s clinical review.
-                </p>
-              </>
-            )}
-          </div>
+      <div className="min-h-full bg-[#F8F6F0] p-6 lg:p-8">
+        {heading}
+        <div className="rounded-3xl border border-[#E9E4DB] bg-[#FFFDF9] px-6 py-14 text-center shadow-sm">
+          {loading ? (
+            <>
+              <Loader2 className="mx-auto animate-spin text-[#526F91]" size={28} />
+              <p className="mt-3 text-sm text-[#68736C]">Loading your progress...</p>
+            </>
+          ) : error ? (
+            <>
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F8EBE6] text-[#A65C58]">
+                <AlertTriangle size={22} />
+              </div>
+              <h2 className="mt-4 text-lg font-semibold text-[#1F3D2E]">
+                Unable to load your progress
+              </h2>
+              <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-[#68736C]">{error}</p>
+            </>
+          ) : (
+            <>
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF0E3] text-[#526C50]">
+                <TrendingUp size={26} />
+              </div>
+              <h2 className="mt-5 text-xl font-semibold text-[#1F3D2E]">
+                Your progress journey starts here
+              </h2>
+              <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-[#68736C]">
+                Your therapist will add an assessment after each completed therapy session.
+                You will see those updates here along with your doctor&apos;s clinical review.
+              </p>
+            </>
+          )}
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-full bg-[#F8F6F0]">
-      <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 lg:py-10">
-        {heading}
+    <div className="min-h-full bg-[#F8F6F0] p-6 lg:p-8">
+      {heading}
 
-        <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {[
-            {
-              label: "Total assessments", value: String(progress.length),
-              note: "Recorded therapy sessions", icon: <ClipboardCheck size={20} />,
-            },
-            {
-              label: "Average improvement", value: average === null ? "—" : `${average}%`,
-              note: "From doctor-reviewed assessments", icon: <TrendingUp size={20} />,
-            },
-            {
-              label: "Latest improvement", value: latestPercent === null ? "—" : `${latestPercent}%`,
-              note: latest && !isReviewed(latest)
-                ? "Awaiting doctor review" : "Most recent reviewed result",
-              icon: <HeartPulse size={20} />,
-            },
-          ].map(card => (
-            <div
-              key={card.label}
-              className="rounded-2xl border border-[#8EAF83] bg-[#AFCBA5] p-5 sm:p-6"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#294C37]">
-                  {card.label}
-                </p>
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {[
+          {
+            label: "Total assessments",
+            value: String(progress.length),
+            note: "Recorded therapy sessions",
+            icon: <ClipboardCheck size={20} />,
+            cardClasses: "border-[#DCE7F4] bg-[#EAF1FA] hover:border-[#C5D8EE]",
+            iconClasses: "bg-[#DCE7F5] text-[#526F91]",
+            labelClass: "text-[#526B88]",
+            valueClass: "text-[#304D72]",
+            noteClass: "text-[#64748B]",
+          },
+          {
+            label: "Average improvement",
+            value: average === null ? "—" : `${average}%`,
+            note: "From doctor-reviewed assessments",
+            icon: <TrendingUp size={20} />,
+            cardClasses: "border-[#DCE5D4] bg-[#EAF0E3] hover:border-[#C6D6BA]",
+            iconClasses: "bg-[#DCE7D5] text-[#526C50]",
+            labelClass: "text-[#526C50]",
+            valueClass: "text-[#294C37]",
+            noteClass: "text-[#647363]",
+          },
+          {
+            label: "Latest improvement",
+            value: latestPercent === null ? "—" : `${latestPercent}%`,
+            note: latest && !isReviewed(latest)
+              ? "Awaiting doctor review" : "Most recent reviewed result",
+            icon: <HeartPulse size={20} />,
+            cardClasses: "border-[#E6DFF2] bg-[#F0EDF8] hover:border-[#D4C8EB]",
+            iconClasses: "bg-[#E5DEF2] text-[#71618D]",
+            labelClass: "text-[#71618D]",
+            valueClass: "text-[#5E4D7C]",
+            noteClass: "text-[#746987]",
+          },
+        ].map(card => (
+          <div
+            key={card.label}
+            className={`flex h-full items-center justify-between gap-4 rounded-2xl border p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${card.cardClasses}`}
+          >
+            <div className="min-w-0">
+              <p className={`text-[11px] font-semibold uppercase tracking-[0.13em] ${card.labelClass}`}>
+                {card.label}
+              </p>
 
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF2E8] text-[#71834F]">
-                  {card.icon}
-                </span>
-              </div>
-
-              <p className="mt-3 text-3xl font-bold tracking-tight text-[#173D2D]">
+              <p className={`mt-2 text-[30px] font-semibold leading-none tracking-tight tabular-nums sm:text-[32px] ${card.valueClass}`}>
                 {card.value}
               </p>
 
-              <p className="mt-1 text-xs font-medium text-[#294C37]">
+              <p className={`mt-2 text-xs font-medium sm:text-[13px] ${card.noteClass}`}>
                 {card.note}
               </p>
             </div>
-          ))}
-        </section>
 
-        <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-xl font-semibold text-[#173D2D]">Treatment history</h2>
-            <p className="mt-1 text-sm text-[#78827A]">Your progress, session by session</p>
+            <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${card.iconClasses}`}>
+              {card.icon}
+            </span>
           </div>
-          <div className="inline-flex w-fit rounded-full border border-[#DDE3D8] bg-white p-1">
-            {(["ALL", "LATEST"] as FilterType[]).map(value => (
-              <button
-                key={value}
-                type="button"
-                onClick={() => setFilter(value)}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition ${filter === value
-                    ? "bg-[#1F3D2E] text-white shadow-sm"
-                    : "text-[#58665C] hover:bg-[#F3F5EF]"
-                  }`}
-              >
-                {value === "ALL" ? "All assessments" : "Latest"}
-              </button>
-            ))}
-          </div>
+        ))}
+      </section>
+
+      <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="text-xl font-semibold tracking-tight text-[#1F3D2E]">Treatment history</h2>
+          <p className="mt-1 text-sm text-[#68736C]">Your progress, session by session</p>
         </div>
+        <div className="inline-flex w-fit rounded-full border border-[#E9E4DB] bg-[#FFFDF9] p-1 shadow-2xs">
+          {(["ALL", "LATEST"] as FilterType[]).map(value => (
+            <button
+              key={value}
+              type="button"
+              onClick={() => setFilter(value)}
+              className={`cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium transition ${filter === value
+                  ? "bg-[#1F3D2E] text-white shadow-xs"
+                  : "text-[#68736C] hover:bg-[#F2EEE6] hover:text-[#1F3D2E]"
+                }`}
+            >
+              {value === "ALL" ? "All assessments" : "Latest"}
+            </button>
+          ))}
+        </div>
+      </div>
 
-        <div className="mt-5 space-y-4">
-          {shown.map((item, index) => {
-            const reviewed = isReviewed(item);
-            const improvement = reviewed &&
-              item.improvementPercentage !== null &&
-              item.improvementPercentage !== undefined
-              ? Math.min(Math.max(item.improvementPercentage, 0), 100)
-              : null;
+      <div className="mt-5 space-y-5">
+        {shown.map((item, index) => {
+          const reviewed = isReviewed(item);
+          const improvement = reviewed &&
+            item.improvementPercentage !== null &&
+            item.improvementPercentage !== undefined
+            ? Math.min(Math.max(item.improvementPercentage, 0), 100)
+            : null;
 
-            return (
-              <article
-                key={item.id}
-                className={`overflow-hidden rounded-2xl border shadow-[0_2px_10px_rgba(28,55,39,0.025)] ${index % 2 === 0
-                    ? "border-[#DDE5D7] bg-white"
-                    : "border-[#8EAF83] bg-[#AFCBA5]"
-                  }`}
-              >
-                <div className="flex flex-col gap-4 border-b border-[#DCE8D7] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-                  <div className="flex min-w-0 items-center gap-3.5">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF2E8] text-[#71834F]">
-                      <CalendarDays size={20} />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="font-semibold text-[#173D2D]">Day {item.dayNumber}</h3>
-                        {item.therapyName && (
-                          <>
-                            <span className="text-[#B0B8AC]">·</span>
-                            <span className="text-sm font-medium text-[#526645]">{item.therapyName}</span>
-                          </>
-                        )}
-                        {index === 0 && (
-                          <span className="rounded-full bg-[#EEF2E8] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#526645]">
-                            Latest
-                          </span>
-                        )}
-                      </div>
-                      <p className="mt-1 text-xs text-[#7A847D]">
-                        Session assessment · {formatDate(item.assessmentDate)}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2 sm:justify-end">
-                    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${reviewed ? "bg-[#EEF5EC] text-[#3F684F]" : "bg-[#F7F2E6] text-[#8A6B32]"
-                      }`}>
-                      {reviewed ? <CheckCircle2 size={14} /> : <Activity size={14} />}
-                      {reviewed ? "Doctor reviewed" : "Awaiting doctor review"}
-                    </span>
-                    <div className="rounded-xl bg-[#F6F7F2] px-4 py-2.5 text-right">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.13em] text-[#89927F]">
-                        Improvement
-                      </p>
-                      <p className="mt-0.5 text-lg font-semibold text-[#173D2D]">
-                        {improvement === null ? "—" : `${improvement}%`}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="grid gap-3 p-5 sm:grid-cols-2 sm:p-6">
-                  <Detail icon={<Activity size={16} />} title="Symptoms">
-                    {item.symptoms || "No symptoms recorded."}
-                  </Detail>
-                  <Detail icon={<FileText size={16} />} title="Therapist observations">
-                    {item.observations || "No observations recorded."}
-                  </Detail>
-                  <Detail icon={<HeartPulse size={16} />} title="Therapy response">
-                    {item.therapyResponse || "No therapy response recorded."}
-                  </Detail>
-                  {item.discomfortSideEffects && (
-                    <Detail icon={<AlertTriangle size={16} />} title="Discomfort / side effects" tone="warning">
-                      {item.discomfortSideEffects}
-                    </Detail>
-                  )}
-                </div>
-
-                {/* Internal practitioner notes and notes intended for the doctor
-                    are deliberately not exposed in the patient-facing portal. */}
-                {reviewed && (item.clinicalAssessment || item.treatmentAdjustments) && (
-                  <div className="mx-5 mb-4 rounded-xl border border-[#E5DDC9] bg-[#F3F0E6] p-4 sm:mx-6">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5EDE1] pb-3">
-                      <div className="flex items-center gap-2 text-[#3F684F]">
-                        <Stethoscope size={17} />
-                        <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#294C37]">
-                          Doctor&apos;s review
-                        </h4>
-                      </div>
-                      {item.reviewedByDoctorName && (
-                        <span className="text-xs text-[#607568]">
-                          Reviewed by Dr. {item.reviewedByDoctorName}
-                          {item.reviewedAt ? ` · ${formatDate(item.reviewedAt)}` : ""}
+          return (
+            <article
+              key={item.id}
+              className="overflow-hidden rounded-2xl border border-[#E9E4DB] bg-[#FFFDF9] shadow-sm transition duration-200 hover:shadow-md"
+            >
+              <div className="flex flex-col gap-4 border-b border-[#EFE4D5] bg-[#F6EFE5] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EEE2D1] text-[#A46A4C]">
+                    <CalendarDays size={20} />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-semibold text-[#493F35]">Day {item.dayNumber}</h3>
+                      {item.therapyName && (
+                        <>
+                          <span className="text-[#B8AA99]">·</span>
+                          <span className="text-sm font-medium text-[#735F4D]">{item.therapyName}</span>
+                        </>
+                      )}
+                      {index === 0 && (
+                        <span className="rounded-full bg-[#F0EDF8] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#71618D]">
+                          Latest
                         </span>
                       )}
                     </div>
-                    {item.clinicalAssessment && (
-                      <p className="mt-3 text-sm leading-6 text-[#53635A]">{item.clinicalAssessment}</p>
-                    )}
-                    {item.treatmentAdjustments && (
-                      <div className="mt-3 rounded-lg bg-[#E5EBD9] px-3.5 py-3 text-sm leading-6 text-[#435A49]">
-                        <strong className="text-[#294C37]">Treatment adjustments: </strong>
-                        {item.treatmentAdjustments}
-                      </div>
-                    )}
+                    <p className="mt-1 text-xs text-[#827263]">
+                      Session assessment · {formatDate(item.assessmentDate)}
+                    </p>
                   </div>
-                )}
+                </div>
+                <div className="flex flex-wrap items-center gap-2.5 sm:justify-end">
+                  <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${reviewed ? "bg-[#E8F2EB] text-[#427254]" : "bg-[#FFF1DB] text-[#9A7138]"
+                    }`}>
+                    {reviewed ? <CheckCircle2 size={14} /> : <Activity size={14} />}
+                    {reviewed ? "Doctor reviewed" : "Awaiting doctor review"}
+                  </span>
+                  <div className="rounded-xl border border-[#DCE7F4] bg-[#EAF1FA] px-4 py-2 text-right">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.13em] text-[#64748B]">
+                      Improvement
+                    </p>
+                    <p className="mt-0.5 text-lg font-semibold tabular-nums text-[#304D72]">
+                      {improvement === null ? "—" : `${improvement}%`}
+                    </p>
+                  </div>
+                </div>
+              </div>
 
-                {item.nextRecommendation && (
-                  <div className="mx-5 mb-5 rounded-xl border border-[#E5DDC9] bg-[#F3F0E6] px-4 py-4 sm:mx-6 sm:mb-6">
-                    <div className="flex items-center gap-2 text-[#71834F]">
-                      <MessageSquareText size={16} />
-                      <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#526645]">
-                        Next recommendation
+              <div className="grid gap-3.5 p-5 sm:grid-cols-2 sm:p-6">
+                <Detail icon={<Activity size={16} />} title="Symptoms" tone="symptoms">
+                  {item.symptoms || "No symptoms recorded."}
+                </Detail>
+                <Detail icon={<FileText size={16} />} title="Therapist observations" tone="observations">
+                  {item.observations || "No observations recorded."}
+                </Detail>
+                <Detail icon={<HeartPulse size={16} />} title="Therapy response" tone="response">
+                  {item.therapyResponse || "No therapy response recorded."}
+                </Detail>
+                {item.discomfortSideEffects && (
+                  <Detail icon={<AlertTriangle size={16} />} title="Discomfort / side effects" tone="warning">
+                    {item.discomfortSideEffects}
+                  </Detail>
+                )}
+              </div>
+
+              {/* Internal practitioner notes and notes intended for the doctor
+                  are deliberately not exposed in the patient-facing portal. */}
+              {reviewed && (item.clinicalAssessment || item.treatmentAdjustments) && (
+                <div className="mx-5 mb-4 rounded-xl border border-[#DCE7F4] bg-[#EAF1FA] p-4 sm:mx-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCE7F4] pb-3">
+                    <div className="flex items-center gap-2 text-[#526F91]">
+                      <Stethoscope size={17} />
+                      <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#45678F]">
+                        Doctor&apos;s review
                       </h4>
                     </div>
-                    <p className="mt-2 text-sm leading-6 text-[#53635A]">{item.nextRecommendation}</p>
+                    {item.reviewedByDoctorName && (
+                      <span className="text-xs text-[#64748B]">
+                        Reviewed by Dr. {item.reviewedByDoctorName}
+                        {item.reviewedAt ? ` · ${formatDate(item.reviewedAt)}` : ""}
+                      </span>
+                    )}
                   </div>
-                )}
-              </article>
-            );
-          })}
-        </div>
+                  {item.clinicalAssessment && (
+                    <p className="mt-3 text-sm leading-6 text-[#40556B]">{item.clinicalAssessment}</p>
+                  )}
+                  {item.treatmentAdjustments && (
+                    <div className="mt-3 rounded-lg border border-[#E1EAF3] bg-[#F5F8FC] px-3.5 py-3 text-sm leading-6 text-[#526B88]">
+                      <strong className="text-[#45678F]">Treatment adjustments: </strong>
+                      {item.treatmentAdjustments}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {item.nextRecommendation && (
+                <div className="mx-5 mb-5 rounded-xl border border-[#F0DFD6] bg-[#F8EBE6] px-4 py-4 sm:mx-6 sm:mb-6">
+                  <div className="flex items-center gap-2 text-[#A46A4C]">
+                    <MessageSquareText size={16} />
+                    <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#A46A4C]">
+                      Next recommendation
+                    </h4>
+                  </div>
+                  <p className="mt-2 text-sm leading-6 text-[#76594C]">{item.nextRecommendation}</p>
+                </div>
+              )}
+            </article>
+          );
+        })}
       </div>
     </div>
   );

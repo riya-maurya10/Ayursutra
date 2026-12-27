@@ -168,8 +168,7 @@ function ReceptionistDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F6F0]">
-      <main className="p-6 md:p-8">
+    <div className="w-full">
 
         {/* =====================================================
             HEADER
@@ -737,7 +736,6 @@ function ReceptionistDashboard() {
 
         </div>
 
-      </main>
     </div>
   );
 }

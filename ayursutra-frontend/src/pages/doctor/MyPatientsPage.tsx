@@ -1,6 +1,13 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import {
+  AlertCircle,
+  ArrowRight,
+  Phone,
+  Search,
+  UsersRound,
+} from "lucide-react";
 
 import {
   getAllPatients,
@@ -9,6 +16,7 @@ import {
 import type {
   PatientResponse,
 } from "../../services/doctor/doctorService";
+import { DoctorPageHeading } from "../../components/doctor/DoctorPageHeading";
 
 function MyPatientsPage() {
   const navigate = useNavigate();
@@ -71,36 +79,30 @@ function MyPatientsPage() {
   };
 
   return (
-    <div className="min-h-full bg-[#F1F0E8] px-8 pt-5 pb-8">
+    <div className="w-full space-y-5 bg-[#F8F6F0]/60 px-6 py-5 lg:px-8">
 
       {/* PAGE HEADER */}
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight text-[#173F32]">
-          My Patients
-        </h1>
-      </div>
+      <DoctorPageHeading className="px-1" title="My Patients" />
 
       {/* SEARCH / SUMMARY */}
-      <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-[#D8D2C3] bg-[#FFFDF8] px-4 py-2.5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-2xl border border-[#DCE2D4] bg-white px-4 py-3.5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
 
         {/* Search */}
-        <div className="relative w-full sm:max-w-[420px]">
-          <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#7A746A]">
-            ⌕
-          </span>
+        <div className="relative w-full sm:max-w-[440px]">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B8771]" />
 
           <input
             type="text"
             placeholder="Search by name, email or phone..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-lg border border-[#D8D2C3] bg-[#F8F6F0] py-2 pl-11 pr-4 text-sm text-[#173F32] outline-none transition placeholder:text-[#91897C] focus:border-[#6B7F4E] focus:bg-white focus:ring-2 focus:ring-[#6B7F4E]/15"
+            className="h-10 w-full rounded-xl border border-[#D8DDD0] bg-white pl-10 pr-4 text-sm text-[#173F32] outline-none transition placeholder:text-[#8E9588] hover:border-[#B8C4B4] focus:border-[#6B8771] focus:ring-2 focus:ring-[#6B8771]/20"
           />
         </div>
 
         {/* Count */}
-        <div className="text-sm font-medium text-[#665849]">
-          <span className="font-semibold text-[#173F32]">
+        <div className="w-fit rounded-xl border border-[#E4E8DE] bg-[#F8F6F0] px-3.5 py-2 text-xs font-medium text-[#665849] sm:text-[13px]">
+          <span className="font-semibold text-[#173F32] tabular-nums">
             {filteredPatients.length}
           </span>{" "}
           {filteredPatients.length === 1 ? "patient" : "patients"} under your care
@@ -108,25 +110,31 @@ function MyPatientsPage() {
       </div>
 
       {/* CONTENT */}
-      <div className="mt-6 overflow-hidden rounded-2xl border border-[#D8D2C3] bg-[#FFFDF8] shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-[#DCE2D4] bg-white shadow-sm">
 
         {/* Card heading */}
-        <div className="border-b border-[#DDD7C9] bg-[#F8F6F0] px-6 py-5">
-          <h2 className="text-lg font-semibold text-[#173F32]">
-            Patient Records
-          </h2>
+        <div className="flex items-center gap-3.5 border-b border-[#DCE2D4] bg-[#F3F7F0] px-5 py-4 sm:px-6">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C9DBC2] bg-[#E5EFE0] text-[#1F3D2E]">
+            <UsersRound className="h-[18px] w-[18px]" />
+          </div>
 
-          <p className="mt-1 text-sm text-[#665849]">
-            Select a patient to view their clinical record and treatment plan.
-          </p>
+          <div className="min-w-0">
+            <h2 className="text-base font-semibold tracking-tight text-[#173F32] sm:text-lg">
+              Patient Records
+            </h2>
+
+            <p className="mt-0.5 text-xs text-[#6B7468] sm:text-[13px]">
+              Select a patient to view their clinical record and treatment plan.
+            </p>
+          </div>
         </div>
 
         {/* LOADING */}
         {loading && (
-          <div className="px-6 py-16 text-center">
-            <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-[#D8D2C3] border-t-[#1F3D2E]" />
+          <div className="px-6 py-14 text-center">
+            <div className="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-[#DCE5D5] border-t-[#1F3D2E]" />
 
-            <p className="mt-4 text-sm text-[#665849]">
+            <p className="mt-4 text-sm font-medium text-[#173F32]">
               Loading patient records...
             </p>
           </div>
@@ -134,14 +142,19 @@ function MyPatientsPage() {
 
         {/* ERROR */}
         {!loading && error && (
-          <div className="px-6 py-16 text-center">
-            <p className="font-medium text-[#8B3A32]">
+          <div className="px-6 py-14 text-center">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E6C7C1] bg-[#FDF0ED] text-[#914D43]">
+              <AlertCircle className="h-5 w-5" />
+            </div>
+
+            <p className="mt-3 text-sm font-medium text-[#914D43]">
               {error}
             </p>
 
             <button
+              type="button"
               onClick={loadPatients}
-              className="mt-5 rounded-xl bg-[#1F3D2E] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#315A46]"
+              className="mt-4 inline-flex items-center justify-center rounded-xl bg-[#1F3D2E] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#294C3A] sm:text-sm cursor-pointer"
             >
               Try Again
             </button>
@@ -152,19 +165,19 @@ function MyPatientsPage() {
         {!loading &&
           !error &&
           filteredPatients.length === 0 && (
-            <div className="px-6 py-16 text-center">
+            <div className="px-6 py-14 text-center">
 
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#E5EBDD] text-2xl text-[#4F6B3C]">
-                ♧
+              <div className="mx-auto flex h-13 w-13 items-center justify-center rounded-2xl bg-[#EAF3EF] text-[#34765E]">
+                <UsersRound className="h-6 w-6" />
               </div>
 
-              <h3 className="mt-4 text-lg font-semibold text-[#173F32]">
+              <h3 className="mt-4 text-base font-semibold text-[#173F32] sm:text-lg">
                 {search
                   ? "No matching patients"
                   : "No patients found"}
               </h3>
 
-              <p className="mt-2 text-sm text-[#665849]">
+              <p className="mx-auto mt-1.5 max-w-md text-sm text-[#766F63]">
                 {search
                   ? "Try searching with a different name, email or phone number."
                   : "Patient records will appear here once they are registered."}
@@ -180,7 +193,7 @@ function MyPatientsPage() {
             <div>
 
               {/* Column heading */}
-              <div className="hidden grid-cols-[minmax(280px,2fr)_1fr_1fr_150px] border-b border-[#DDD7C9] bg-[#F8F6F0] px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#766F63] md:grid">
+              <div className="hidden grid-cols-[minmax(260px,2fr)_1fr_1fr_160px] border-b border-[#E5E8DE] bg-[#FAF9F4] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#766F63] md:grid">
 
                 <div>Patient</div>
                 <div>Age / Gender</div>
@@ -193,25 +206,25 @@ function MyPatientsPage() {
               {filteredPatients.map((patient) => (
                 <div
                   key={patient.id}
-                  className="group border-b border-[#E5E0D5] px-5 py-5 transition last:border-b-0 hover:bg-[#F4F5EC] md:px-6"
+                  className="group border-b border-[#ECEFE6] px-5 py-4 transition last:border-b-0 hover:bg-[#F7FAF5] md:px-6"
                 >
 
-                  <div className="grid gap-5 md:grid-cols-[minmax(280px,2fr)_1fr_1fr_150px] md:items-center">
+                  <div className="grid gap-4 md:grid-cols-[minmax(260px,2fr)_1fr_1fr_160px] md:items-center">
 
                     {/* PATIENT */}
-                    <div className="flex items-center gap-4">
+                    <div className="flex min-w-0 items-center gap-3.5">
 
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#DDE7D6] text-sm font-bold text-[#315A46]">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C9DBC2] bg-[#EAF2E6] text-xs font-bold text-[#1F3D2E] sm:h-11 sm:w-11 sm:text-sm">
                         {getInitials(patient.fullName)}
                       </div>
 
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
 
-                        <p className="truncate font-semibold text-[#173F32]">
+                        <p className="truncate text-[15px] font-semibold text-[#173F32] sm:text-base">
                           {patient.fullName || "Unnamed Patient"}
                         </p>
 
-                        <p className="mt-1 truncate text-sm text-[#766F63]">
+                        <p className="mt-0.5 truncate text-xs text-[#766F63] sm:text-[13px]">
                           {patient.email || "No email available"}
                         </p>
 
@@ -220,13 +233,13 @@ function MyPatientsPage() {
                     </div>
 
                     {/* AGE / GENDER */}
-                    <div>
+                    <div className="min-w-0">
 
-                      <p className="text-xs font-medium uppercase tracking-wide text-[#91897C] md:hidden">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8E9588] md:hidden">
                         Demographics
                       </p>
 
-                      <p className="mt-1 text-sm font-medium text-[#4E463D] md:mt-0">
+                      <p className="mt-1 text-sm font-medium text-[#374338] md:mt-0">
                         {patient.age ?? "—"} years
                         <span className="mx-2 text-[#B5AEA1]">
                           •
@@ -237,15 +250,18 @@ function MyPatientsPage() {
                     </div>
 
                     {/* CONTACT */}
-                    <div>
+                    <div className="min-w-0">
 
-                      <p className="text-xs font-medium uppercase tracking-wide text-[#91897C] md:hidden">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8E9588] md:hidden">
                         Contact
                       </p>
 
-                      <p className="mt-1 text-sm text-[#4E463D] md:mt-0">
-                        {patient.phone || "No phone available"}
-                      </p>
+                      <div className="mt-1 flex min-w-0 items-center gap-2 text-sm font-medium text-[#374338] md:mt-0">
+                        <Phone className="h-3.5 w-3.5 shrink-0 text-[#6B8771]" />
+                        <span className="truncate">
+                          {patient.phone || "No phone available"}
+                        </span>
+                      </div>
 
                     </div>
 
@@ -253,17 +269,16 @@ function MyPatientsPage() {
                     <div className="flex md:justify-end">
 
                       <button
+                        type="button"
                         onClick={() =>
                           navigate(
                             `/doctor/patients/${patient.id}`
                           )
                         }
-                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1F3D2E] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#315A46] md:w-auto"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1F3D2E] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#294C3A] md:w-auto sm:text-[13px] cursor-pointer"
                       >
                         View Patient
-                        <span className="text-base">
-                          →
-                        </span>
+                        <ArrowRight className="h-3.5 w-3.5" />
                       </button>
 
                     </div>

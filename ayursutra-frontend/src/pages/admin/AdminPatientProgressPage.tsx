@@ -138,36 +138,50 @@ const getStatusStyles = (status?: string) => {
     case "COMPLETED":
       return {
         container:
-          "border-[#B7EBD2] bg-[#F0FFF7] text-[#14845A]",
-        dot: "bg-[#24A66F]",
+          "border-[#CFE4D9] bg-[#EAF3EF] text-[#34765E]",
+        dot: "bg-[#34765E]",
+      };
+
+    case "ACTIVE":
+      return {
+        container:
+          "border-[#C8DCCB] bg-[#EAF0E3] text-[#1F3D2E]",
+        dot: "bg-[#1F3D2E]",
       };
 
     case "IN_PROGRESS":
       return {
         container:
-          "border-[#B7EBD2] bg-[#F0FFF7] text-[#14845A]",
-        dot: "bg-[#24A66F]",
+          "border-[#D5E1F0] bg-[#EEF3FA] text-[#365F91]",
+        dot: "bg-[#365F91]",
       };
 
     case "PLANNED":
       return {
         container:
-          "border-[#C9DDFF] bg-[#F4F8FF] text-[#245EDB]",
-        dot: "bg-[#3B82F6]",
+          "border-[#E9DCC8] bg-[#F5EFE5] text-[#936B43]",
+        dot: "bg-[#936B43]",
+      };
+
+    case "SKIPPED":
+      return {
+        container:
+          "border-[#E5C896] bg-[#FDF6E9] text-[#A66B43]",
+        dot: "bg-[#A66B43]",
       };
 
     case "CANCELLED":
       return {
         container:
-          "border-[#F2C6C6] bg-[#FFF6F6] text-[#C44747]",
-        dot: "bg-[#E35D5D]",
+          "border-[#EBD8D8] bg-[#FAEEEE] text-[#9A5145]",
+        dot: "bg-[#9A5145]",
       };
 
     default:
       return {
         container:
-          "border-[#E0E5E0] bg-[#F8FAF8] text-[#657267]",
-        dot: "bg-[#98A39A]",
+          "border-[#D4E2D6] bg-[#EAF0E3] text-[#4C5C4E]",
+        dot: "bg-[#6B8771]",
       };
   }
 };
@@ -388,11 +402,15 @@ const AdminPatientProgressPage: React.FC = () => {
           ================================================= */}
 
           <div className="mb-8">
-            <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#24372D] md:text-5xl">
+            <p className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#A46A4C]">
+              Clinical Monitoring
+            </p>
+
+            <h1 className="font-serif text-[30px] leading-tight font-semibold tracking-[-0.02em] text-[#1F3D2E] md:text-[32px]">
               Patient Progress
             </h1>
 
-            <p className="mt-2 max-w-2xl text-sm text-[#68757E] md:text-base">
+            <p className="mt-2 max-w-2xl text-sm font-normal leading-relaxed text-[#6B7468]">
               Monitor treatment progress and review clinical
               assessments across active therapy plans.
             </p>
@@ -402,14 +420,14 @@ const AdminPatientProgressPage: React.FC = () => {
               FILTER BAR
           ================================================= */}
 
-          <div className="mb-7 rounded-[20px] border border-[#E5E5DF] bg-white p-4 shadow-[0_2px_8px_rgba(30,45,35,0.05)]">
+          <div className="mb-7 rounded-2xl border border-[#E7E1D5] bg-[#FAF8F2] p-4 shadow-xs">
             <div className="flex flex-col gap-3 lg:flex-row">
               {/* Search */}
 
               <div className="relative flex-1">
                 <Search
-                  size={19}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-[#94A0AA]"
+                  size={18}
+                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#6B8771]"
                 />
 
                 <input
@@ -419,7 +437,7 @@ const AdminPatientProgressPage: React.FC = () => {
                     setSearchTerm(event.target.value)
                   }
                   placeholder="Search patient, doctor, therapy plan or diagnosis..."
-                  className="h-14 w-full rounded-xl border border-[#E1E5E0] bg-[#FCFCFA] pl-12 pr-4 text-sm text-[#344239] outline-none transition placeholder:text-[#A0AAB3] focus:border-[#AFC3B1] focus:ring-2 focus:ring-[#DDE8DD]"
+                  className="h-12 w-full rounded-xl border border-[#D4E2D6] bg-[#F7FAF4] pl-11 pr-4 text-sm text-[#1F3D2E] outline-none transition placeholder:text-[#8A948C] hover:border-[#B8CEBC] focus:border-[#1F3D2E] focus:bg-white focus:ring-2 focus:ring-[#8EAF95]/25"
                 />
               </div>
 
@@ -430,7 +448,7 @@ const AdminPatientProgressPage: React.FC = () => {
                 onChange={(event) =>
                   setStatusFilter(event.target.value)
                 }
-                className="h-14 rounded-xl border border-[#E1E5E0] bg-[#FCFCFA] px-5 text-sm text-[#344239] outline-none focus:border-[#AFC3B1] focus:ring-2 focus:ring-[#DDE8DD] lg:w-44"
+                className="h-12 rounded-xl border border-[#D4E2D6] bg-[#F7FAF4] px-4 text-sm font-medium text-[#1F3D2E] outline-none transition hover:border-[#B8CEBC] focus:border-[#1F3D2E] focus:bg-white focus:ring-2 focus:ring-[#8EAF95]/25 cursor-pointer lg:w-44"
               >
                 <option value="ALL">All Statuses</option>
                 <option value="PLANNED">Planned</option>
@@ -448,7 +466,7 @@ const AdminPatientProgressPage: React.FC = () => {
                 onChange={(event) =>
                   setPlanFilter(event.target.value)
                 }
-                className="h-14 rounded-xl border border-[#E1E5E0] bg-[#FCFCFA] px-5 text-sm text-[#344239] outline-none focus:border-[#AFC3B1] focus:ring-2 focus:ring-[#DDE8DD] lg:w-64"
+                className="h-12 rounded-xl border border-[#D4E2D6] bg-[#F7FAF4] px-4 text-sm font-medium text-[#1F3D2E] outline-none transition hover:border-[#B8CEBC] focus:border-[#1F3D2E] focus:bg-white focus:ring-2 focus:ring-[#8EAF95]/25 cursor-pointer lg:w-64"
               >
                 <option value="ALL">All Therapy Plans</option>
 
@@ -466,29 +484,35 @@ const AdminPatientProgressPage: React.FC = () => {
           ================================================= */}
 
           {loading ? (
-            <div className="flex min-h-[360px] items-center justify-center">
-              <div className="text-sm text-[#78857D]">
+            <div className="flex min-h-[340px] flex-col items-center justify-center rounded-2xl border border-[#E7E1D5] bg-[#FCFBF8] px-6 py-16 text-center shadow-xs">
+              <div className="mb-3.5 h-9 w-9 animate-spin rounded-full border-2 border-[#1F3D2E] border-t-transparent" />
+
+              <p className="text-sm font-medium text-[#1F3D2E]">
                 Loading patient progress...
-              </div>
+              </p>
+
+              <p className="mt-1 text-xs text-[#6B7468]">
+                Retrieving therapy plans, completed sessions, and clinical assessments.
+              </p>
             </div>
           ) : filteredProgressCards.length === 0 ? (
             /* =================================================
                EMPTY STATE
             ================================================= */
 
-            <div className="rounded-[24px] border border-dashed border-[#D6DDD5] bg-white px-6 py-20 text-center">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#EDF2EC]">
+            <div className="rounded-3xl border border-dashed border-[#C8DCCB] bg-[#FCFBF8] px-6 py-20 text-center shadow-xs">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#D4E2D6] bg-[#EAF0E3]">
                 <UserRound
                   size={24}
-                  className="text-[#6B8771]"
+                  className="text-[#1F3D2E]"
                 />
               </div>
 
-              <h3 className="mt-5 font-serif text-2xl font-semibold text-[#354239]">
+              <h3 className="mt-5 font-serif text-2xl font-semibold text-[#1F3D2E]">
                 No patient progress found
               </h3>
 
-              <p className="mx-auto mt-2 max-w-md text-sm text-[#8B969D]">
+              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#6B7468]">
                 Try changing your search or filter criteria
                 to find a therapy plan.
               </p>
@@ -502,25 +526,25 @@ const AdminPatientProgressPage: React.FC = () => {
               {filteredProgressCards.map((item) => (
                 <div
                   key={item.plan.id}
-                  className="overflow-hidden rounded-[22px] border border-[#E3E6E1] bg-white shadow-[0_2px_8px_rgba(30,45,35,0.05)] transition hover:-translate-y-[1px] hover:shadow-[0_8px_24px_rgba(30,45,35,0.08)]"
+                  className="overflow-hidden rounded-2xl border border-[#E2E5DC] bg-[#FCFBF8] shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-[#C8DCCB] hover:shadow-md"
                 >
                   {/* Card Header */}
 
-                  <div className="flex items-start justify-between gap-4 border-b border-[#EEF0EC] px-6 py-5">
-                    <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#EDF3EC]">
+                  <div className="flex items-start justify-between gap-4 border-b border-[#E7E1D5] bg-[#F3F6EE]/85 px-6 py-5">
+                    <div className="flex min-w-0 items-center gap-3.5">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#C8DCCB] bg-[#EAF0E3] shadow-2xs">
                         <UserRound
                           size={20}
-                          className="text-[#315C46]"
+                          className="text-[#1F3D2E]"
                         />
                       </div>
 
                       <div className="min-w-0">
-                        <h2 className="truncate text-[17px] font-semibold text-[#26382E]">
+                        <h2 className="truncate text-[17px] font-semibold tracking-tight text-[#1F3D2E]">
                           {getPatientName(item.patient)}
                         </h2>
 
-                        <p className="mt-1 truncate text-sm text-[#78857D]">
+                        <p className="mt-0.5 truncate text-sm font-medium text-[#6B8771]">
                           {item.plan.planName}
                         </p>
                       </div>
@@ -534,70 +558,85 @@ const AdminPatientProgressPage: React.FC = () => {
                   <div className="px-6 py-5">
                     {/* Progress Metric */}
 
-                    <div className="flex items-end justify-between">
-                      <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#8A96A5]">
-                          Treatment Progress
-                        </p>
+                    <div className="rounded-xl border border-[#D4E2D6]/80 bg-[#EAF0E3]/45 px-4 py-3.5">
+                      <div className="flex items-end justify-between gap-3">
+                        <div>
+                          <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#6B8771]">
+                            Treatment Progress
+                          </p>
 
-                        <p className="mt-2 text-sm text-[#536158]">
-                          {item.completedSessions} /{" "}
-                          {item.totalSessions} sessions
-                          completed
-                        </p>
+                          <p className="mt-1 text-sm font-medium text-[#1F3D2E]">
+                            {item.completedSessions} /{" "}
+                            {item.totalSessions} sessions
+                            completed
+                          </p>
+                        </div>
+
+                        <span className="font-serif text-2xl font-semibold tracking-tight text-[#1F3D2E] tabular-nums">
+                          {item.progressPercentage}%
+                        </span>
+                      </div>
+
+                      <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#DCE4D5]">
+                        <div
+                          className="h-full rounded-full bg-[#1F3D2E] transition-all duration-300"
+                          style={{
+                            width: `${item.progressPercentage}%`,
+                          }}
+                        />
                       </div>
                     </div>
 
                     {/* Details */}
 
-                    <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                      <div className="rounded-xl bg-[#FBFAF7] px-4 py-3">
+                    <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                      <div className="rounded-xl border border-[#D5E1F0] bg-[#EEF3FA]/80 px-4 py-3">
                         <div className="flex items-center gap-2">
                           <Stethoscope
                             size={14}
-                            className="text-[#82918A]"
+                            className="text-[#365F91]"
                           />
 
-                          <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#929DA5]">
+                          <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#365F91]">
                             Doctor
                           </span>
                         </div>
 
-                        <p className="mt-2 truncate text-sm font-medium text-[#354239]">
+                        <p className="mt-2 truncate text-sm font-semibold text-[#1F3D2E]">
                           {getDoctorName(item.doctor)}
                         </p>
                       </div>
 
-                      <div className="rounded-xl bg-[#FBFAF7] px-4 py-3">
+                      <div className="rounded-xl border border-[#E9DCC8] bg-[#F5EFE5]/85 px-4 py-3">
                         <div className="flex items-center gap-2">
                           <CalendarDays
                             size={14}
-                            className="text-[#82918A]"
+                            className="text-[#936B43]"
                           />
 
-                          <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#929DA5]">
+                          <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#936B43]">
                             Started
                           </span>
                         </div>
 
-                        <p className="mt-2 text-sm font-medium text-[#354239]">
+                        <p className="mt-2 text-sm font-semibold text-[#1F3D2E]">
                           {formatDate(item.plan.startDate)}
                         </p>
                       </div>
 
-                      <div className="rounded-xl bg-[#FBFAF7] px-4 py-3">
+                      <div className="rounded-xl border border-[#DED6ED] bg-[#F0EDF7]/80 px-4 py-3">
                         <div className="flex items-center gap-2">
                           <CircleCheck
                             size={14}
-                            className="text-[#82918A]"
+                            className="text-[#76649A]"
                           />
 
-                          <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#929DA5]">
+                          <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#76649A]">
                             Last Assessment
                           </span>
                         </div>
 
-                        <p className="mt-2 text-sm font-medium text-[#354239]">
+                        <p className="mt-2 text-sm font-semibold text-[#1F3D2E]">
                           {item.latestAssessment
                             ? formatDate(
                                 item.latestAssessment
@@ -614,10 +653,13 @@ const AdminPatientProgressPage: React.FC = () => {
                       onClick={() =>
                         setSelectedProgress(item)
                       }
-                      className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#DCE5DB] bg-white text-sm font-medium text-[#52725A] transition hover:border-[#B8CCBA] hover:bg-[#F4F8F3]"
+                      className="group mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#C8DCCB] bg-[#EAF0E3]/80 text-sm font-semibold text-[#1F3D2E] transition duration-150 hover:border-[#1F3D2E] hover:bg-[#1F3D2E] hover:text-white cursor-pointer"
                     >
                       View Progress
-                      <ChevronRight size={17} />
+                      <ChevronRight
+                        size={17}
+                        className="transition-transform duration-150 group-hover:translate-x-0.5"
+                      />
                     </button>
                   </div>
                 </div>
@@ -633,38 +675,38 @@ const AdminPatientProgressPage: React.FC = () => {
 
       {selectedProgress && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#17251F]/45 px-4 py-6 backdrop-blur-[3px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F3D2E]/45 px-4 py-6 backdrop-blur-xs"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
               setSelectedProgress(null);
             }
           }}
         >
-          <div className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-[28px] border border-[#E3E7E0] bg-[#FBFAF6] shadow-[0_24px_80px_rgba(32,52,42,0.24)]">
+          <div className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-[#E7E1D5] bg-[#F8F6F0] shadow-2xl">
             {/* =================================================
                 MODAL HEADER
             ================================================= */}
 
-            <div className="flex shrink-0 items-start justify-between border-b border-[#E7E9E3] px-7 py-6">
+            <div className="flex shrink-0 items-start justify-between border-b border-[#E7E1D5] bg-[#F3EFE5] px-7 py-6">
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#66816D]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#A46A4C]">
                   Patient Progress
                 </p>
 
-                <h2 className="mt-1 font-serif text-3xl font-semibold text-[#26382E]">
+                <h2 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-[#1F3D2E] md:text-3xl">
                   {getPatientName(
                     selectedProgress.patient
                   )}
                 </h2>
 
-                <p className="mt-1 text-sm text-[#7A8790]">
+                <p className="mt-1 text-sm text-[#6B7468]">
                   {selectedProgress.plan.planName}
                 </p>
               </div>
 
               <button
                 onClick={() => setSelectedProgress(null)}
-                className="ml-4 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E1E5DE] bg-white text-[#7A8790] transition hover:bg-[#EEF2EC] hover:text-[#355B42]"
+                className="ml-4 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D4E2D6] bg-white text-[#6B7468] transition hover:bg-[#EAF0E3] hover:text-[#1F3D2E] cursor-pointer"
                 aria-label="Close"
               >
                 <X size={19} />
@@ -681,21 +723,21 @@ const AdminPatientProgressPage: React.FC = () => {
               <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                 {/* Doctor */}
 
-                <div className="rounded-2xl border border-[#E5E9E2] bg-white p-5">
-                  <div className="mb-3 flex items-center gap-2">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EDF3EC]">
+                <div className="rounded-2xl border border-[#D5E1F0] bg-[#EEF3FA] p-5 shadow-2xs">
+                  <div className="mb-3 flex items-center gap-2.5">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#DCE8F5]">
                       <Stethoscope
                         size={17}
-                        className="text-[#315C46]"
+                        className="text-[#365F91]"
                       />
                     </div>
 
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#94A0AD]">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#365F91]">
                       Doctor
                     </span>
                   </div>
 
-                  <p className="text-[15px] font-medium text-[#354239]">
+                  <p className="text-[15px] font-semibold text-[#1F3D2E]">
                     {getDoctorName(
                       selectedProgress.doctor
                     )}
@@ -704,21 +746,21 @@ const AdminPatientProgressPage: React.FC = () => {
 
                 {/* Treatment Period */}
 
-                <div className="rounded-2xl border border-[#E5E9E2] bg-white p-5">
-                  <div className="mb-3 flex items-center gap-2">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EDF3EC]">
+                <div className="rounded-2xl border border-[#E9DCC8] bg-[#F5EFE5] p-5 shadow-2xs">
+                  <div className="mb-3 flex items-center gap-2.5">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EDE1CF]">
                       <CalendarDays
                         size={17}
-                        className="text-[#315C46]"
+                        className="text-[#936B43]"
                       />
                     </div>
 
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#94A0AD]">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#936B43]">
                       Treatment Period
                     </span>
                   </div>
 
-                  <p className="text-[15px] font-medium text-[#354239]">
+                  <p className="text-[15px] font-semibold text-[#1F3D2E]">
                     {formatDate(
                       selectedProgress.plan.startDate
                     )}{" "}
@@ -731,21 +773,21 @@ const AdminPatientProgressPage: React.FC = () => {
 
                 {/* Sessions */}
 
-                <div className="rounded-2xl border border-[#E5E9E2] bg-white p-5">
-                  <div className="mb-3 flex items-center gap-2">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EDF3EC]">
+                <div className="rounded-2xl border border-[#CFE4D9] bg-[#EAF3EF] p-5 shadow-2xs">
+                  <div className="mb-3 flex items-center gap-2.5">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#DCECE3]">
                       <CircleCheck
                         size={17}
-                        className="text-[#315C46]"
+                        className="text-[#34765E]"
                       />
                     </div>
 
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#94A0AD]">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#34765E]">
                       Sessions
                     </span>
                   </div>
 
-                  <p className="text-[15px] font-medium text-[#354239]">
+                  <p className="text-[15px] font-semibold text-[#1F3D2E]">
                     {selectedProgress.completedSessions} /{" "}
                     {selectedProgress.totalSessions}{" "}
                     completed
@@ -757,14 +799,14 @@ const AdminPatientProgressPage: React.FC = () => {
                   TREATMENT PROGRESS
               ================================================= */}
 
-              <div className="mt-6 rounded-2xl border border-[#E5E9E2] bg-white p-6">
-                <div className="flex items-end justify-between">
+              <div className="mt-6 rounded-2xl border border-[#C8DCCB] bg-[#EAF0E3]/65 p-6 shadow-2xs">
+                <div className="flex items-end justify-between gap-4">
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8A96A5]">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6B8771]">
                       Treatment Progress
                     </p>
 
-                    <p className="mt-2 text-sm text-[#536158]">
+                    <p className="mt-1.5 text-sm font-medium text-[#1F3D2E]">
                       {
                         selectedProgress.completedSessions
                       }{" "}
@@ -773,7 +815,7 @@ const AdminPatientProgressPage: React.FC = () => {
                     </p>
                   </div>
 
-                  <p className="font-serif text-4xl font-semibold text-[#315C46]">
+                  <p className="font-serif text-4xl font-semibold text-[#1F3D2E] tabular-nums">
                     {selectedProgress.progressPercentage}%
                   </p>
                 </div>
@@ -787,11 +829,11 @@ const AdminPatientProgressPage: React.FC = () => {
                     }).map((_, index) => (
                       <div
                         key={index}
-                        className={`h-1.5 flex-1 rounded-full ${
+                        className={`h-2 flex-1 rounded-full transition-colors ${
                           index <
                           selectedProgress.completedSessions
-                            ? "bg-[#315C46]"
-                            : "bg-[#E8ECE7]"
+                            ? "bg-[#1F3D2E]"
+                            : "bg-[#D5DFCD]"
                         }`}
                       />
                     ))}
@@ -805,25 +847,25 @@ const AdminPatientProgressPage: React.FC = () => {
 
               <div className="mt-8">
                 <div className="mb-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8A96A5]">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#A46A4C]">
                     Treatment History
                   </p>
 
-                  <h3 className="mt-1 font-serif text-2xl font-semibold text-[#304238]">
+                  <h3 className="mt-1 font-serif text-2xl font-semibold text-[#1F3D2E]">
                     Session Timeline
                   </h3>
                 </div>
 
                 {selectedProgress.sessions.length ===
                 0 ? (
-                  <div className="rounded-2xl border border-dashed border-[#D9DED8] bg-white px-6 py-10 text-center">
-                    <p className="text-sm text-[#8A9690]">
+                  <div className="rounded-2xl border border-dashed border-[#C8DCCB] bg-[#FCFBF8] px-6 py-10 text-center">
+                    <p className="text-sm text-[#6B7468]">
                       No therapy sessions have been
                       scheduled for this plan yet.
                     </p>
                   </div>
                 ) : (
-                  <div className="space-y-3">
+                  <div className="relative space-y-3 before:absolute before:bottom-6 before:left-5 before:top-6 before:w-px before:bg-[#C8DCCB]">
                     {[...selectedProgress.sessions]
                       .sort(
                         (a, b) =>
@@ -835,18 +877,18 @@ const AdminPatientProgressPage: React.FC = () => {
                       .map((session, index) => (
                         <div
                           key={session.id}
-                          className="flex items-center gap-4 rounded-2xl border border-[#E7EAE4] bg-white px-5 py-4 transition hover:border-[#D5DED3]"
+                          className="relative flex items-center gap-4 rounded-2xl border border-[#E7E1D5] bg-[#FCFBF8] px-5 py-4 transition hover:border-[#C8DCCB] hover:bg-white"
                         >
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EDF3EC] text-sm font-semibold text-[#315C46]">
+                          <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C8DCCB] bg-[#EAF0E3] text-sm font-semibold text-[#1F3D2E] ring-4 ring-[#F8F6F0]">
                             {index + 1}
                           </div>
 
                           <div className="min-w-0 flex-1">
-                            <p className="font-medium text-[#354239]">
+                            <p className="font-semibold text-[#1F3D2E]">
                               Session {index + 1}
                             </p>
 
-                            <p className="mt-1 text-sm text-[#8A96A5]">
+                            <p className="mt-1 text-sm text-[#6B7468]">
                               {formatDate(
                                 session.sessionDate
                               )}
@@ -873,16 +915,16 @@ const AdminPatientProgressPage: React.FC = () => {
               <div className="mt-8">
                 <div className="flex items-end justify-between">
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8A96A5]">
+                    <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#A46A4C]">
                       Clinical Monitoring
                     </p>
 
-                    <h3 className="mt-1 font-serif text-2xl font-semibold text-[#304238]">
+                    <h3 className="mt-1 font-serif text-2xl font-semibold text-[#1F3D2E]">
                       Clinical Assessments
                     </h3>
                   </div>
 
-                  <span className="text-sm text-[#8A96A5]">
+                  <span className="rounded-full border border-[#D4E2D6] bg-[#EAF0E3] px-3 py-1 text-xs font-semibold text-[#1F3D2E]">
                     {selectedProgress.assessments.length}{" "}
                     {selectedProgress.assessments.length ===
                     1
@@ -893,38 +935,38 @@ const AdminPatientProgressPage: React.FC = () => {
 
                 {selectedProgress.assessments.length ===
                 0 ? (
-                  <div className="mt-4 rounded-2xl border border-dashed border-[#D9DED8] bg-white px-6 py-12 text-center">
-                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#F0F3EF]">
+                  <div className="mt-4 rounded-2xl border border-dashed border-[#C8DCCB] bg-[#FCFBF8] px-6 py-12 text-center">
+                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#D4E2D6] bg-[#EAF0E3]">
                       <FileText
                         size={21}
-                        className="text-[#91A095]"
+                        className="text-[#1F3D2E]"
                       />
                     </div>
 
-                    <p className="mt-4 font-medium text-[#536158]">
+                    <p className="mt-4 font-semibold text-[#1F3D2E]">
                       No clinical assessments yet
                     </p>
 
-                    <p className="mt-1 text-sm text-[#929DA5]">
+                    <p className="mt-1 text-sm text-[#6B7468]">
                       Clinical observations will appear
                       here as the patient progresses.
                     </p>
                   </div>
                 ) : (
-                  <div className="mt-4 space-y-3">
+                  <div className="mt-4 space-y-4">
                     {selectedProgress.assessments.map(
                       (assessment) => (
                         <div
                           key={assessment.id}
-                          className="rounded-2xl border border-[#E5E9E2] bg-white p-5"
+                          className="rounded-2xl border border-[#E7E1D5] bg-[#FCFBF8] p-5 shadow-2xs"
                         >
-                          <div className="flex items-start justify-between gap-4">
+                          <div className="flex items-start justify-between gap-4 border-b border-[#EFEBE0] pb-3.5">
                             <div>
-                              <p className="text-sm font-semibold text-[#354239]">
+                              <p className="text-sm font-semibold text-[#1F3D2E]">
                                 Day {assessment.dayNumber}
                               </p>
 
-                              <p className="mt-1 text-xs text-[#8A9690]">
+                              <p className="mt-0.5 text-xs text-[#6B8771]">
                                 {formatDate(
                                   assessment.assessmentDate
                                 )}
@@ -935,7 +977,7 @@ const AdminPatientProgressPage: React.FC = () => {
                               undefined &&
                               assessment.improvementPercentage !==
                                 null && (
-                                <div className="rounded-full bg-[#EDF4EC] px-3 py-1.5 text-xs font-semibold text-[#315C46]">
+                                <div className="rounded-full border border-[#CFE4D9] bg-[#EAF3EF] px-3 py-1 text-xs font-semibold text-[#34765E]">
                                   {
                                     assessment.improvementPercentage
                                   }
@@ -944,38 +986,38 @@ const AdminPatientProgressPage: React.FC = () => {
                               )}
                           </div>
 
-                          <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+                          <div className="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-2">
                             {assessment.symptoms && (
-                              <div>
-                                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#98A29D]">
+                              <div className="rounded-xl border border-[#E9DCC8]/80 bg-[#F5EFE5]/60 p-3.5">
+                                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#936B43]">
                                   Symptoms
                                 </p>
 
-                                <p className="mt-1.5 text-sm leading-6 text-[#536158]">
+                                <p className="mt-1.5 text-sm leading-6 text-[#1F3D2E]">
                                   {assessment.symptoms}
                                 </p>
                               </div>
                             )}
 
                             {assessment.observations && (
-                              <div>
-                                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#98A29D]">
+                              <div className="rounded-xl border border-[#D5E1F0]/80 bg-[#EEF3FA]/60 p-3.5">
+                                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#365F91]">
                                   Observations
                                 </p>
 
-                                <p className="mt-1.5 text-sm leading-6 text-[#536158]">
+                                <p className="mt-1.5 text-sm leading-6 text-[#1F3D2E]">
                                   {assessment.observations}
                                 </p>
                               </div>
                             )}
 
                             {assessment.therapyResponse && (
-                              <div>
-                                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#98A29D]">
+                              <div className="rounded-xl border border-[#CFE4D9]/80 bg-[#EAF3EF]/60 p-3.5">
+                                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#34765E]">
                                   Therapy Response
                                 </p>
 
-                                <p className="mt-1.5 text-sm leading-6 text-[#536158]">
+                                <p className="mt-1.5 text-sm leading-6 text-[#1F3D2E]">
                                   {
                                     assessment.therapyResponse
                                   }
@@ -984,12 +1026,12 @@ const AdminPatientProgressPage: React.FC = () => {
                             )}
 
                             {assessment.practitionerNotes && (
-                              <div>
-                                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#98A29D]">
+                              <div className="rounded-xl border border-[#E7E1D5] bg-white p-3.5">
+                                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6B8771]">
                                   Practitioner Notes
                                 </p>
 
-                                <p className="mt-1.5 text-sm leading-6 text-[#536158]">
+                                <p className="mt-1.5 text-sm leading-6 text-[#1F3D2E]">
                                   {
                                     assessment.practitionerNotes
                                   }
@@ -998,12 +1040,12 @@ const AdminPatientProgressPage: React.FC = () => {
                             )}
 
                             {assessment.nextRecommendation && (
-                              <div className="md:col-span-2">
-                                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#98A29D]">
+                              <div className="rounded-xl border border-[#DED6ED]/90 bg-[#F0EDF7]/65 p-3.5 md:col-span-2">
+                                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#76649A]">
                                   Next Recommendation
                                 </p>
 
-                                <p className="mt-1.5 text-sm leading-6 text-[#536158]">
+                                <p className="mt-1.5 text-sm leading-6 text-[#1F3D2E]">
                                   {
                                     assessment.nextRecommendation
                                   }

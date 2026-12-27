@@ -56,7 +56,7 @@ function ReceptionistPatientsPage() {
   }, [patients, search]);
 
   return (
-    <div className="mx-auto max-w-7xl space-y-7 py-2">
+    <div className="mx-auto max-w-7xl space-y-7">
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -258,10 +258,11 @@ function ReceptionistPatientsPage() {
                             `/receptionist/patients/${patient.id}`
                           )
                         }
-                        className="inline-flex items-center gap-2 rounded-xl border border-[#CFE0D4] bg-[#F2F6F0] px-3.5 py-2 text-sm font-medium text-[#1F3D2E] transition hover:border-[#B6CEBE] hover:bg-[#E7EFE4]"
+                        title="View Patient Details"
+                        aria-label="View Patient Details"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#CFE0D4] bg-[#F2F6F0] text-[#1F3D2E] transition hover:border-[#B6CEBE] hover:bg-[#E7EFE4]"
                       >
                         <Eye size={15} />
-                        View
                       </button>
                     </td>
                   </tr>

@@ -106,13 +106,8 @@ const menuItems: Record<string, MenuItem[]> = {
       icon: History,
     },
     {
-      label: "Inventory",
-      path: "/admin/inventory",
-      icon: Package,
-    },
-    {
-      label: "Billing & Invoices",
-      path: "/admin/billing",
+      label: "Financial Overview",
+      path: "/admin/financial-overview",
       icon: CreditCard,
     },
   ],
@@ -225,6 +220,16 @@ const menuItems: Record<string, MenuItem[]> = {
       label: "Therapy Sessions",
       path: "/receptionist/sessions",
       icon: ClipboardList,
+    },
+    {
+      label: "Inventory Management",
+      path: "/receptionist/inventory",
+      icon: Package,
+    },
+    {
+      label: "Billing & Payments",
+      path: "/receptionist/billing",
+      icon: CreditCard,
     },
   ],
 

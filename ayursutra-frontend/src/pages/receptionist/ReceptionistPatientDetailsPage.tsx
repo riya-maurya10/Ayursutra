@@ -82,7 +82,7 @@ function ReceptionistPatientDetailsPage() {
 
   if (error || !patient) {
     return (
-      <div className="mx-auto max-w-6xl space-y-6 py-2">
+      <div className="mx-auto max-w-6xl space-y-6">
 
         <button
           type="button"
@@ -102,7 +102,7 @@ function ReceptionistPatientDetailsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-7 py-2">
+    <div className="mx-auto max-w-6xl space-y-7">
 
       {/* =====================================================
           PAGE HEADER

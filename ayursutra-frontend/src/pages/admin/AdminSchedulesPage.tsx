@@ -216,44 +216,68 @@ const getStatusLabel = (status?: string) => {
 const getStatusClass = (status?: string) => {
   switch (status) {
     case "COMPLETED":
-      return "bg-emerald-50 text-emerald-700 border-emerald-200";
+      return "bg-[#EAF3EF] text-[#34765E] border-[#CFE4D9]";
 
     case "IN_PROGRESS":
-      return "bg-blue-50 text-blue-700 border-blue-200";
+      return "bg-[#EEF3FA] text-[#365F91] border-[#D5E1F0]";
 
     case "CANCELLED":
-      return "bg-red-50 text-red-700 border-red-200";
+      return "bg-[#FAEEEE] text-[#9A5145] border-[#EBD8D8]";
 
     case "SKIPPED":
-      return "bg-amber-50 text-amber-700 border-amber-200";
+      return "bg-[#FBF1E8] text-[#A66B43] border-[#EEDCCB]";
 
     case "NO_SHOW":
-      return "bg-orange-50 text-orange-700 border-orange-200";
+      return "bg-[#F5EFE5] text-[#936B43] border-[#E9DCC8]";
 
     default:
-      return "bg-slate-50 text-slate-700 border-slate-200";
+      return "bg-[#EAF0E3] text-[#4C5C4E] border-[#D4E2D6]";
   }
 };
 
 const getStatusDot = (status?: string) => {
   switch (status) {
     case "COMPLETED":
-      return "bg-emerald-500";
+      return "bg-[#34765E]";
 
     case "IN_PROGRESS":
-      return "bg-blue-500";
+      return "bg-[#365F91]";
 
     case "CANCELLED":
-      return "bg-red-500";
+      return "bg-[#9A5145]";
 
     case "SKIPPED":
-      return "bg-amber-500";
+      return "bg-[#A66B43]";
 
     case "NO_SHOW":
-      return "bg-orange-500";
+      return "bg-[#936B43]";
 
     default:
-      return "bg-slate-400";
+      return "bg-[#7D8C72]";
+  }
+};
+
+const getWeekCardClass = (status?: string, hasConflict?: boolean) => {
+  if (hasConflict) {
+    return "border-[#E5B869] bg-[#FDF6E9] hover:border-[#D49B3D]";
+  }
+
+  switch (status) {
+    case "COMPLETED":
+      return "border-[#CFE4D9] bg-[#EAF3EF]/85 hover:border-[#9ECBB4] hover:bg-[#EAF3EF]";
+
+    case "IN_PROGRESS":
+      return "border-[#D5E1F0] bg-[#EEF3FA]/85 hover:border-[#ABC3E0] hover:bg-[#EEF3FA]";
+
+    case "CANCELLED":
+      return "border-[#EBD8D8] bg-[#FAEEEE]/85 hover:border-[#D9B1B1] hover:bg-[#FAEEEE]";
+
+    case "SKIPPED":
+    case "NO_SHOW":
+      return "border-[#E9DCC8] bg-[#F5EFE5]/85 hover:border-[#D5BC96] hover:bg-[#F5EFE5]";
+
+    default:
+      return "border-[#D4E2D6] bg-[#FAF8F2] hover:border-[#8EAF95] hover:bg-[#F3F7EE]";
   }
 };
 
@@ -623,7 +647,7 @@ export default function AdminSchedulesPage() {
       )}`;
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#F8F6F0]">
       <Sidebar role="ADMIN" />
 
       <div className="flex min-w-0 flex-1 flex-col lg:ml-72">
@@ -637,17 +661,17 @@ export default function AdminSchedulesPage() {
           {/* Header */}
           <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100">
-                  <CalendarDays className="h-6 w-6 text-emerald-700" />
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#C8DCCB] bg-[#EAF0E3] text-[#1F3D2E] shadow-xs">
+                  <CalendarDays className="h-5 w-5" />
                 </div>
 
                 <div>
-                  <h1 className="text-2xl font-bold text-slate-900">
+                  <h1 className="font-serif text-[30px] leading-tight font-semibold tracking-[-0.02em] text-[#1F3D2E] md:text-[32px]">
                     Schedules
                   </h1>
 
-                  <p className="mt-1 text-sm text-slate-500">
+                  <p className="mt-2 text-sm font-normal leading-relaxed text-[#6B7468]">
                     View the clinic timetable, room usage and
                     therapist schedules.
                   </p>
@@ -657,7 +681,7 @@ export default function AdminSchedulesPage() {
 
             <button
               onClick={goToday}
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#1F3D2E] bg-[#1F3D2E] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition duration-150 hover:bg-[#173F32] cursor-pointer"
             >
               <CalendarDays className="h-4 w-4" />
               Today
@@ -666,86 +690,86 @@ export default function AdminSchedulesPage() {
 
           {/* Stats */}
           <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <div className="flex items-center justify-between">
+            <div className="rounded-2xl border border-[#D5E1F0] bg-[#EEF3FA] p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+              <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-sm text-slate-500">
+                  <p className="text-sm font-medium text-[#365F91]">
                     Today&apos;s Sessions
                   </p>
 
-                  <p className="mt-2 text-2xl font-bold text-slate-900">
+                  <p className="mt-2 text-3xl font-semibold text-[#365F91]">
                     {totalToday}
                   </p>
                 </div>
 
-                <div className="rounded-lg bg-blue-50 p-3">
-                  <CalendarDays className="h-5 w-5 text-blue-600" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#DCE8F5] text-[#365F91]">
+                  <CalendarDays className="h-5 w-5" />
                 </div>
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <div className="flex items-center justify-between">
+            <div className="rounded-2xl border border-[#CFE4D9] bg-[#EAF3EF] p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+              <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-sm text-slate-500">
+                  <p className="text-sm font-medium text-[#34765E]">
                     Completed Today
                   </p>
 
-                  <p className="mt-2 text-2xl font-bold text-slate-900">
+                  <p className="mt-2 text-3xl font-semibold text-[#34765E]">
                     {completedToday}
                   </p>
                 </div>
 
-                <div className="rounded-lg bg-emerald-50 p-3">
-                  <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#DCECE3] text-[#34765E]">
+                  <CheckCircle2 className="h-5 w-5" />
                 </div>
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <div className="flex items-center justify-between">
+            <div className="rounded-2xl border border-[#E9DCC8] bg-[#F5EFE5] p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+              <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-sm text-slate-500">
+                  <p className="text-sm font-medium text-[#936B43]">
                     In Progress
                   </p>
 
-                  <p className="mt-2 text-2xl font-bold text-slate-900">
+                  <p className="mt-2 text-3xl font-semibold text-[#936B43]">
                     {inProgressToday}
                   </p>
                 </div>
 
-                <div className="rounded-lg bg-amber-50 p-3">
-                  <Clock3 className="h-5 w-5 text-amber-600" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EDE1CF] text-[#936B43]">
+                  <Clock3 className="h-5 w-5" />
                 </div>
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <div className="flex items-center justify-between">
+            <div className="rounded-2xl border border-[#DED6ED] bg-[#F0EDF7] p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+              <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-sm text-slate-500">
+                  <p className="text-sm font-medium text-[#76649A]">
                     Available Rooms
                   </p>
 
-                  <p className="mt-2 text-2xl font-bold text-slate-900">
+                  <p className="mt-2 text-3xl font-semibold text-[#76649A]">
                     {availableRooms}
                   </p>
                 </div>
 
-                <div className="rounded-lg bg-purple-50 p-3">
-                  <DoorOpen className="h-5 w-5 text-purple-600" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E5DFF0] text-[#76649A]">
+                  <DoorOpen className="h-5 w-5" />
                 </div>
               </div>
             </div>
           </div>
 
           {/* Controls */}
-          <div className="mb-5 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="mb-5 rounded-2xl border border-[#E7E1D5] bg-white p-4 shadow-xs">
             <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
               <div className="flex flex-1 flex-col gap-3 lg:flex-row">
                 {/* Search */}
                 <div className="relative flex-1">
-                  <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7D8C72]" />
 
                   <input
                     type="text"
@@ -754,7 +778,7 @@ export default function AdminSchedulesPage() {
                     onChange={(event) =>
                       setSearchQuery(event.target.value)
                     }
-                    className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-100"
+                    className="w-full rounded-xl border border-[#D4E2D6] bg-[#F7FAF4] py-2.5 pl-10 pr-4 text-sm text-[#1F3D2E] placeholder:text-[#8A948C] outline-none transition focus:border-[#1F3D2E] focus:bg-white focus:ring-2 focus:ring-[#8EAF95]/25"
                   />
                 </div>
 
@@ -764,7 +788,7 @@ export default function AdminSchedulesPage() {
                   onChange={(event) =>
                     setTherapistFilter(event.target.value)
                   }
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                  className="rounded-xl border border-[#D4E2D6] bg-[#F7FAF4] px-3.5 py-2.5 text-sm font-medium text-[#1F3D2E] outline-none transition hover:border-[#B8CEBC] focus:border-[#1F3D2E] focus:bg-white focus:ring-2 focus:ring-[#8EAF95]/25 cursor-pointer"
                 >
                   <option value="">All Therapists</option>
 
@@ -786,7 +810,7 @@ export default function AdminSchedulesPage() {
                   onChange={(event) =>
                     setRoomFilter(event.target.value)
                   }
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                  className="rounded-xl border border-[#D4E2D6] bg-[#F7FAF4] px-3.5 py-2.5 text-sm font-medium text-[#1F3D2E] outline-none transition hover:border-[#B8CEBC] focus:border-[#1F3D2E] focus:bg-white focus:ring-2 focus:ring-[#8EAF95]/25 cursor-pointer"
                 >
                   <option value="">All Rooms</option>
 
@@ -806,7 +830,7 @@ export default function AdminSchedulesPage() {
                   onChange={(event) =>
                     setStatusFilter(event.target.value)
                   }
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                  className="rounded-xl border border-[#D4E2D6] bg-[#F7FAF4] px-3.5 py-2.5 text-sm font-medium text-[#1F3D2E] outline-none transition hover:border-[#B8CEBC] focus:border-[#1F3D2E] focus:bg-white focus:ring-2 focus:ring-[#8EAF95]/25 cursor-pointer"
                 >
                   <option value="">All Statuses</option>
                   <option value="PLANNED">Scheduled</option>
@@ -821,12 +845,12 @@ export default function AdminSchedulesPage() {
               </div>
 
               {/* View toggle */}
-              <div className="flex items-center rounded-lg border border-slate-200 bg-slate-50 p-1">
+              <div className="flex items-center rounded-xl border border-[#D4E2D6] bg-[#EAF0E3]/75 p-1">
                 <button
                   onClick={() => setViewMode("day")}
-                  className={`flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition ${viewMode === "day"
-                      ? "bg-white text-slate-900 shadow-sm"
-                      : "text-slate-500 hover:text-slate-900"
+                  className={`flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition cursor-pointer ${viewMode === "day"
+                      ? "bg-[#1F3D2E] text-white shadow-xs"
+                      : "text-[#4C5C4E] hover:bg-white/60 hover:text-[#1F3D2E]"
                     }`}
                 >
                   <List className="h-4 w-4" />
@@ -835,9 +859,9 @@ export default function AdminSchedulesPage() {
 
                 <button
                   onClick={() => setViewMode("week")}
-                  className={`flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition ${viewMode === "week"
-                      ? "bg-white text-slate-900 shadow-sm"
-                      : "text-slate-500 hover:text-slate-900"
+                  className={`flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition cursor-pointer ${viewMode === "week"
+                      ? "bg-[#1F3D2E] text-white shadow-xs"
+                      : "text-[#4C5C4E] hover:bg-white/60 hover:text-[#1F3D2E]"
                     }`}
                 >
                   <LayoutGrid className="h-4 w-4" />
@@ -848,20 +872,20 @@ export default function AdminSchedulesPage() {
           </div>
 
           {/* Calendar navigation */}
-          <div className="mb-5 flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+          <div className="mb-5 flex flex-col gap-4 rounded-2xl border border-[#E7E1D5] bg-white px-5 py-4 shadow-xs sm:flex-row sm:items-center sm:justify-between">
             <button
               onClick={goPrevious}
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-50"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D4E2D6] bg-[#FAF8F2] text-[#1F3D2E] transition hover:border-[#1F3D2E] hover:bg-[#EAF0E3] cursor-pointer"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
 
             <div className="text-center">
-              <h2 className="text-lg font-semibold text-slate-900">
+              <h2 className="font-serif text-lg font-semibold tracking-tight text-[#1F3D2E] md:text-xl">
                 {scheduleTitle}
               </h2>
 
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 inline-flex items-center rounded-full border border-[#D4E2D6] bg-[#EAF0E3]/80 px-3 py-0.5 text-xs font-medium text-[#34765E]">
                 {viewMode === "day"
                   ? `${daySessions.length} scheduled session${daySessions.length === 1 ? "" : "s"
                   }`
@@ -872,7 +896,7 @@ export default function AdminSchedulesPage() {
 
             <button
               onClick={goNext}
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-50"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D4E2D6] bg-[#FAF8F2] text-[#1F3D2E] transition hover:border-[#1F3D2E] hover:bg-[#EAF0E3] cursor-pointer"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -880,31 +904,31 @@ export default function AdminSchedulesPage() {
 
           {/* Loading */}
           {loading ? (
-            <div className="flex min-h-[400px] items-center justify-center rounded-xl border border-slate-200 bg-white">
+            <div className="flex min-h-[400px] items-center justify-center rounded-2xl border border-[#E7E1D5] bg-white shadow-xs">
               <div className="text-center">
-                <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-emerald-600" />
+                <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-[#E7E1D5] border-t-[#1F3D2E]" />
 
-                <p className="text-sm text-slate-500">
+                <p className="text-sm font-medium text-[#6F7568]">
                   Loading schedule...
                 </p>
               </div>
             </div>
           ) : viewMode === "day" ? (
             /* ==================== DAY VIEW ==================== */
-            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-              <div className="border-b border-slate-200 bg-slate-50 px-5 py-4">
+            <div className="overflow-hidden rounded-2xl border border-[#E7E1D5] bg-white shadow-xs">
+              <div className="border-b border-[#E7E1D5] bg-[#EAF0E3]/65 px-5 py-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-semibold text-slate-900">
+                    <p className="text-sm font-semibold text-[#1F3D2E]">
                       Daily Timeline
                     </p>
 
-                    <p className="mt-1 text-xs text-slate-500">
+                    <p className="mt-0.5 text-xs text-[#6F7568]">
                       Clinic activities scheduled for this day
                     </p>
                   </div>
 
-                  <span className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm">
+                  <span className="rounded-full border border-[#C8DCCB] bg-white px-3 py-1 text-xs font-semibold text-[#1F3D2E] shadow-2xs">
                     {daySessions.length} sessions
                   </span>
                 </div>
@@ -912,46 +936,46 @@ export default function AdminSchedulesPage() {
 
               {daySessions.length === 0 ? (
                 <div className="flex min-h-[420px] flex-col items-center justify-center px-6 text-center">
-                  <div className="mb-4 rounded-full bg-slate-100 p-4">
-                    <CalendarDays className="h-7 w-7 text-slate-400" />
+                  <div className="mb-4 rounded-2xl border border-[#D4E2D6] bg-[#EAF0E3] p-4">
+                    <CalendarDays className="h-7 w-7 text-[#1F3D2E]" />
                   </div>
 
-                  <h3 className="text-base font-semibold text-slate-800">
+                  <h3 className="text-base font-semibold text-[#1F3D2E]">
                     No sessions scheduled
                   </h3>
 
-                  <p className="mt-1 max-w-md text-sm text-slate-500">
+                  <p className="mt-1 max-w-md text-sm text-[#6F7568]">
                     There are no therapy sessions matching the
                     selected filters for this date.
                   </p>
                 </div>
               ) : (
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-[#EFEBE0]">
                   {daySessions.map((session) => {
                     const conflicts = getConflicts(session);
 
                     return (
                       <div
                         key={session.id}
-                        className="flex gap-4 px-5 py-4 transition hover:bg-slate-50"
+                        className="flex gap-4 px-5 py-4 transition-colors duration-150 hover:bg-[#FAF8F2]/80"
                       >
                         {/* Time */}
                         <div className="w-24 shrink-0 pt-1 text-right">
-                          <p className="text-sm font-semibold text-slate-800">
+                          <p className="text-sm font-semibold text-[#1F3D2E] tabular-nums">
                             {formatTime(session.startTime)}
                           </p>
 
-                          <p className="mt-1 text-xs text-slate-400">
+                          <p className="mt-1 text-xs text-[#7D8C72] tabular-nums">
                             {formatTime(session.endTime)}
                           </p>
                         </div>
 
                         {/* Timeline */}
                         <div className="relative flex w-5 shrink-0 justify-center">
-                          <div className="absolute bottom-0 top-0 w-px bg-slate-200" />
+                          <div className="absolute bottom-0 top-0 w-px bg-[#D4E2D6]" />
 
                           <div
-                            className={`relative z-10 mt-1 h-3 w-3 rounded-full ring-4 ring-white ${getStatusDot(
+                            className={`relative z-10 mt-1.5 h-3 w-3 rounded-full ring-4 ring-[#FAF8F2] ${getStatusDot(
                               session.status,
                             )}`}
                           />
@@ -960,47 +984,54 @@ export default function AdminSchedulesPage() {
                         {/* Schedule card */}
                         <div className="min-w-0 flex-1">
                           <div
-                            className={`rounded-xl border p-4 ${conflicts.length > 0
-                                ? "border-amber-300 bg-amber-50/40"
-                                : "border-slate-200 bg-white"
+                            className={`rounded-xl border p-4 shadow-2xs transition-all duration-150 hover:shadow-xs ${conflicts.length > 0
+                                ? "border-[#E5B869] bg-[#FDF6E9] hover:border-[#D49B3D]"
+                                : "border-[#E7E1D5] bg-[#FCFBF8] hover:border-[#C8DCCB] hover:bg-white"
                               }`}
                           >
                             <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                               <div className="min-w-0">
                                 <div className="flex flex-wrap items-center gap-2">
-                                  <h3 className="font-semibold text-slate-900">
+                                  <h3 className="text-[15px] font-semibold text-[#1F3D2E]">
                                     {session.therapyName ||
                                       "Therapy Session"}
                                   </h3>
 
                                   <span
-                                    className={`rounded-full border px-2.5 py-1 text-xs font-medium ${getStatusClass(
+                                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${getStatusClass(
                                       session.status,
                                     )}`}
                                   >
+                                    <span
+                                      className={`h-1.5 w-1.5 rounded-full ${getStatusDot(
+                                        session.status,
+                                      )}`}
+                                    />
                                     {getStatusLabel(
                                       session.status,
                                     )}
                                   </span>
 
                                   {conflicts.length > 0 && (
-                                    <span className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700">
-                                      <AlertTriangle className="h-3 w-3" />
+                                    <span className="inline-flex items-center gap-1 rounded-full border border-[#E5B869] bg-[#FBF0D9] px-2.5 py-0.5 text-xs font-semibold text-[#9A5B13]">
+                                      <AlertTriangle className="h-3 w-3 text-[#C2781A]" />
                                       Conflict
                                     </span>
                                   )}
                                 </div>
 
                                 <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                                  <div className="flex items-center gap-2">
-                                    <UserRound className="h-4 w-4 text-slate-400" />
+                                  <div className="flex items-center gap-2.5">
+                                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#DCE8F5] text-[#365F91]">
+                                      <UserRound className="h-4 w-4" />
+                                    </div>
 
-                                    <div>
-                                      <p className="text-[11px] text-slate-400">
+                                    <div className="min-w-0">
+                                      <p className="text-[11px] font-medium text-[#7D8C72]">
                                         Patient
                                       </p>
 
-                                      <p className="text-sm font-medium text-slate-700">
+                                      <p className="truncate text-sm font-medium text-[#1F3D2E]">
                                         {getPatientName(
                                           session.patientId,
                                           patients,
@@ -1009,15 +1040,17 @@ export default function AdminSchedulesPage() {
                                     </div>
                                   </div>
 
-                                  <div className="flex items-center gap-2">
-                                    <Stethoscope className="h-4 w-4 text-slate-400" />
+                                  <div className="flex items-center gap-2.5">
+                                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#DCECE3] text-[#34765E]">
+                                      <Stethoscope className="h-4 w-4" />
+                                    </div>
 
-                                    <div>
-                                      <p className="text-[11px] text-slate-400">
+                                    <div className="min-w-0">
+                                      <p className="text-[11px] font-medium text-[#7D8C72]">
                                         Therapist
                                       </p>
 
-                                      <p className="text-sm font-medium text-slate-700">
+                                      <p className="truncate text-sm font-medium text-[#1F3D2E]">
                                         {getTherapistName(
                                           session.therapistId,
                                           therapists,
@@ -1026,15 +1059,17 @@ export default function AdminSchedulesPage() {
                                     </div>
                                   </div>
 
-                                  <div className="flex items-center gap-2">
-                                    <DoorOpen className="h-4 w-4 text-slate-400" />
+                                  <div className="flex items-center gap-2.5">
+                                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EDE1CF] text-[#936B43]">
+                                      <DoorOpen className="h-4 w-4" />
+                                    </div>
 
-                                    <div>
-                                      <p className="text-[11px] text-slate-400">
+                                    <div className="min-w-0">
+                                      <p className="text-[11px] font-medium text-[#7D8C72]">
                                         Room
                                       </p>
 
-                                      <p className="text-sm font-medium text-slate-700">
+                                      <p className="truncate text-sm font-medium text-[#1F3D2E]">
                                         {getRoomName(
                                           session.roomId,
                                           rooms,
@@ -1049,9 +1084,9 @@ export default function AdminSchedulesPage() {
                                 onClick={() =>
                                   setSelectedSession(session)
                                 }
-                                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+                                className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#C8DCCB] bg-[#FAF8F2] px-3.5 py-2 text-xs font-semibold text-[#1F3D2E] transition hover:border-[#1F3D2E] hover:bg-[#1F3D2E] hover:text-white cursor-pointer"
                               >
-                                <Eye className="h-4 w-4" />
+                                <Eye className="h-3.5 w-3.5" />
                                 View
                               </button>
                             </div>
@@ -1065,8 +1100,8 @@ export default function AdminSchedulesPage() {
             </div>
           ) : (
             /* ==================== WEEK VIEW ==================== */
-            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-              <div className="grid grid-cols-7 border-b border-slate-200">
+            <div className="overflow-hidden rounded-2xl border border-[#E7E1D5] bg-white shadow-xs">
+              <div className="grid grid-cols-7 border-b border-[#E7E1D5] bg-[#FAF8F2]">
                 {weekDates.map((date) => {
                   const dateString = toDateString(date);
 
@@ -1085,27 +1120,29 @@ export default function AdminSchedulesPage() {
                         setSelectedDate(date);
                         setViewMode("day");
                       }}
-                      className={`min-w-0 border-r border-slate-200 p-3 text-center transition last:border-r-0 ${selected
-                          ? "bg-emerald-50"
-                          : "hover:bg-slate-50"
+                      className={`min-w-0 border-r border-[#E7E1D5] p-3 text-center transition last:border-r-0 cursor-pointer ${selected
+                          ? "bg-[#EAF0E3]"
+                          : current
+                            ? "bg-[#F5EFE5]/60 hover:bg-[#EAF0E3]/60"
+                            : "hover:bg-[#EAF0E3]/45"
                         }`}
                     >
-                      <p className="text-xs font-medium uppercase text-slate-400">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7D8C72]">
                         {formatShortDay(date)}
                       </p>
 
                       <div
-                        className={`mx-auto mt-1 flex h-8 w-8 items-center justify-center rounded-full text-sm font-semibold ${current
-                            ? "bg-emerald-600 text-white"
+                        className={`mx-auto mt-1.5 flex h-8 w-8 items-center justify-center rounded-full text-sm font-semibold transition ${current
+                            ? "bg-[#1F3D2E] text-white shadow-xs"
                             : selected
-                              ? "bg-emerald-100 text-emerald-700"
-                              : "text-slate-800"
+                              ? "bg-[#DCECE3] text-[#1F3D2E] ring-1 ring-[#8EAF95]"
+                              : "text-[#1F3D2E]"
                           }`}
                       >
                         {formatDayNumber(date)}
                       </div>
 
-                      <p className="mt-1 text-[11px] text-slate-400">
+                      <p className="mt-1 text-[11px] font-medium text-[#6F7568]">
                         {dateSessions.length} session
                         {dateSessions.length === 1 ? "" : "s"}
                       </p>
@@ -1114,7 +1151,7 @@ export default function AdminSchedulesPage() {
                 })}
               </div>
 
-              <div className="grid grid-cols-7 divide-x divide-slate-200">
+              <div className="grid grid-cols-7 divide-x divide-[#EFEBE0]">
                 {weekDates.map((date) => {
                   const dateString = toDateString(date);
 
@@ -1123,19 +1160,24 @@ export default function AdminSchedulesPage() {
                       session.sessionDate === dateString,
                   );
 
+                  const selected = isSameDate(date, selectedDate);
+
                   return (
                     <div
                       key={dateString}
-                      className="min-h-[500px] bg-white p-2"
+                      className={`min-h-[500px] p-2.5 ${selected
+                          ? "bg-[#F7FAF4]/60"
+                          : "bg-white"
+                        }`}
                     >
                       {dateSessions.length === 0 ? (
                         <div className="flex h-full min-h-[480px] items-center justify-center">
-                          <span className="text-xs text-slate-300">
+                          <span className="text-xs font-medium text-[#B3B9AE]">
                             No sessions
                           </span>
                         </div>
                       ) : (
-                        <div className="space-y-2">
+                        <div className="space-y-2.5">
                           {dateSessions.map((session) => {
                             const conflicts =
                               getConflicts(session);
@@ -1146,39 +1188,39 @@ export default function AdminSchedulesPage() {
                                 onClick={() =>
                                   setSelectedSession(session)
                                 }
-                                className={`w-full rounded-lg border p-3 text-left transition hover:-translate-y-0.5 hover:shadow-sm ${conflicts.length > 0
-                                    ? "border-amber-300 bg-amber-50"
-                                    : "border-slate-200 bg-slate-50 hover:bg-white"
-                                  }`}
+                                className={`w-full rounded-xl border p-3 text-left transition-all duration-150 hover:-translate-y-0.5 hover:shadow-sm cursor-pointer ${getWeekCardClass(
+                                  session.status,
+                                  conflicts.length > 0,
+                                )}`}
                               >
                                 <div className="flex items-center justify-between gap-2">
-                                  <span className="text-xs font-semibold text-slate-700">
+                                  <span className="text-xs font-semibold text-[#1F3D2E] tabular-nums">
                                     {formatTime(
                                       session.startTime,
                                     )}
                                   </span>
 
                                   <span
-                                    className={`h-2 w-2 rounded-full ${getStatusDot(
+                                    className={`h-2.5 w-2.5 rounded-full ring-2 ring-white ${getStatusDot(
                                       session.status,
                                     )}`}
                                   />
                                 </div>
 
-                                <p className="mt-2 line-clamp-2 text-sm font-semibold text-slate-900">
+                                <p className="mt-2 line-clamp-2 text-sm font-semibold text-[#1F3D2E]">
                                   {session.therapyName ||
                                     "Therapy Session"}
                                 </p>
 
-                                <p className="mt-1 truncate text-xs text-slate-500">
+                                <p className="mt-1 truncate text-xs font-medium text-[#546458]">
                                   {getPatientName(
                                     session.patientId,
                                     patients,
                                   )}
                                 </p>
 
-                                <div className="mt-2 flex items-center gap-1 text-[11px] text-slate-400">
-                                  <DoorOpen className="h-3 w-3" />
+                                <div className="mt-2 flex items-center gap-1 text-[11px] font-medium text-[#7D8C72]">
+                                  <DoorOpen className="h-3 w-3 text-[#A46A4C]" />
 
                                   {getRoomName(
                                     session.roomId,
@@ -1187,8 +1229,8 @@ export default function AdminSchedulesPage() {
                                 </div>
 
                                 {conflicts.length > 0 && (
-                                  <div className="mt-2 flex items-center gap-1 text-[11px] font-medium text-amber-700">
-                                    <AlertTriangle className="h-3 w-3" />
+                                  <div className="mt-2 inline-flex items-center gap-1 rounded-md border border-[#E5B869] bg-[#FBF0D9] px-2 py-0.5 text-[11px] font-semibold text-[#9A5B13]">
+                                    <AlertTriangle className="h-3 w-3 text-[#C2781A]" />
                                     Scheduling conflict
                                   </div>
                                 )}
@@ -1205,33 +1247,33 @@ export default function AdminSchedulesPage() {
           )}
 
           {/* Legend */}
-          <div className="mt-5 flex flex-wrap items-center gap-4 rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
-            <span className="text-xs font-semibold text-slate-600">
+          <div className="mt-5 flex flex-wrap items-center gap-5 rounded-2xl border border-[#E7E1D5] bg-white px-5 py-3.5 shadow-xs">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#1F3D2E]">
               Status:
             </span>
 
-            <div className="flex items-center gap-2 text-xs text-slate-500">
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-400" />
+            <div className="flex items-center gap-2 text-xs font-medium text-[#4C5C4E]">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#7D8C72]" />
               Scheduled
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-slate-500">
-              <span className="h-2.5 w-2.5 rounded-full bg-blue-500" />
+            <div className="flex items-center gap-2 text-xs font-medium text-[#4C5C4E]">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#365F91]" />
               In Progress
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-slate-500">
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+            <div className="flex items-center gap-2 text-xs font-medium text-[#4C5C4E]">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#34765E]" />
               Completed
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-slate-500">
-              <span className="h-2.5 w-2.5 rounded-full bg-red-500" />
+            <div className="flex items-center gap-2 text-xs font-medium text-[#4C5C4E]">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#9A5145]" />
               Cancelled
             </div>
 
-            <div className="ml-auto flex items-center gap-2 text-xs text-amber-700">
-              <AlertTriangle className="h-3.5 w-3.5" />
+            <div className="ml-auto flex items-center gap-1.5 rounded-full border border-[#E5B869] bg-[#FDF6E9] px-3 py-1 text-xs font-semibold text-[#9A5B13]">
+              <AlertTriangle className="h-3.5 w-3.5 text-[#C2781A]" />
               Scheduling conflict
             </div>
           </div>
@@ -1241,20 +1283,20 @@ export default function AdminSchedulesPage() {
       {/* ==================== VIEW SCHEDULE MODAL ==================== */}
       {selectedSession && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F3D2E]/45 p-4 backdrop-blur-xs"
           onClick={() => setSelectedSession(null)}
         >
           <div
-            className="w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl"
+            className="w-full max-w-lg overflow-hidden rounded-3xl border border-[#E7E1D5] bg-white shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-start justify-between border-b border-slate-200 px-6 py-5">
+            <div className="flex items-start justify-between border-b border-[#E7E1D5] bg-[#F8F6F0] px-6 py-5">
               <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-emerald-600">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A46A4C]">
                   Schedule Details
                 </p>
 
-                <h2 className="mt-1 text-xl font-bold text-slate-900">
+                <h2 className="mt-1 font-serif text-xl font-semibold tracking-tight text-[#1F3D2E]">
                   {selectedSession.therapyName ||
                     "Therapy Session"}
                 </h2>
@@ -1262,7 +1304,7 @@ export default function AdminSchedulesPage() {
 
               <button
                 onClick={() => setSelectedSession(null)}
-                className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+                className="rounded-xl p-2 text-[#6F7568] transition hover:bg-[#EAF0E3] hover:text-[#1F3D2E] cursor-pointer"
               >
                 <span className="text-xl leading-none">×</span>
               </button>
@@ -1271,32 +1313,37 @@ export default function AdminSchedulesPage() {
             <div className="space-y-5 p-6">
               <div className="flex items-center justify-between">
                 <span
-                  className={`rounded-full border px-3 py-1.5 text-xs font-medium ${getStatusClass(
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${getStatusClass(
                     selectedSession.status,
                   )}`}
                 >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${getStatusDot(
+                      selectedSession.status,
+                    )}`}
+                  />
                   {getStatusLabel(selectedSession.status)}
                 </span>
 
                 {getConflicts(selectedSession).length > 0 && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-700">
-                    <AlertTriangle className="h-3.5 w-3.5" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5B869] bg-[#FDF6E9] px-3 py-1 text-xs font-semibold text-[#9A5B13]">
+                    <AlertTriangle className="h-3.5 w-3.5 text-[#C2781A]" />
                     Scheduling Conflict
                   </span>
                 )}
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-                <div className="rounded-xl bg-slate-50 p-4">
-                  <div className="flex items-center gap-2 text-slate-400">
+                <div className="rounded-xl border border-[#D5E1F0] bg-[#EEF3FA]/70 p-4">
+                  <div className="flex items-center gap-2 text-[#365F91]">
                     <UserRound className="h-4 w-4" />
 
-                    <span className="text-xs">
+                    <span className="text-xs font-semibold">
                       Patient
                     </span>
                   </div>
 
-                  <p className="mt-2 text-sm font-semibold text-slate-800">
+                  <p className="mt-2 text-sm font-semibold text-[#1F3D2E]">
                     {getPatientName(
                       selectedSession.patientId,
                       patients,
@@ -1304,16 +1351,16 @@ export default function AdminSchedulesPage() {
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-slate-50 p-4">
-                  <div className="flex items-center gap-2 text-slate-400">
+                <div className="rounded-xl border border-[#CFE4D9] bg-[#EAF3EF]/70 p-4">
+                  <div className="flex items-center gap-2 text-[#34765E]">
                     <Stethoscope className="h-4 w-4" />
 
-                    <span className="text-xs">
+                    <span className="text-xs font-semibold">
                       Therapist
                     </span>
                   </div>
 
-                  <p className="mt-2 text-sm font-semibold text-slate-800">
+                  <p className="mt-2 text-sm font-semibold text-[#1F3D2E]">
                     {getTherapistName(
                       selectedSession.therapistId,
                       therapists,
@@ -1321,16 +1368,16 @@ export default function AdminSchedulesPage() {
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-slate-50 p-4">
-                  <div className="flex items-center gap-2 text-slate-400">
+                <div className="rounded-xl border border-[#E9DCC8] bg-[#F5EFE5]/70 p-4">
+                  <div className="flex items-center gap-2 text-[#936B43]">
                     <DoorOpen className="h-4 w-4" />
 
-                    <span className="text-xs">
+                    <span className="text-xs font-semibold">
                       Room
                     </span>
                   </div>
 
-                  <p className="mt-2 text-sm font-semibold text-slate-800">
+                  <p className="mt-2 text-sm font-semibold text-[#1F3D2E]">
                     {getRoomName(
                       selectedSession.roomId,
                       rooms,
@@ -1338,16 +1385,16 @@ export default function AdminSchedulesPage() {
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-slate-50 p-4">
-                  <div className="flex items-center gap-2 text-slate-400">
+                <div className="rounded-xl border border-[#DED6ED] bg-[#F0EDF7]/70 p-4">
+                  <div className="flex items-center gap-2 text-[#76649A]">
                     <Clock3 className="h-4 w-4" />
 
-                    <span className="text-xs">
+                    <span className="text-xs font-semibold">
                       Time
                     </span>
                   </div>
 
-                  <p className="mt-2 text-sm font-semibold text-slate-800">
+                  <p className="mt-2 text-sm font-semibold text-[#1F3D2E] tabular-nums">
                     {formatTime(selectedSession.startTime)}
                     {" – "}
                     {formatTime(selectedSession.endTime)}
@@ -1355,12 +1402,12 @@ export default function AdminSchedulesPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 p-4">
-                <p className="text-xs font-medium text-slate-400">
+              <div className="rounded-xl border border-[#E7E1D5] bg-[#FAF8F2] p-4">
+                <p className="text-xs font-medium text-[#7D8C72]">
                   Scheduled Date
                 </p>
 
-                <p className="mt-1 text-sm font-semibold text-slate-800">
+                <p className="mt-1 text-sm font-semibold text-[#1F3D2E]">
                   {formatDate(selectedSession.sessionDate)}
                 </p>
               </div>
@@ -1370,22 +1417,22 @@ export default function AdminSchedulesPage() {
                   const conflictDetails = getConflictDetails(selectedSession);
 
                   return (
-                    <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
+                    <div className="rounded-xl border border-[#E5B869] bg-[#FDF6E9] p-4">
                       <div className="flex gap-3">
-                        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+                        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#C2781A]" />
 
                         <div className="min-w-0">
-                          <p className="text-sm font-semibold text-amber-800">
+                          <p className="text-sm font-semibold text-[#8A4F0F]">
                             Scheduling conflict detected
                           </p>
 
                           {conflictDetails.therapistConflicts.length > 0 && (
                             <div className="mt-2">
-                              <p className="text-xs font-semibold text-amber-800">
+                              <p className="text-xs font-semibold text-[#8A4F0F]">
                                 Therapist conflict
                               </p>
 
-                              <p className="mt-1 text-xs leading-5 text-amber-700">
+                              <p className="mt-1 text-xs leading-5 text-[#9A5B13]">
                                 {getTherapistName(
                                   selectedSession.therapistId,
                                   therapists,
@@ -1397,11 +1444,11 @@ export default function AdminSchedulesPage() {
 
                           {conflictDetails.roomCapacityExceeded && (
                             <div className="mt-3">
-                              <p className="text-xs font-semibold text-amber-800">
+                              <p className="text-xs font-semibold text-[#8A4F0F]">
                                 Room capacity exceeded
                               </p>
 
-                              <p className="mt-1 text-xs leading-5 text-amber-700">
+                              <p className="mt-1 text-xs leading-5 text-[#9A5B13]">
                                 {getRoomName(selectedSession.roomId, rooms)} has{" "}
                                 {conflictDetails.roomCapacity} beds, but{" "}
                                 {conflictDetails.roomOverlaps.length + 1} sessions
@@ -1416,10 +1463,10 @@ export default function AdminSchedulesPage() {
                 })()
               )}
 
-              <div className="flex justify-end border-t border-slate-100 pt-4">
+              <div className="flex justify-end border-t border-[#EFEBE0] pt-4">
                 <button
                   onClick={() => setSelectedSession(null)}
-                  className="rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800"
+                  className="rounded-xl bg-[#1F3D2E] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#173F32] cursor-pointer"
                 >
                   Close
                 </button>

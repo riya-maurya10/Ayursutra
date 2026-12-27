@@ -5,6 +5,7 @@ import {
   CalendarDays,
   CheckCircle2,
   ClipboardList,
+  Clock3,
   Leaf,
   UserRound,
   Utensils,
@@ -263,57 +264,58 @@ function PatientDashboard() {
   );
 
   return (
-    <div className="min-h-full bg-[#F7F6F0] text-[#173D2D]">
-      <main className="mx-auto w-full max-w-[1440px] px-5 py-7 sm:px-7 lg:px-10 lg:py-9">
+    <div className="min-h-full bg-[#F8F6F0] text-[#173D2D]">
+      <main className="mx-auto w-full max-w-[1440px] space-y-6 px-5 py-6 sm:px-7 lg:px-10 lg:py-8">
         {/* Welcome */}
-        <section className="relative mb-8 overflow-hidden rounded-[28px] bg-[#173D2D] px-6 py-7 text-white shadow-sm sm:px-8 sm:py-8">
-          <div className="pointer-events-none absolute -right-12 -top-24 h-64 w-64 rounded-full border border-white/10" />
-          <div className="pointer-events-none absolute -bottom-36 right-36 h-64 w-64 rounded-full border border-white/10" />
+        <section className="relative overflow-hidden rounded-[26px] border border-[#1F3D2E] bg-[#173D2D] px-6 py-7 text-white shadow-sm sm:px-8 sm:py-8">
+          <div className="pointer-events-none absolute -right-12 -top-24 h-64 w-64 rounded-full border border-white/10 bg-white/[0.03]" />
+          <div className="pointer-events-none absolute -bottom-36 right-36 h-64 w-64 rounded-full border border-white/10 bg-white/[0.02]" />
 
           <div className="relative flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-            <div>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#DCD7A5]">
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#DCE0BA]">
                 Patient dashboard
               </p>
-              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                Welcome back, {firstName}
+              <h1 className="mt-2 text-2xl font-semibold leading-[1.15] tracking-tight text-white/95 sm:text-[34px]">
+                Welcome back,{" "}
+                <span className="font-bold text-[#F3EFCE]">{firstName}</span>
               </h1>
-              <p className="mt-2 text-sm text-white/70">
+              <p className="mt-2 text-sm leading-relaxed text-white/75 sm:text-[15px]">
                 Your care journey, all in one place.
               </p>
             </div>
 
-            <div className="inline-flex items-center gap-2 self-start rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs text-white/85 sm:self-auto">
+            <div className="inline-flex w-fit shrink-0 items-center gap-2 self-start rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-medium text-white/90 sm:self-auto">
               <CalendarDays size={15} />
-              {formattedToday}
+              <span>{formattedToday}</span>
             </div>
           </div>
         </section>
 
         {/* Profile completion appears instead of a separate profile quick-link */}
         {showProfileCompletion && (
-          <section className="mb-7 rounded-2xl border border-[#DCDDD3] bg-white p-5 sm:p-6">
+          <section className="rounded-2xl border border-[#C9DBC2] bg-white p-5 shadow-sm sm:p-6">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#EEF1E8] text-[#536B43]">
-                  <UserRound size={21} />
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#D4DFCD] bg-[#EEF1E8] text-[#1F3D2E]">
+                  <UserRound size={20} />
                 </div>
-                <div>
-                  <h2 className="font-semibold text-[#173D2D]">
+                <div className="min-w-0">
+                  <h2 className="text-base font-semibold tracking-tight text-[#173D2D] sm:text-lg">
                     Complete your patient profile
                   </h2>
-                  <p className="mt-1 max-w-2xl text-sm leading-6 text-[#718078]">
+                  <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#6B7468]">
                     Add your basic health information so your AyurSutra care
                     team can keep your patient record up to date.
                   </p>
-                  <div className="mt-4 flex items-center gap-3">
-                    <div className="h-2 w-40 max-w-[55vw] overflow-hidden rounded-full bg-[#E9EBE3]">
+                  <div className="mt-3.5 flex flex-wrap items-center gap-3">
+                    <div className="h-2.5 w-48 max-w-[60vw] overflow-hidden rounded-full bg-[#EAEDE3]">
                       <div
-                        className="h-full rounded-full bg-[#71834F] transition-all"
+                        className="h-full rounded-full bg-[#1F3D2E] transition-all duration-300"
                         style={{ width: `${profileCompletion}%` }}
                       />
                     </div>
-                    <span className="text-xs font-semibold tabular-nums text-[#536B43]">
+                    <span className="rounded-full border border-[#D4DFCD] bg-[#EEF1E8] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-[#1F3D2E]">
                       {profileCompletion}% complete
                     </span>
                   </div>
@@ -323,7 +325,7 @@ function PatientDashboard() {
               <button
                 type="button"
                 onClick={() => navigate("/patient/profile")}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#173D2D] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#24533F]"
+                className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#1F3D2E] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#294C3A] sm:w-auto cursor-pointer"
               >
                 Complete profile <ArrowRight size={16} />
               </button>
@@ -332,13 +334,13 @@ function PatientDashboard() {
         )}
 
         {/* Quick links */}
-        <section className="mb-8">
+        <section>
           <div className="mb-4 flex items-end justify-between gap-3">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#71834F]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A46A4C]">
                 Quick access
               </p>
-              <h2 className="mt-1 text-xl font-semibold text-[#173D2D] sm:text-2xl">
+              <h2 className="mt-1 text-xl font-semibold tracking-tight text-[#173D2D] sm:text-2xl">
                 Your care at a glance
               </h2>
             </div>
@@ -361,28 +363,29 @@ function PatientDashboard() {
                     key={link.path}
                     type="button"
                     onClick={() => navigate(link.path)}
-                    className="group flex min-h-[178px] flex-col rounded-2xl border border-[#E1E1D8] bg-white p-5 text-left shadow-[0_2px_10px_rgba(23,61,45,0.025)] transition duration-200 hover:-translate-y-1 hover:border-[#B8C3AF] hover:shadow-[0_12px_28px_rgba(23,61,45,0.08)] sm:p-6"
+                    className="group flex h-full min-h-[168px] flex-col justify-between rounded-2xl border border-[#DCE2D4] bg-white p-5 text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#9EB49E] hover:shadow-md sm:p-6 cursor-pointer"
                   >
                     <div className="flex w-full items-center justify-between">
                       <span
-                        className={`flex h-11 w-11 items-center justify-center rounded-2xl ${link.iconBg} ${link.iconColor}`}
+                        className={`flex h-11 w-11 items-center justify-center rounded-xl border border-black/5 ${link.iconBg} ${link.iconColor}`}
                       >
-                        <Icon size={21} />
+                        <Icon size={20} />
                       </span>
-                      <ArrowRight
-                        size={18}
-                        className="text-[#A0AA9A] transition group-hover:translate-x-1 group-hover:text-[#356B4B]"
-                      />
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F8F6F0] text-[#6B8771] transition group-hover:translate-x-0.5 group-hover:bg-[#1F3D2E] group-hover:text-white">
+                        <ArrowRight size={16} />
+                      </span>
                     </div>
-                    <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#829078]">
-                      {link.eyebrow}
-                    </p>
-                    <h3 className="mt-1 text-base font-semibold text-[#173D2D]">
-                      {link.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-5 text-[#778078]">
-                      {link.description}
-                    </p>
+                    <div className="mt-5">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6B8771]">
+                        {link.eyebrow}
+                      </p>
+                      <h3 className="mt-1 text-lg font-semibold tracking-tight text-[#173D2D]">
+                        {link.title}
+                      </h3>
+                      <p className="mt-1 text-sm leading-relaxed text-[#6B7468]">
+                        {link.description}
+                      </p>
+                    </div>
                   </button>
                 );
               })}
@@ -391,171 +394,197 @@ function PatientDashboard() {
 
         {/* Diet plan and supporting care panel */}
         <section className="grid items-stretch gap-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(280px,0.75fr)]">
-          <div className="overflow-hidden rounded-2xl border border-[#E1E1D8] bg-white">
-            <div className="flex flex-col gap-3 border-b border-[#ECECE5] p-5 sm:flex-row sm:items-start sm:justify-between sm:p-6">
-              <div>
-                <div className="flex items-center gap-2 text-[#71834F]">
-                  <Utensils size={16} />
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em]">
+          <div className="flex flex-col overflow-hidden rounded-2xl border border-[#DCE2D4] bg-white shadow-sm">
+            <div className="flex flex-col gap-3 border-b border-[#ECEFE6] bg-[#FAF9F4] p-5 sm:flex-row sm:items-start sm:justify-between sm:p-6">
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EEF1E8] text-[#1F3D2E]">
+                    <Utensils size={14} />
+                  </span>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6B8771]">
                     Daily nutrition
                   </p>
                 </div>
-                <h2 className="mt-2 text-xl font-semibold text-[#173D2D]">
+                <h2 className="mt-2 text-xl font-semibold tracking-tight text-[#173D2D] sm:text-[22px]">
                   Today&apos;s diet plan
                 </h2>
 
                 {loadingDietPlans ? (
-                  <p className="mt-1.5 text-sm text-[#778078]">
+                  <p className="mt-1.5 text-sm text-[#6B7468]">
                     Loading your dietary plan...
                   </p>
                 ) : currentDietPlan ? (
-                  <>
-                    <p className="mt-1.5 text-sm font-medium text-[#315A46]">
+                  <div className="mt-1.5 space-y-1">
+                    <p className="text-sm font-semibold text-[#1F3D2E]">
                       {currentDietPlan.planName}
                     </p>
-                    <p className="mt-1 text-xs text-[#8A918B]">
-                      {formatDate(currentDietPlan.startDate)} –{" "}
-                      {formatDate(currentDietPlan.endDate)}
-                      {currentDietDay?.dayNumber
-                        ? ` · Day ${currentDietDay.dayNumber}`
-                        : ""}
+                    <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[#766F63]">
+                      <CalendarDays size={13} className="text-[#6B8771]" />
+                      <span>
+                        {formatDate(currentDietPlan.startDate)} –{" "}
+                        {formatDate(currentDietPlan.endDate)}
+                        {currentDietDay?.dayNumber
+                          ? ` · Day ${currentDietDay.dayNumber}`
+                          : ""}
+                      </span>
                     </p>
-                  </>
+                  </div>
                 ) : (
-                  <p className="mt-1.5 text-sm text-[#778078]">
+                  <p className="mt-1.5 text-sm text-[#6B7468]">
                     Your prescribed meals will appear here.
                   </p>
                 )}
               </div>
 
               {currentDietPlan?.status && (
-                <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#EEF3E9] px-3 py-1.5 text-xs font-medium text-[#48623D]">
+                <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-[#C9DBC2] bg-[#EEF1E8] px-3 py-1 text-xs font-semibold text-[#1F3D2E]">
                   <CheckCircle2 size={13} />
                   {currentDietPlan.status}
                 </span>
               )}
             </div>
 
-            <div className="p-5 sm:p-6">
-              {loadingDietPlans ? (
-                <div className="flex min-h-[190px] items-center justify-center">
-                  <p className="text-sm text-[#778078]">
-                    Fetching your meals...
-                  </p>
-                </div>
-              ) : !currentDietPlan ? (
-                <div className="flex min-h-[190px] flex-col items-center justify-center rounded-xl bg-[#FAFAF7] px-5 text-center">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#EEF1E8] text-[#71834F]">
-                    <Leaf size={21} />
-                  </span>
-                  <h3 className="mt-4 text-sm font-semibold text-[#4E463D]">
-                    No diet plan assigned yet
-                  </h3>
-                  <p className="mt-1 max-w-sm text-xs leading-5 text-[#91897C]">
-                    Your diet recommendations will be available here once a
-                    plan has been prescribed by your care team.
-                  </p>
-                </div>
-              ) : !currentDietDay ? (
-                <div className="flex min-h-[190px] flex-col items-center justify-center rounded-xl bg-[#FAFAF7] px-5 text-center">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#EEF1E8] text-[#71834F]">
-                    <CalendarDays size={20} />
-                  </span>
-                  <h3 className="mt-4 text-sm font-semibold text-[#4E463D]">
-                    No meals scheduled for today
-                  </h3>
-                  <p className="mt-1 max-w-sm text-xs leading-5 text-[#91897C]">
-                    Open your full diet plan to review the complete schedule.
-                  </p>
-                </div>
-              ) : meals.length === 0 ? (
-                <div className="rounded-xl bg-[#FAFAF7] px-5 py-10 text-center text-sm text-[#778078]">
-                  No meal details have been added for today.
-                </div>
-              ) : (
-                <div className="divide-y divide-[#ECECE5]">
-                  {meals.map((meal, index) => (
-                    <div
-                      key={`${meal.mealType}-${meal.sequenceOrder}-${index}`}
-                      className="flex flex-col gap-2 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between sm:gap-5"
-                    >
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-sm font-semibold capitalize text-[#173D2D]">
-                            {meal.mealType}
-                          </h3>
-                          {meal.restrictions && (
-                            <span className="rounded-full bg-[#F7F0E7] px-2 py-0.5 text-[10px] font-medium text-[#8A6540]">
-                              Dietary note
+            <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+              <div>
+                {loadingDietPlans ? (
+                  <div className="flex min-h-[200px] flex-col items-center justify-center rounded-xl border border-[#ECEFE6] bg-[#FAF9F4] px-5 text-center">
+                    <div className="h-8 w-8 animate-spin rounded-full border-3 border-[#DCE5D5] border-t-[#1F3D2E]" />
+                    <p className="mt-3 text-sm font-medium text-[#6B7468]">
+                      Fetching your meals...
+                    </p>
+                  </div>
+                ) : !currentDietPlan ? (
+                  <div className="flex min-h-[200px] flex-col items-center justify-center rounded-xl border border-dashed border-[#D6DDD0] bg-[#FAF9F4] px-5 py-8 text-center">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF1E8] text-[#6B8771]">
+                      <Leaf size={21} />
+                    </span>
+                    <h3 className="mt-4 text-sm font-semibold text-[#173D2D]">
+                      No diet plan assigned yet
+                    </h3>
+                    <p className="mt-1 max-w-sm text-xs leading-5 text-[#766F63]">
+                      Your diet recommendations will be available here once a
+                      plan has been prescribed by your care team.
+                    </p>
+                  </div>
+                ) : !currentDietDay ? (
+                  <div className="flex min-h-[200px] flex-col items-center justify-center rounded-xl border border-dashed border-[#D6DDD0] bg-[#FAF9F4] px-5 py-8 text-center">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF1E8] text-[#6B8771]">
+                      <CalendarDays size={20} />
+                    </span>
+                    <h3 className="mt-4 text-sm font-semibold text-[#173D2D]">
+                      No meals scheduled for today
+                    </h3>
+                    <p className="mt-1 max-w-sm text-xs leading-5 text-[#766F63]">
+                      Open your full diet plan to review the complete schedule.
+                    </p>
+                  </div>
+                ) : meals.length === 0 ? (
+                  <div className="flex min-h-[160px] flex-col items-center justify-center rounded-xl border border-dashed border-[#D6DDD0] bg-[#FAF9F4] px-5 py-8 text-center">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EEF1E8] text-[#6B8771]">
+                      <Utensils size={18} />
+                    </span>
+                    <p className="mt-3 text-sm font-medium text-[#6B7468]">
+                      No meal details have been added for today.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {meals.map((meal, index) => (
+                      <div
+                        key={`${meal.mealType}-${meal.sequenceOrder}-${index}`}
+                        className="rounded-xl border border-[#E5E8DE] bg-[#FCFBF8] p-4 transition hover:border-[#C9DBC2]"
+                      >
+                        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <h3 className="text-[15px] font-semibold capitalize text-[#173D2D]">
+                                {meal.mealType}
+                              </h3>
+                              {meal.restrictions && (
+                                <span className="rounded-full border border-[#EEDCCB] bg-[#FBF1E8] px-2.5 py-0.5 text-[11px] font-medium text-[#A46A4C]">
+                                  Dietary note
+                                </span>
+                              )}
+                            </div>
+                            {meal.foodItems && (
+                              <p className="mt-1.5 break-words text-sm leading-relaxed text-[#374338]">
+                                {meal.foodItems}
+                              </p>
+                            )}
+                            {meal.instructions && (
+                              <p className="mt-1.5 break-words text-xs leading-5 text-[#6B7468]">
+                                {meal.instructions}
+                              </p>
+                            )}
+                            {meal.restrictions && (
+                              <p className="mt-2 break-words rounded-lg border border-[#EEDCCB] bg-[#FBF1E8]/80 px-3 py-2 text-xs leading-5 text-[#8A5636]">
+                                Note: {meal.restrictions}
+                              </p>
+                            )}
+                          </div>
+                          {meal.mealTime && (
+                            <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-[#D8E1D1] bg-[#EEF1E8] px-3 py-1 text-xs font-semibold text-[#1F3D2E]">
+                              <Clock3 size={12} />
+                              {meal.mealTime}
                             </span>
                           )}
                         </div>
-                        {meal.foodItems && (
-                          <p className="mt-1.5 text-sm leading-5 text-[#59675D]">
-                            {meal.foodItems}
-                          </p>
-                        )}
-                        {meal.instructions && (
-                          <p className="mt-1 text-xs leading-5 text-[#899087]">
-                            {meal.instructions}
-                          </p>
-                        )}
-                        {meal.restrictions && (
-                          <p className="mt-1 text-xs leading-5 text-[#8A6540]">
-                            Note: {meal.restrictions}
-                          </p>
-                        )}
                       </div>
-                      {meal.mealTime && (
-                        <span className="w-fit shrink-0 rounded-full bg-[#F2F3ED] px-3 py-1 text-xs font-medium text-[#687568]">
-                          {meal.mealTime}
-                        </span>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              )}
+                    ))}
+                  </div>
+                )}
+              </div>
 
-              <div className="mt-5 border-t border-[#ECECE5] pt-4">
+              <div className="mt-5 border-t border-[#ECEFE6] pt-4">
                 <button
                   type="button"
                   onClick={() => navigate("/patient/diet-plan")}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#173D2D] transition hover:text-[#71834F]"
+                  className="group inline-flex items-center gap-2 text-sm font-semibold text-[#1F3D2E] transition hover:text-[#6B8771] cursor-pointer"
                 >
-                  View full diet plan <ArrowRight size={16} />
+                  View full diet plan{" "}
+                  <ArrowRight
+                    size={16}
+                    className="transition group-hover:translate-x-0.5"
+                  />
                 </button>
               </div>
             </div>
           </div>
 
-          <aside className="flex flex-col justify-between rounded-2xl bg-[#EAEDE3] p-6 sm:p-7">
-            <div>
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-[#536B43]">
-                <Wind size={21} />
+          <aside className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#D4DFCD] bg-[#EAEDE3] p-6 shadow-sm sm:p-7">
+            <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-white/25" />
+
+            <div className="relative">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#D4DFCD] bg-white text-[#1F3D2E] shadow-2xs">
+                <Wind size={20} />
               </span>
-              <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#71834F]">
+              <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6B8771]">
                 A note for your day
               </p>
-              <h2 className="mt-2 text-2xl font-semibold leading-tight text-[#173D2D]">
+              <h2 className="mt-2 font-serif text-2xl font-semibold leading-snug tracking-tight text-[#173D2D]">
                 Consistency matters more than perfection.
               </h2>
-              <p className="mt-3 text-sm leading-6 text-[#667368]">
+              <p className="mt-3 text-sm leading-7 text-[#4F5B4E]">
                 Use your prescribed care plan as your guide. If you have
                 questions about meals, therapies, or daily instructions,
                 connect with your AyurSutra care team.
               </p>
             </div>
 
-            <div className="mt-8 border-t border-[#D7DDCF] pt-5">
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#829078]">
+            <div className="relative mt-8 border-t border-[#D3DCC8] pt-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6B8771]">
                 Need to check your schedule?
               </p>
               <button
                 type="button"
                 onClick={() => navigate("/patient/sessions")}
-                className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[#173D2D] hover:text-[#71834F]"
+                className="group mt-2.5 inline-flex w-full items-center justify-between rounded-xl border border-[#C8D6BF] bg-white px-4 py-2.5 text-sm font-semibold text-[#1F3D2E] shadow-2xs transition hover:border-[#1F3D2E] hover:bg-[#1F3D2E] hover:text-white cursor-pointer"
               >
-                View my sessions <ArrowRight size={16} />
+                <span>View my sessions</span>
+                <ArrowRight
+                  size={16}
+                  className="transition group-hover:translate-x-0.5"
+                />
               </button>
             </div>
           </aside>

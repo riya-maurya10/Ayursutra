@@ -103,37 +103,81 @@ export default function ReceptionistAppointmentsPage() {
 
       {/* Metrics Row */}
       {stats && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="rounded-2xl border border-blue-200 bg-blue-50/50 p-4 shadow-xs">
-            <span className="text-[11px] font-medium text-blue-800 flex items-center gap-1">
-              <CalendarDays size={13} /> Today's Appointments
-            </span>
-            <div className="mt-1 text-2xl font-bold text-blue-900">{stats.todayCount}</div>
-            <span className="text-[10px] text-blue-700">Scheduled for today</span>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-2xl border border-[#D5E1F0] bg-[#EEF3FA] p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#C2D4EB] hover:shadow-md">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <span className="text-xs font-medium text-[#365F91]">
+                  Today's Appointments
+                </span>
+                <div className="mt-1.5 text-2xl font-semibold tracking-tight text-[#274973] tabular-nums">
+                  {stats.todayCount}
+                </div>
+                <span className="mt-1 block text-[11px] text-[#4E6D94]">
+                  Scheduled for today
+                </span>
+              </div>
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#DCE8F5] text-[#365F91]">
+                <CalendarDays size={18} />
+              </div>
+            </div>
           </div>
 
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/50 p-4 shadow-xs">
-            <span className="text-[11px] font-medium text-amber-800 flex items-center gap-1">
-              <Clock size={13} /> Pending Confirmations
-            </span>
-            <div className="mt-1 text-2xl font-bold text-amber-900">{stats.pending}</div>
-            <span className="text-[10px] text-amber-700">Requires desk action</span>
+          <div className="rounded-2xl border border-[#E9DCC8] bg-[#F5EFE5] p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#DEC9AA] hover:shadow-md">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <span className="text-xs font-medium text-[#A46A4C]">
+                  Pending Confirmations
+                </span>
+                <div className="mt-1.5 text-2xl font-semibold tracking-tight text-[#78532F] tabular-nums">
+                  {stats.pending}
+                </div>
+                <span className="mt-1 block text-[11px] text-[#8E6F4E]">
+                  Requires desk action
+                </span>
+              </div>
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EDE1CF] text-[#A46A4C]">
+                <Clock size={18} />
+              </div>
+            </div>
           </div>
 
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 shadow-xs">
-            <span className="text-[11px] font-medium text-emerald-800 flex items-center gap-1">
-              <CheckCircle2 size={13} /> Confirmed Consultations
-            </span>
-            <div className="mt-1 text-2xl font-bold text-emerald-900">{stats.confirmed}</div>
-            <span className="text-[10px] text-emerald-700">Ready for doctor</span>
+          <div className="rounded-2xl border border-[#CFE4D9] bg-[#EAF3EF] p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#BCD9CB] hover:shadow-md">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <span className="text-xs font-medium text-[#34765E]">
+                  Confirmed Consultations
+                </span>
+                <div className="mt-1.5 text-2xl font-semibold tracking-tight text-[#1F3D2E] tabular-nums">
+                  {stats.confirmed}
+                </div>
+                <span className="mt-1 block text-[11px] text-[#4A7562]">
+                  Ready for doctor
+                </span>
+              </div>
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#DCECE3] text-[#34765E]">
+                <CheckCircle2 size={18} />
+              </div>
+            </div>
           </div>
 
-          <div className="rounded-2xl border border-[#DFE7DD] bg-white p-4 shadow-xs">
-            <span className="text-[11px] font-medium text-[#7A8A78] flex items-center gap-1">
-              <UserCheck size={13} /> Total Bookings
-            </span>
-            <div className="mt-1 text-2xl font-bold text-[#173D2D]">{stats.total}</div>
-            <span className="text-[10px] text-[#71834F]">Clinic wide total</span>
+          <div className="rounded-2xl border border-[#DED6ED] bg-[#F0EDF7] p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#CFC4E4] hover:shadow-md">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <span className="text-xs font-medium text-[#76649A]">
+                  Total Bookings
+                </span>
+                <div className="mt-1.5 text-2xl font-semibold tracking-tight text-[#594978] tabular-nums">
+                  {stats.total}
+                </div>
+                <span className="mt-1 block text-[11px] text-[#76649A]">
+                  Clinic wide total
+                </span>
+              </div>
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E5DFF0] text-[#76649A]">
+                <UserCheck size={18} />
+              </div>
+            </div>
           </div>
         </div>
       )}

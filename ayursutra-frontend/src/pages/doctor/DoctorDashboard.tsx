@@ -25,6 +25,7 @@ import {
 } from "../../services/doctor/doctorService";
 import type { PatientProgressResponse } from "../../services/patientProgress/patientProgressService";
 import { DoctorProgressReviewModal } from "../../components/emr/DoctorProgressReviewModal";
+import { DoctorPageHeading } from "../../components/doctor/DoctorPageHeading";
 
 /*
  * ============================================================
@@ -654,15 +655,14 @@ function DoctorDashboard() {
     HEADER
 ======================================================= */}
 
-        <div>
-          <h1 className="text-3xl font-semibold tracking-tight text-[#173F32] sm:text-4xl">
-            {greeting}, Dr. {user?.fullName ?? "Doctor"}
-          </h1>
-
-          <p className="mt-2 text-sm text-[#665849] sm:text-[15px]">
-            Here's your clinical overview for today.
-          </p>
-        </div>
+        <DoctorPageHeading
+          title={
+            <>
+              {greeting}, Dr. {user?.fullName ?? "Doctor"}
+            </>
+          }
+          subtitle="Here's your clinical overview for today."
+        />
 
         {/* ======================================================
             STAT CARDS
@@ -672,106 +672,106 @@ function DoctorDashboard() {
 
           {/* PATIENTS */}
 
-          <div className="rounded-2xl border border-[#DDD8CC] bg-white p-5 shadow-sm">
-            <div className="flex items-start justify-between">
+          <div className="flex h-full flex-col justify-between rounded-2xl border border-[#CFE2D7] bg-[#F2F7F4] p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#B6D4C2] hover:shadow-md sm:p-6">
+            <div className="flex items-start justify-between gap-4">
 
-              <div>
-                <p className="text-sm font-medium text-[#665849]">
+              <div className="min-w-0">
+                <p className="text-sm font-medium tracking-tight text-[#355E4E]">
                   Patients
                 </p>
 
-                <p className="mt-3 text-3xl font-semibold text-[#173F32]">
+                <p className="mt-3 text-3xl font-bold leading-none tracking-tight text-[#173F32] tabular-nums sm:text-[34px]">
                   {doctorPatientIds.size}
-                </p>
-
-                <p className="mt-1 text-xs text-[#8B8478]">
-                  Under your care
                 </p>
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E4EFE8] text-[#087F5B]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#CFE2D7] bg-[#E4EFE8] text-[#173F32]">
                 <UsersRound className="h-5 w-5" />
               </div>
 
             </div>
+
+            <p className="mt-3 text-xs font-medium text-[#5D7368]">
+              Under your care
+            </p>
           </div>
 
           {/* ACTIVE PLANS */}
 
-          <div className="rounded-2xl border border-[#DDD8CC] bg-white p-5 shadow-sm">
-            <div className="flex items-start justify-between">
+          <div className="flex h-full flex-col justify-between rounded-2xl border border-[#E8DAC0] bg-[#FAF5EB] p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#D9C49E] hover:shadow-md sm:p-6">
+            <div className="flex items-start justify-between gap-4">
 
-              <div>
-                <p className="text-sm font-medium text-[#665849]">
+              <div className="min-w-0">
+                <p className="text-sm font-medium tracking-tight text-[#7A6136]">
                   Active Plans
                 </p>
 
-                <p className="mt-3 text-3xl font-semibold text-[#173F32]">
+                <p className="mt-3 text-3xl font-bold leading-none tracking-tight text-[#173F32] tabular-nums sm:text-[34px]">
                   {activePlans.length}
-                </p>
-
-                <p className="mt-1 text-xs text-[#8B8478]">
-                  Currently in progress
                 </p>
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F2EBDD] text-[#806A3B]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E5D5B5] bg-[#F2EBDD] text-[#806A3B]">
                 <ClipboardList className="h-5 w-5" />
               </div>
 
             </div>
+
+            <p className="mt-3 text-xs font-medium text-[#7E705B]">
+              Currently in progress
+            </p>
           </div>
 
           {/* TODAY'S SESSIONS */}
 
-          <div className="rounded-2xl border border-[#DDD8CC] bg-white p-5 shadow-sm">
-            <div className="flex items-start justify-between">
+          <div className="flex h-full flex-col justify-between rounded-2xl border border-[#D3E0F2] bg-[#F2F6FC] p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#B9CDE9] hover:shadow-md sm:p-6">
+            <div className="flex items-start justify-between gap-4">
 
-              <div>
-                <p className="text-sm font-medium text-[#665849]">
+              <div className="min-w-0">
+                <p className="text-sm font-medium tracking-tight text-[#395D8E]">
                   Today's Sessions
                 </p>
 
-                <p className="mt-3 text-3xl font-semibold text-[#173F32]">
+                <p className="mt-3 text-3xl font-bold leading-none tracking-tight text-[#173F32] tabular-nums sm:text-[34px]">
                   {todaysSessions.length}
-                </p>
-
-                <p className="mt-1 text-xs text-[#8B8478]">
-                  Scheduled for today
                 </p>
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8EEF7] text-blue-600">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#CFDDF1] bg-[#E8EEF7] text-[#2F5B94]">
                 <CalendarDays className="h-5 w-5" />
               </div>
 
             </div>
+
+            <p className="mt-3 text-xs font-medium text-[#5C718D]">
+              Scheduled for today
+            </p>
           </div>
 
           {/* COMPLETED PLANS */}
 
-          <div className="rounded-2xl border border-[#DDD8CC] bg-white p-5 shadow-sm">
-            <div className="flex items-start justify-between">
+          <div className="flex h-full flex-col justify-between rounded-2xl border border-[#CDE6DA] bg-[#F1F9F5] p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#B2D9C7] hover:shadow-md sm:p-6">
+            <div className="flex items-start justify-between gap-4">
 
-              <div>
-                <p className="text-sm font-medium text-[#665849]">
+              <div className="min-w-0">
+                <p className="text-sm font-medium tracking-tight text-[#2E6B53]">
                   Completed Plans
                 </p>
 
-                <p className="mt-3 text-3xl font-semibold text-[#173F32]">
+                <p className="mt-3 text-3xl font-bold leading-none tracking-tight text-[#173F32] tabular-nums sm:text-[34px]">
                   {completedPlans.length}
-                </p>
-
-                <p className="mt-1 text-xs text-[#8B8478]">
-                  Finished treatment plans
                 </p>
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E5F3ED] text-emerald-600">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#C9E5D8] bg-[#E5F3ED] text-[#227456]">
                 <CheckCircle2 className="h-5 w-5" />
               </div>
 
             </div>
+
+            <p className="mt-3 text-xs font-medium text-[#577568]">
+              Finished treatment plans
+            </p>
           </div>
 
         </div>

@@ -14,6 +14,7 @@ import { getMyAppointments } from "../../services/appointment/appointmentService
 import { AppointmentCalendarView } from "../../components/appointments/AppointmentCalendarView";
 import { AppointmentListView } from "../../components/appointments/AppointmentListView";
 import { AppointmentDetailsModal } from "../../components/appointments/AppointmentDetailsModal";
+import { DoctorPageHeading } from "../../components/doctor/DoctorPageHeading";
 import type { Appointment } from "../../types/appointment";
 
 export default function DoctorAppointmentsPage() {
@@ -82,15 +83,14 @@ export default function DoctorAppointmentsPage() {
 
       <section className="flex min-w-0 items-center justify-between gap-4">
 
-        <div className="min-w-0">
-          <h1 className="font-sans text-2xl font-bold tracking-tight text-[#1F3D2E] md:text-3xl">
-            My Patient Appointments
-          </h1>
+        <DoctorPageHeading
+          className="min-w-0"
+          title="My Patient Appointments"
+        />
 
-          {/* <p className="mt-1 text-sm text-[#718078]">
-            Review patient consultations and manage your appointments.
-          </p> */}
-        </div>
+        {/* <p className="mt-1 text-sm text-[#718078]">
+          Review patient consultations and manage your appointments.
+        </p> */}
 
         <button
           type="button"
@@ -111,82 +111,102 @@ export default function DoctorAppointmentsPage() {
 
       {/* SUMMARY CARDS */}
 
-      <section className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 
         {/* TODAY'S CONSULTATIONS */}
 
-        <div className="min-w-0 rounded-2xl border border-blue-200 bg-blue-50/50 p-5 shadow-sm">
+        <div className="flex h-full min-w-0 flex-col justify-between rounded-2xl border border-[#D3E0F2] bg-[#EEF4FC] p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#B9CDE9] hover:shadow-md">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[13px] font-semibold tracking-tight text-[#365F91] sm:text-sm">
+                Today's Consultations
+              </p>
 
-          <span className="flex items-center gap-2 text-xs font-medium text-blue-800">
-            <CalendarCheck size={15} />
-            Today's Consultations
-          </span>
+              <div className="mt-2.5 text-[28px] font-bold leading-none tracking-tight text-[#173F32] tabular-nums sm:text-[32px]">
+                {todayCount}
+              </div>
+            </div>
 
-          <div className="mt-2 text-3xl font-bold text-blue-900">
-            {todayCount}
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#C7D9F0] bg-[#DCE8F5] text-[#2F5B94]">
+              <CalendarCheck size={20} />
+            </div>
           </div>
 
-          <p className="mt-1 text-xs text-blue-700">
+          <p className="mt-3 text-xs font-medium text-[#547196]">
             Scheduled on your calendar
           </p>
-
         </div>
 
         {/* CHECKED IN */}
 
-        <div className="min-w-0 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5 shadow-sm">
+        <div className="flex h-full min-w-0 flex-col justify-between rounded-2xl border border-[#CFE4D9] bg-[#EAF3EF] p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#B4D6C4] hover:shadow-md">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[13px] font-semibold tracking-tight text-[#2E6B53] sm:text-sm">
+                Checked In Today
+              </p>
 
-          <span className="flex items-center gap-2 text-xs font-medium text-emerald-800">
-            <UserCheck size={15} />
-            Checked In Today
-          </span>
+              <div className="mt-2.5 text-[28px] font-bold leading-none tracking-tight text-[#173F32] tabular-nums sm:text-[32px]">
+                {arrivedCount}
+              </div>
+            </div>
 
-          <div className="mt-2 text-3xl font-bold text-emerald-900">
-            {arrivedCount}
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#C1DFCF] bg-[#DCECE3] text-[#276B50]">
+              <UserCheck size={20} />
+            </div>
           </div>
 
-          <p className="mt-1 text-xs text-emerald-700">
+          <p className="mt-3 text-xs font-medium text-[#4D7A67]">
             Waiting at front clinic desk
           </p>
-
         </div>
 
         {/* PENDING REQUESTS */}
 
-        <div className="min-w-0 rounded-2xl border border-amber-200 bg-amber-50/50 p-5 shadow-sm">
+        <div className="flex h-full min-w-0 flex-col justify-between rounded-2xl border border-[#E9DCC8] bg-[#F5EFE5] p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#DCC7A6] hover:shadow-md">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[13px] font-semibold tracking-tight text-[#A46A4C] sm:text-sm">
+                Requests Pending
+              </p>
 
-          <span className="flex items-center gap-2 text-xs font-medium text-amber-800">
-            <Clock size={15} />
-            Requests Pending
-          </span>
+              <div className="mt-2.5 text-[28px] font-bold leading-none tracking-tight text-[#173F32] tabular-nums sm:text-[32px]">
+                {pendingCount}
+              </div>
+            </div>
 
-          <div className="mt-2 text-3xl font-bold text-amber-900">
-            {pendingCount}
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E2CEB0] bg-[#EDE1CF] text-[#9A5B25]">
+              <Clock size={20} />
+            </div>
           </div>
 
-          <p className="mt-1 text-xs text-amber-700">
+          <p className="mt-3 text-xs font-medium text-[#8E6F4E]">
             Requires your approval
           </p>
-
         </div>
 
         {/* CONFIRMED TOTAL */}
 
-        <div className="min-w-0 rounded-2xl border border-[#DFE7DD] bg-white p-5 shadow-sm">
+        <div className="flex h-full min-w-0 flex-col justify-between rounded-2xl border border-[#C9DBC2] bg-[#EDF4EA] p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#AEC9A5] hover:shadow-md">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[13px] font-semibold tracking-tight text-[#1F3D2E] sm:text-sm">
+                Confirmed Total
+              </p>
 
-          <span className="flex items-center gap-2 text-xs font-medium text-[#7A8A78]">
-            <CheckCircle2 size={15} />
-            Confirmed Total
-          </span>
+              <div className="mt-2.5 text-[28px] font-bold leading-none tracking-tight text-[#173F32] tabular-nums sm:text-[32px]">
+                {confirmedCount}
+              </div>
+            </div>
 
-          <div className="mt-2 text-3xl font-bold text-[#173D2D]">
-            {confirmedCount}
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#BED4B6] bg-[#DDEADF] text-[#173F32]">
+              <CheckCircle2 size={20} />
+            </div>
           </div>
 
-          <p className="mt-1 text-xs text-[#71834F]">
+          <p className="mt-3 text-xs font-medium text-[#55715A]">
             Active consultations
           </p>
-
         </div>
 
       </section>

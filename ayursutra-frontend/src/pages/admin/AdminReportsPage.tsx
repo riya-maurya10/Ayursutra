@@ -176,11 +176,11 @@ const getStatusClasses = (status?: string) => {
   const normalized = normalizeStatus(status);
 
   if (normalized === "COMPLETED") {
-    return "bg-[#E8F2EA] text-[#315C46]";
+    return "border border-[#CFE4D9] bg-[#EAF3EF] text-[#34765E]";
   }
 
   if (normalized === "IN_PROGRESS") {
-    return "bg-[#EEF3E8] text-[#557047]";
+    return "border border-[#D5E1F0] bg-[#EEF3FA] text-[#365F91]";
   }
 
   if (
@@ -188,10 +188,10 @@ const getStatusClasses = (status?: string) => {
     normalized === "CANCELED" ||
     normalized === "NO_SHOW"
   ) {
-    return "bg-[#F9ECE9] text-[#A45B4E]";
+    return "border border-[#EBD8D8] bg-[#FAEEEE] text-[#9A5145]";
   }
 
-  return "bg-[#F2EFE7] text-[#766F62]";
+  return "border border-[#E9DCC8] bg-[#F5EFE5] text-[#936B43]";
 };
 
 export default function AdminReportsPage() {
@@ -549,15 +549,15 @@ export default function AdminReportsPage() {
             {/* Header */}
             <div className="mb-7 flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
               <div>
-                <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7C8B82]">
+                <p className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#A46A4C]">
                   Clinic Analytics
                 </p>
 
-                <h1 className="text-3xl font-semibold tracking-tight text-[#26362E]">
+                <h1 className="font-serif text-[30px] leading-tight font-semibold tracking-[-0.02em] text-[#1F3D2E] md:text-[32px]">
                   Reports
                 </h1>
 
-                <p className="mt-2 text-sm text-[#718078]">
+                <p className="mt-2 text-sm font-normal leading-relaxed text-[#6B7468]">
                   Clinic performance and treatment insights
                 </p>
               </div>
@@ -566,7 +566,7 @@ export default function AdminReportsPage() {
                 <div className="relative">
                   <CalendarDays
                     size={16}
-                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#718078]"
+                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6B8771]"
                   />
 
                   <select
@@ -574,7 +574,7 @@ export default function AdminReportsPage() {
                     onChange={(e) =>
                       setDateFilter(e.target.value as DateFilter)
                     }
-                    className="h-11 min-w-[165px] appearance-none rounded-xl border border-[#E3E0D6] bg-white pl-10 pr-9 text-sm font-medium text-[#405047] outline-none transition focus:border-[#315C46]"
+                    className="h-11 min-w-[165px] appearance-none rounded-xl border border-[#D4E2D6] bg-[#FCFBF8] pl-10 pr-9 text-sm font-medium text-[#1F3D2E] shadow-2xs outline-none transition hover:border-[#B8CEBC] focus:border-[#1F3D2E] focus:bg-white focus:ring-2 focus:ring-[#8EAF95]/25 cursor-pointer"
                   >
                     <option value="TODAY">Today</option>
                     <option value="THIS_WEEK">This Week</option>
@@ -589,13 +589,13 @@ export default function AdminReportsPage() {
                 <div className="relative">
                   <Filter
                     size={16}
-                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#718078]"
+                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6B8771]"
                   />
 
                   <select
                     value={therapyFilter}
                     onChange={(e) => setTherapyFilter(e.target.value)}
-                    className="h-11 min-w-[190px] appearance-none rounded-xl border border-[#E3E0D6] bg-white pl-10 pr-9 text-sm font-medium text-[#405047] outline-none transition focus:border-[#315C46]"
+                    className="h-11 min-w-[190px] appearance-none rounded-xl border border-[#D4E2D6] bg-[#FCFBF8] pl-10 pr-9 text-sm font-medium text-[#1F3D2E] shadow-2xs outline-none transition hover:border-[#B8CEBC] focus:border-[#1F3D2E] focus:bg-white focus:ring-2 focus:ring-[#8EAF95]/25 cursor-pointer"
                   >
                     <option value="ALL">All Therapies</option>
 
@@ -612,18 +612,29 @@ export default function AdminReportsPage() {
             </div>
 
             {loading ? (
-              <div className="flex min-h-[500px] items-center justify-center rounded-2xl border border-[#E5E1D7] bg-white">
-                <div className="flex flex-col items-center gap-3 text-[#718078]">
-                  <Loader2
-                    size={28}
-                    className="animate-spin text-[#315C46]"
-                  />
-                  <p className="text-sm">Loading reports...</p>
+              <div className="flex min-h-[440px] items-center justify-center rounded-2xl border border-[#E7E1D5] bg-[#FCFBF8] shadow-xs">
+                <div className="flex flex-col items-center gap-3 text-center">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#D4E2D6] bg-[#EAF0E3]">
+                    <Loader2
+                      size={24}
+                      className="animate-spin text-[#1F3D2E]"
+                    />
+                  </div>
+                  <p className="text-sm font-medium text-[#1F3D2E]">
+                    Loading reports...
+                  </p>
+                  <p className="text-xs text-[#6B7468]">
+                    Aggregating sessions, therapy plans, and clinical insights.
+                  </p>
                 </div>
               </div>
             ) : error ? (
-              <div className="rounded-2xl border border-[#E8D4D0] bg-white p-8 text-center">
-                <p className="text-sm font-medium text-[#A45B4E]">
+              <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#EBD8D8] bg-[#FAEEEE] p-8 text-center shadow-xs">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F3DFDF] text-[#9A5145]">
+                  <Activity size={20} />
+                </div>
+
+                <p className="text-sm font-medium text-[#9A5145]">
                   {error}
                 </p>
               </div>
@@ -636,6 +647,7 @@ export default function AdminReportsPage() {
                     label="Patients"
                     value={clinicPatients}
                     description={filterLabel}
+                    tone="blue"
                   />
 
                   <SummaryCard
@@ -643,6 +655,7 @@ export default function AdminReportsPage() {
                     label="Active Plans"
                     value={activePlans.length}
                     description={`${completedPlans.length} completed`}
+                    tone="beige"
                   />
 
                   <SummaryCard
@@ -650,6 +663,7 @@ export default function AdminReportsPage() {
                     label="Sessions"
                     value={selectedSessions.length}
                     description={`${filterLabel}`}
+                    tone="lavender"
                   />
 
                   <SummaryCard
@@ -657,42 +671,52 @@ export default function AdminReportsPage() {
                     label="Completed"
                     value={completedSessions.length}
                     description={`${completionRate}% completion`}
+                    tone="green"
                   />
                 </div>
 
                 {/* Session activity */}
-                <section className="mt-6 rounded-2xl border border-[#E5E1D7] bg-white p-6 shadow-[0_5px_20px_rgba(48,64,55,0.035)]">
-                  <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                <section className="mt-6 rounded-2xl border border-[#E7E1D5] bg-[#FCFBF8] p-6 shadow-xs">
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <h2 className="text-base font-semibold text-[#304139]">
+                      <h2 className="font-serif text-lg font-semibold text-[#1F3D2E]">
                         Treatment Activity
                       </h2>
 
-                      <p className="mt-1 text-sm text-[#849089]">
+                      <p className="mt-1 text-sm text-[#6B7468]">
                         Session activity for {filterLabel.toLowerCase()}
                       </p>
                     </div>
 
-                    <div className="rounded-xl bg-[#F3F6F1] px-4 py-2 text-right">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7C8B82]">
+                    <div className="rounded-2xl border border-[#CFE4D9] bg-[#EAF3EF] px-5 py-3 text-right shadow-2xs">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#34765E]">
                         Completion Rate
                       </p>
 
-                      <p className="mt-0.5 text-lg font-semibold text-[#315C46]">
+                      <p className="mt-0.5 font-serif text-2xl font-semibold text-[#1F3D2E] tabular-nums">
                         {completionRate}%
                       </p>
+
+                      <div className="mt-1.5 h-1.5 w-24 overflow-hidden rounded-full bg-[#DCECE3] sm:ml-auto">
+                        <div
+                          className="h-full rounded-full bg-[#34765E] transition-all duration-300"
+                          style={{ width: `${completionRate}%` }}
+                        />
+                      </div>
                     </div>
                   </div>
 
-                  <div className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-5">
+                  <div className="mt-6 grid grid-cols-2 gap-3.5 md:grid-cols-5">
                     <ActivityItem
                       label="Total"
                       value={selectedSessions.length}
+                      tone="sage"
                     />
 
                     <ActivityItem
                       label="Completed"
                       value={completedSessions.length}
+                      tone="green"
                     />
 
                     <ActivityItem
@@ -704,16 +728,19 @@ export default function AdminReportsPage() {
                           ),
                         ).length
                       }
+                      tone="blue"
                     />
 
                     <ActivityItem
                       label="Cancelled"
                       value={cancelledSessions.length}
+                      tone="rose"
                     />
 
                     <ActivityItem
                       label="No Show"
                       value={noShowSessions.length}
+                      tone="beige"
                     />
                   </div>
                 </section>
@@ -721,50 +748,49 @@ export default function AdminReportsPage() {
                 {/* Therapy + Clinical outcomes */}
                 <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[1.45fr_0.75fr]">
                   {/* Therapy Performance */}
-                  <section className="rounded-2xl border border-[#E5E1D7] bg-white p-6 shadow-[0_5px_20px_rgba(48,64,55,0.035)]">
-                    <div className="flex items-center justify-between">
+                  <section className="rounded-2xl border border-[#E7E1D5] bg-[#FCFBF8] p-6 shadow-xs">
+                    <div className="flex items-start justify-between gap-4">
                       <div>
-                        <h2 className="text-base font-semibold text-[#304139]">
+                        <h2 className="font-serif text-lg font-semibold text-[#1F3D2E]">
                           Therapy Performance
                         </h2>
 
-                        <p className="mt-1 text-sm text-[#849089]">
+                        <p className="mt-1 text-sm text-[#6B7468]">
                           Most active therapies in the selected period
                         </p>
                       </div>
 
-                      <HeartPulse
-                        size={20}
-                        className="text-[#315C46]"
-                      />
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C8DCCB] bg-[#EAF0E3] text-[#1F3D2E]">
+                        <HeartPulse size={19} />
+                      </div>
                     </div>
 
-                    <div className="mt-5 overflow-x-auto">
+                    <div className="mt-5 overflow-x-auto rounded-xl border border-[#EFEBE0] bg-white">
                       {therapyPerformance.length === 0 ? (
                         <EmptyState text="No therapy activity found." />
                       ) : (
                         <table className="w-full min-w-[560px]">
                           <thead>
-                            <tr className="border-b border-[#ECE9E1] text-left">
-                              <th className="pb-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8A958F]">
+                            <tr className="border-b border-[#E7E1D5] bg-[#EAF0E3]/60 text-left">
+                              <th className="px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4C5C4E]">
                                 Therapy
                               </th>
 
-                              <th className="pb-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8A958F]">
+                              <th className="px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4C5C4E]">
                                 Sessions
                               </th>
 
-                              <th className="pb-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8A958F]">
+                              <th className="px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4C5C4E]">
                                 Completed
                               </th>
 
-                              <th className="pb-3 text-right text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8A958F]">
+                              <th className="px-4 py-3 text-right text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4C5C4E]">
                                 Rate
                               </th>
                             </tr>
                           </thead>
 
-                          <tbody>
+                          <tbody className="divide-y divide-[#EFEBE0]">
                             {therapyPerformance.map((therapy) => {
                               const rate = therapy.sessions
                                 ? Math.round(
@@ -777,24 +803,24 @@ export default function AdminReportsPage() {
                               return (
                                 <tr
                                   key={therapy.id}
-                                  className="border-b border-[#F0EEE8] last:border-0"
+                                  className="transition-colors hover:bg-[#FAF8F2]"
                                 >
-                                  <td className="py-4">
-                                    <p className="font-medium text-[#3A4941]">
+                                  <td className="px-4 py-3.5">
+                                    <p className="text-sm font-semibold text-[#1F3D2E]">
                                       {therapy.name}
                                     </p>
                                   </td>
 
-                                  <td className="py-4 text-sm text-[#65736B]">
+                                  <td className="px-4 py-3.5 text-sm font-medium text-[#4C5C4E] tabular-nums">
                                     {therapy.sessions}
                                   </td>
 
-                                  <td className="py-4 text-sm text-[#65736B]">
+                                  <td className="px-4 py-3.5 text-sm font-medium text-[#4C5C4E] tabular-nums">
                                     {therapy.completed}
                                   </td>
 
-                                  <td className="py-4 text-right">
-                                    <span className="rounded-full bg-[#EEF4EE] px-3 py-1 text-xs font-semibold text-[#315C46]">
+                                  <td className="px-4 py-3.5 text-right">
+                                    <span className="inline-flex items-center rounded-full border border-[#CFE4D9] bg-[#EAF3EF] px-3 py-1 text-xs font-semibold text-[#34765E] tabular-nums">
                                       {rate}%
                                     </span>
                                   </td>
@@ -808,41 +834,49 @@ export default function AdminReportsPage() {
                   </section>
 
                   {/* Clinical Outcomes */}
-                  <section className="rounded-2xl border border-[#E5E1D7] bg-white p-6 shadow-[0_5px_20px_rgba(48,64,55,0.035)]">
-                    <div className="flex items-start justify-between">
+                  <section className="flex flex-col justify-between rounded-2xl border border-[#E7E1D5] bg-[#FCFBF8] p-6 shadow-xs">
+                    <div className="flex items-start justify-between gap-4">
                       <div>
-                        <h2 className="text-base font-semibold text-[#304139]">
+                        <h2 className="font-serif text-lg font-semibold text-[#1F3D2E]">
                           Clinical Outcomes
                         </h2>
 
-                        <p className="mt-1 text-sm text-[#849089]">
+                        <p className="mt-1 text-sm text-[#6B7468]">
                           Based on recorded assessments
                         </p>
                       </div>
 
-                      <TrendingUp
-                        size={20}
-                        className="text-[#315C46]"
-                      />
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#DED6ED] bg-[#F0EDF7] text-[#76649A]">
+                        <TrendingUp size={19} />
+                      </div>
                     </div>
 
-                    <div className="mt-8">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#8A958F]">
+                    <div className="mt-6 rounded-2xl border border-[#C8DCCB] bg-[#EAF0E3]/65 p-5">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#6B8771]">
                         Average Improvement
                       </p>
 
                       <div className="mt-2 flex items-end gap-2">
-                        <span className="text-5xl font-semibold tracking-tight text-[#315C46]">
+                        <span className="font-serif text-5xl font-semibold tracking-tight text-[#1F3D2E] tabular-nums">
                           {averageImprovement}%
                         </span>
 
-                        <span className="pb-2 text-sm text-[#829087]">
+                        <span className="pb-1.5 text-sm font-medium text-[#4C5C4E]">
                           clinical improvement
                         </span>
                       </div>
+
+                      <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-[#D5DFCD]">
+                        <div
+                          className="h-full rounded-full bg-[#1F3D2E] transition-all duration-300"
+                          style={{
+                            width: `${Math.min(100, Math.max(0, averageImprovement))}%`,
+                          }}
+                        />
+                      </div>
                     </div>
 
-                    <div className="mt-8 grid grid-cols-2 gap-3">
+                    <div className="mt-5 grid grid-cols-2 gap-3">
                       <OutcomeBox
                         label="Assessments"
                         value={
@@ -853,6 +887,7 @@ export default function AdminReportsPage() {
                             ),
                           ).length
                         }
+                        tone="blue"
                       />
 
                       <OutcomeBox
@@ -870,6 +905,7 @@ export default function AdminReportsPage() {
                               .filter(Boolean),
                           ).size
                         }
+                        tone="lavender"
                       />
                     </div>
                   </section>
@@ -884,6 +920,7 @@ export default function AdminReportsPage() {
                     emptyText="No therapist activity found."
                     rows={therapistPerformance}
                     type="therapist"
+                    tone="green"
                   />
 
                   <PerformanceSection
@@ -893,17 +930,17 @@ export default function AdminReportsPage() {
                     emptyText="No doctor activity found."
                     rows={doctorPerformance}
                     type="doctor"
+                    tone="copper"
                   />
                 </div>
 
                 {/* Footer note */}
-                <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[#E5E1D7] bg-[#FBFAF6] px-5 py-4">
-                  <Activity
-                    size={17}
-                    className="mt-0.5 shrink-0 text-[#315C46]"
-                  />
+                <div className="mt-6 flex items-start gap-3.5 rounded-2xl border border-[#D4E2D6] bg-[#EAF0E3]/60 px-5 py-4 shadow-2xs">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#C8DCCB] bg-white text-[#315C46]">
+                    <Activity size={16} />
+                  </div>
 
-                  <p className="text-xs leading-5 text-[#758178]">
+                  <p className="text-xs leading-5 text-[#4C5C4E]">
                     Reports are read-only analytics generated from therapy
                     plans, therapy sessions, and clinical assessments. Treatment
                     completion and clinical improvement are tracked separately.
@@ -922,74 +959,170 @@ export default function AdminReportsPage() {
 /* Small UI Components                                                        */
 /* -------------------------------------------------------------------------- */
 
+const SUMMARY_CARD_TONES = {
+  blue: {
+    card: "border-[#D5E1F0] bg-[#EEF3FA]",
+    iconBox: "bg-[#DCE8F5] text-[#365F91]",
+    label: "text-[#365F91]",
+    value: "text-[#1F3D2E]",
+    desc: "text-[#546B87]",
+  },
+  beige: {
+    card: "border-[#E9DCC8] bg-[#F5EFE5]",
+    iconBox: "bg-[#EDE1CF] text-[#936B43]",
+    label: "text-[#936B43]",
+    value: "text-[#1F3D2E]",
+    desc: "text-[#7B6448]",
+  },
+  lavender: {
+    card: "border-[#DED6ED] bg-[#F0EDF7]",
+    iconBox: "bg-[#E5DFF0] text-[#76649A]",
+    label: "text-[#76649A]",
+    value: "text-[#1F3D2E]",
+    desc: "text-[#6B5D88]",
+  },
+  green: {
+    card: "border-[#CFE4D9] bg-[#EAF3EF]",
+    iconBox: "bg-[#DCECE3] text-[#34765E]",
+    label: "text-[#34765E]",
+    value: "text-[#1F3D2E]",
+    desc: "text-[#547366]",
+  },
+} as const;
+
+type SummaryCardTone = keyof typeof SUMMARY_CARD_TONES;
+
 function SummaryCard({
   icon,
   label,
   value,
   description,
+  tone = "blue",
 }: {
   icon: React.ReactNode;
   label: string;
   value: number;
   description: string;
+  tone?: SummaryCardTone;
 }) {
+  const styles = SUMMARY_CARD_TONES[tone];
+
   return (
-    <div className="rounded-2xl border border-[#E5E1D7] bg-white p-5 shadow-[0_5px_20px_rgba(48,64,55,0.035)]">
-      <div className="flex items-start justify-between">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF4EE] text-[#315C46]">
+    <div
+      className={`flex h-full flex-col justify-between rounded-2xl border p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${styles.card}`}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className={`text-[11px] font-semibold uppercase tracking-[0.14em] ${styles.label}`}>
+            {label}
+          </p>
+
+          <p className={`mt-2 text-3xl font-semibold tracking-tight tabular-nums ${styles.value}`}>
+            {value}
+          </p>
+        </div>
+
+        <div
+          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${styles.iconBox}`}
+        >
           {icon}
         </div>
       </div>
 
-      <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8A958F]">
-        {label}
-      </p>
-
-      <p className="mt-1 text-3xl font-semibold tracking-tight text-[#2F3E36]">
-        {value}
-      </p>
-
-      <p className="mt-1 text-xs text-[#89938E]">
+      <p className={`mt-3 text-xs font-medium ${styles.desc}`}>
         {description}
       </p>
     </div>
   );
 }
 
+const ACTIVITY_ITEM_TONES = {
+  sage: {
+    card: "border-[#D4E2D6] bg-[#EAF0E3]/80",
+    label: "text-[#4C5C4E]",
+    value: "text-[#1F3D2E]",
+  },
+  green: {
+    card: "border-[#CFE4D9] bg-[#EAF3EF]/85",
+    label: "text-[#34765E]",
+    value: "text-[#1F3D2E]",
+  },
+  blue: {
+    card: "border-[#D5E1F0] bg-[#EEF3FA]/85",
+    label: "text-[#365F91]",
+    value: "text-[#1F3D2E]",
+  },
+  rose: {
+    card: "border-[#EBD8D8] bg-[#FAEEEE]/85",
+    label: "text-[#9A5145]",
+    value: "text-[#1F3D2E]",
+  },
+  beige: {
+    card: "border-[#E9DCC8] bg-[#F5EFE5]/85",
+    label: "text-[#936B43]",
+    value: "text-[#1F3D2E]",
+  },
+} as const;
+
+type ActivityItemTone = keyof typeof ACTIVITY_ITEM_TONES;
+
 function ActivityItem({
   label,
   value,
+  tone = "sage",
 }: {
   label: string;
   value: number;
+  tone?: ActivityItemTone;
 }) {
+  const styles = ACTIVITY_ITEM_TONES[tone];
+
   return (
-    <div className="rounded-xl border border-[#ECE9E1] bg-[#FBFAF7] px-4 py-4">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8A958F]">
+    <div className={`rounded-xl border px-4 py-4 shadow-2xs ${styles.card}`}>
+      <p className={`text-[10px] font-semibold uppercase tracking-[0.12em] ${styles.label}`}>
         {label}
       </p>
 
-      <p className="mt-1 text-xl font-semibold text-[#3B4B43]">
+      <p className={`mt-1.5 text-2xl font-semibold tracking-tight tabular-nums ${styles.value}`}>
         {value}
       </p>
     </div>
   );
 }
 
+const OUTCOME_BOX_TONES = {
+  blue: {
+    card: "border-[#D5E1F0] bg-[#EEF3FA]",
+    label: "text-[#365F91]",
+    value: "text-[#1F3D2E]",
+  },
+  lavender: {
+    card: "border-[#DED6ED] bg-[#F0EDF7]",
+    label: "text-[#76649A]",
+    value: "text-[#1F3D2E]",
+  },
+} as const;
+
+type OutcomeBoxTone = keyof typeof OUTCOME_BOX_TONES;
+
 function OutcomeBox({
   label,
   value,
+  tone = "blue",
 }: {
   label: string;
   value: number;
+  tone?: OutcomeBoxTone;
 }) {
+  const styles = OUTCOME_BOX_TONES[tone];
+
   return (
-    <div className="rounded-xl bg-[#F7F6F0] px-4 py-4">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8A958F]">
+    <div className={`rounded-xl border px-4 py-4 ${styles.card}`}>
+      <p className={`text-[10px] font-semibold uppercase tracking-[0.12em] ${styles.label}`}>
         {label}
       </p>
 
-      <p className="mt-1 text-xl font-semibold text-[#3B4B43]">
+      <p className={`mt-1.5 text-2xl font-semibold tracking-tight tabular-nums ${styles.value}`}>
         {value}
       </p>
     </div>
@@ -998,8 +1131,8 @@ function OutcomeBox({
 
 function EmptyState({ text }: { text: string }) {
   return (
-    <div className="rounded-xl border border-dashed border-[#DDD9CE] px-5 py-10 text-center">
-      <p className="text-sm text-[#89938E]">{text}</p>
+    <div className="rounded-xl border border-dashed border-[#C8DCCB] bg-[#FAF8F2] px-5 py-10 text-center">
+      <p className="text-sm font-medium text-[#6B7468]">{text}</p>
     </div>
   );
 }
@@ -1011,6 +1144,7 @@ function PerformanceSection({
   emptyText,
   rows,
   type,
+  tone = "green",
 }: {
   title: string;
   subtitle: string;
@@ -1024,21 +1158,29 @@ function PerformanceSection({
     plans?: number;
   }>;
   type: "therapist" | "doctor";
+  tone?: "green" | "copper";
 }) {
+  const iconBoxClasses =
+    tone === "copper"
+      ? "border-[#EDD8CE] bg-[#FAEEE9] text-[#A46A4C]"
+      : "border-[#CFE4D9] bg-[#EAF3EF] text-[#34765E]";
+
   return (
-    <section className="rounded-2xl border border-[#E5E1D7] bg-white p-6 shadow-[0_5px_20px_rgba(48,64,55,0.035)]">
-      <div className="flex items-start justify-between">
+    <section className="rounded-2xl border border-[#E7E1D5] bg-[#FCFBF8] p-6 shadow-xs">
+      <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 className="text-base font-semibold text-[#304139]">
+          <h2 className="font-serif text-lg font-semibold text-[#1F3D2E]">
             {title}
           </h2>
 
-          <p className="mt-1 text-sm text-[#849089]">
+          <p className="mt-1 text-sm text-[#6B7468]">
             {subtitle}
           </p>
         </div>
 
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EEF4EE] text-[#315C46]">
+        <div
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${iconBoxClasses}`}
+        >
           {icon}
         </div>
       </div>
@@ -1047,7 +1189,7 @@ function PerformanceSection({
         {rows.length === 0 ? (
           <EmptyState text={emptyText} />
         ) : (
-          <div className="space-y-2">
+          <div className="space-y-2.5">
             {rows.map((row) => {
               const total =
                 type === "doctor"
@@ -1063,21 +1205,28 @@ function PerformanceSection({
               return (
                 <div
                   key={row.id}
-                  className="flex items-center justify-between rounded-xl border border-[#F0EEE8] px-4 py-3"
+                  className="flex items-center justify-between gap-4 rounded-xl border border-[#E7E1D5] bg-white px-4 py-3.5 transition hover:border-[#C8DCCB] hover:bg-[#FAF8F2]"
                 >
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-[#405047]">
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold text-[#1F3D2E]">
                       {row.name}
                     </p>
 
-                    <p className="mt-0.5 text-xs text-[#8A958F]">
+                    <p className="mt-0.5 text-xs text-[#6B7468]">
                       {total} {type === "doctor" ? "plans" : "sessions"} ·{" "}
                       {completed} completed
                     </p>
+
+                    <div className="mt-2 h-1.5 w-full max-w-[220px] overflow-hidden rounded-full bg-[#EAF0E3]">
+                      <div
+                        className="h-full rounded-full bg-[#315C46] transition-all duration-300"
+                        style={{ width: `${rate}%` }}
+                      />
+                    </div>
                   </div>
 
                   <span
-                    className={`ml-4 shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${getStatusClasses(
+                    className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold tabular-nums ${getStatusClasses(
                       rate === 100 ? "COMPLETED" : "IN_PROGRESS",
                     )}`}
                   >

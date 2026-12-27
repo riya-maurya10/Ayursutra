@@ -337,15 +337,15 @@ const AdminReceptionistsPage = () => {
 
           <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7D8C72]">
+              <p className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#A46A4C]">
                 Front Desk Staff
               </p>
 
-              <h1 className="mt-0.5 font-serif text-2xl font-semibold tracking-tight text-[#1F3D2E] md:text-3xl">
+              <h1 className="font-serif text-[30px] leading-tight font-semibold tracking-[-0.02em] text-[#1F3D2E] md:text-[32px]">
                 Receptionists
               </h1>
 
-              <p className="mt-0.5 text-sm text-[#6F7568]">
+              <p className="mt-2 text-sm font-normal leading-relaxed text-[#6B7468]">
                 Manage receptionist accounts and access.
               </p>
             </div>

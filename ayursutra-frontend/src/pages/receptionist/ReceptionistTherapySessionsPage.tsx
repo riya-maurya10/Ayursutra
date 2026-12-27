@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   CalendarDays,
   Clock3,
+  Eye,
   RefreshCw,
   Search,
   UserRound,
@@ -38,6 +39,9 @@ function ReceptionistTherapySessionsPage() {
   const [search, setSearch] = useState("");
   const [dateFilter, setDateFilter] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
+  const [cardFilter, setCardFilter] = useState<
+    "ALL" | "TODAY" | "ACTIVE" | "COMPLETED" | "CANCELLED_SKIPPED"
+  >("ALL");
 
   const [selectedSession, setSelectedSession] =
     useState<TherapySession | null>(null);
@@ -117,6 +121,11 @@ function ReceptionistTherapySessionsPage() {
     );
   }, [rooms]);
 
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(
+    now.getMonth() + 1
+  ).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
   const filteredSessions = useMemo(() => {
     const query = search.trim().toLowerCase();
 
@@ -156,10 +165,25 @@ function ReceptionistTherapySessionsPage() {
         statusFilter === "ALL" ||
         session.status === statusFilter;
 
+      const matchesCardFilter =
+        cardFilter === "ALL" ||
+        (cardFilter === "TODAY" &&
+          session.sessionDate === today) ||
+        (cardFilter === "ACTIVE" &&
+          (session.status === "PLANNED" ||
+            session.status === "SCHEDULED" ||
+            session.status === "IN_PROGRESS")) ||
+        (cardFilter === "COMPLETED" &&
+          session.status === "COMPLETED") ||
+        (cardFilter === "CANCELLED_SKIPPED" &&
+          (session.status === "CANCELLED" ||
+            session.status === "SKIPPED"));
+
       return (
         matchesSearch &&
         matchesDate &&
-        matchesStatus
+        matchesStatus &&
+        matchesCardFilter
       );
     });
 
@@ -185,11 +209,9 @@ function ReceptionistTherapySessionsPage() {
     search,
     dateFilter,
     statusFilter,
+    cardFilter,
+    today,
   ]);
-
-  const today = new Date()
-    .toISOString()
-    .split("T")[0];
 
   const todaySessions = sessions.filter(
     (session) => session.sessionDate === today
@@ -433,16 +455,25 @@ function ReceptionistTherapySessionsPage() {
     setSearch("");
     setDateFilter("");
     setStatusFilter("ALL");
+    setCardFilter("ALL");
+  };
+
+  const handleCardFilterClick = (
+    filter: "TODAY" | "ACTIVE" | "COMPLETED" | "CANCELLED_SKIPPED"
+  ) => {
+    setCardFilter((current) =>
+      current === filter ? "ALL" : filter
+    );
   };
 
   const hasFilters =
     search.trim() !== "" ||
     dateFilter !== "" ||
-    statusFilter !== "ALL";
+    statusFilter !== "ALL" ||
+    cardFilter !== "ALL";
 
   return (
-    <div className="min-h-screen bg-[#F8F6F0] p-6 md:p-8">
-      <div className="mx-auto max-w-7xl">
+    <div className="mx-auto max-w-7xl">
       {/* =====================================================
           HEADER
       ===================================================== */}
@@ -478,86 +509,150 @@ function ReceptionistTherapySessionsPage() {
           SUMMARY
       ===================================================== */}
 
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="h-full rounded-2xl border border-[#D5E1F0] bg-[#EEF3FA] p-6 shadow-sm transition duration-200 hover:border-[#C2D4EB] hover:bg-[#E7EFF9] hover:shadow-md">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <p className="text-sm font-medium text-[#365F91]">
-                Today's Sessions
-              </p>
+      <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <button
+          type="button"
+          onClick={() => handleCardFilterClick("TODAY")}
+          aria-pressed={cardFilter === "TODAY"}
+          className={`h-full rounded-2xl border p-4 text-left shadow-sm transition duration-200 cursor-pointer ${
+            cardFilter === "TODAY"
+              ? "border-[#365F91] bg-[#E3ECF7] ring-2 ring-[#365F91]/20 shadow-md"
+              : "border-[#D5E1F0] bg-[#EEF3FA] hover:border-[#C2D4EB] hover:bg-[#E7EFF9] hover:shadow-md"
+          }`}
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5">
+                <p className="text-xs font-medium text-[#365F91]">
+                  Today's Sessions
+                </p>
+                {cardFilter === "TODAY" && (
+                  <span className="rounded-full bg-[#365F91] px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                    Active
+                  </span>
+                )}
+              </div>
 
-              <p className="mt-2.5 text-3xl font-semibold tracking-tight text-[#365F91]">
+              <p className="mt-1 text-2xl font-semibold tracking-tight text-[#365F91] tabular-nums">
                 {loading
                   ? "—"
                   : todaySessions.length}
               </p>
             </div>
 
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DCE8F5] text-[#365F91]">
-              <CalendarDays size={20} />
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#DCE8F5] text-[#365F91]">
+              <CalendarDays size={17} />
             </div>
           </div>
-        </div>
+        </button>
 
-        <div className="h-full rounded-2xl border border-[#CFE4D9] bg-[#EAF3EF] p-6 shadow-sm transition duration-200 hover:border-[#BCD9CB] hover:bg-[#E2EFE9] hover:shadow-md">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <p className="text-sm font-medium text-[#34765E]">
-                Active Sessions
-              </p>
+        <button
+          type="button"
+          onClick={() => handleCardFilterClick("ACTIVE")}
+          aria-pressed={cardFilter === "ACTIVE"}
+          className={`h-full rounded-2xl border p-4 text-left shadow-sm transition duration-200 cursor-pointer ${
+            cardFilter === "ACTIVE"
+              ? "border-[#34765E] bg-[#DCECE4] ring-2 ring-[#34765E]/20 shadow-md"
+              : "border-[#CFE4D9] bg-[#EAF3EF] hover:border-[#BCD9CB] hover:bg-[#E2EFE9] hover:shadow-md"
+          }`}
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5">
+                <p className="text-xs font-medium text-[#34765E]">
+                  Active Sessions
+                </p>
+                {cardFilter === "ACTIVE" && (
+                  <span className="rounded-full bg-[#34765E] px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                    Active
+                  </span>
+                )}
+              </div>
 
-              <p className="mt-2.5 text-3xl font-semibold tracking-tight text-[#34765E]">
+              <p className="mt-1 text-2xl font-semibold tracking-tight text-[#34765E] tabular-nums">
                 {loading
                   ? "—"
                   : activeCount}
               </p>
             </div>
 
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DCECE3] text-[#34765E]">
-              <Clock3 size={20} />
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#DCECE3] text-[#34765E]">
+              <Clock3 size={17} />
             </div>
           </div>
-        </div>
+        </button>
 
-        <div className="h-full rounded-2xl border border-[#DED6ED] bg-[#F0EDF7] p-6 shadow-sm transition duration-200 hover:border-[#CFC4E4] hover:bg-[#EAE5F5] hover:shadow-md">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <p className="text-sm font-medium text-[#76649A]">
-                Completed
-              </p>
+        <button
+          type="button"
+          onClick={() => handleCardFilterClick("COMPLETED")}
+          aria-pressed={cardFilter === "COMPLETED"}
+          className={`h-full rounded-2xl border p-4 text-left shadow-sm transition duration-200 cursor-pointer ${
+            cardFilter === "COMPLETED"
+              ? "border-[#76649A] bg-[#E5DFF3] ring-2 ring-[#76649A]/20 shadow-md"
+              : "border-[#DED6ED] bg-[#F0EDF7] hover:border-[#CFC4E4] hover:bg-[#EAE5F5] hover:shadow-md"
+          }`}
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5">
+                <p className="text-xs font-medium text-[#76649A]">
+                  Completed
+                </p>
+                {cardFilter === "COMPLETED" && (
+                  <span className="rounded-full bg-[#76649A] px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                    Active
+                  </span>
+                )}
+              </div>
 
-              <p className="mt-2.5 text-3xl font-semibold tracking-tight text-[#76649A]">
+              <p className="mt-1 text-2xl font-semibold tracking-tight text-[#76649A] tabular-nums">
                 {loading
                   ? "—"
                   : completedCount}
               </p>
             </div>
 
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E5DFF0] text-[#76649A]">
-              <CheckCircle2 size={20} />
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E5DFF0] text-[#76649A]">
+              <CheckCircle2 size={17} />
             </div>
           </div>
-        </div>
+        </button>
 
-        <div className="h-full rounded-2xl border border-[#E9DCC8] bg-[#F5EFE5] p-6 shadow-sm transition duration-200 hover:border-[#DEC9AA] hover:bg-[#EFE7DA] hover:shadow-md">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <p className="text-sm font-medium text-[#936B43]">
-                Cancelled / Skipped
-              </p>
+        <button
+          type="button"
+          onClick={() => handleCardFilterClick("CANCELLED_SKIPPED")}
+          aria-pressed={cardFilter === "CANCELLED_SKIPPED"}
+          className={`h-full rounded-2xl border p-4 text-left shadow-sm transition duration-200 cursor-pointer ${
+            cardFilter === "CANCELLED_SKIPPED"
+              ? "border-[#936B43] bg-[#EDE2D0] ring-2 ring-[#936B43]/20 shadow-md"
+              : "border-[#E9DCC8] bg-[#F5EFE5] hover:border-[#DEC9AA] hover:bg-[#EFE7DA] hover:shadow-md"
+          }`}
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5">
+                <p className="text-xs font-medium text-[#936B43]">
+                  Cancelled / Skipped
+                </p>
+                {cardFilter === "CANCELLED_SKIPPED" && (
+                  <span className="rounded-full bg-[#936B43] px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                    Active
+                  </span>
+                )}
+              </div>
 
-              <p className="mt-2.5 text-3xl font-semibold tracking-tight text-[#936B43]">
+              <p className="mt-1 text-2xl font-semibold tracking-tight text-[#936B43] tabular-nums">
                 {loading
                   ? "—"
                   : cancelledCount}
               </p>
             </div>
 
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EDE1CF] text-[#936B43]">
-              <X size={20} />
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EDE1CF] text-[#936B43]">
+              <X size={17} />
             </div>
           </div>
-        </div>
+        </button>
       </div>
 
       {/* =====================================================
@@ -881,9 +976,11 @@ function ReceptionistTherapySessionsPage() {
                                 session
                               )
                             }
-                            className="inline-flex items-center rounded-md border border-[#C8DCCB] bg-white px-2 py-1 text-[10px] font-medium text-[#53683D] transition hover:bg-[#EEF1E6] hover:text-[#1F3D2E]"
+                            title="View Session Details"
+                            aria-label="View Session Details"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#C8DCCB] bg-white text-[#53683D] transition hover:bg-[#EEF1E6] hover:text-[#1F3D2E]"
                           >
-                            View details →
+                            <Eye size={15} />
                           </button>
                         </td>
                       </tr>
@@ -1031,9 +1128,11 @@ function ReceptionistTherapySessionsPage() {
                             session
                           )
                         }
-                        className="inline-flex items-center rounded-md border border-[#C8DCCB] bg-white px-2 py-1 text-[10px] font-medium text-[#53683D] transition hover:bg-[#EEF1E6] hover:text-[#1F3D2E]"
+                        title="View Session Details"
+                        aria-label="View Session Details"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#C8DCCB] bg-white text-[#53683D] transition hover:bg-[#EEF1E6] hover:text-[#1F3D2E]"
                       >
-                        View details →
+                        <Eye size={15} />
                       </button>
                     </div>
                   </div>
@@ -1232,7 +1331,6 @@ function ReceptionistTherapySessionsPage() {
           </div>
         </div>
       )}
-      </div>
     </div>
   );
 }

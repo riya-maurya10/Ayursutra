@@ -336,8 +336,7 @@ function ReceptionistRoomsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F6F0] p-6 md:p-8">
-      <div className="mx-auto max-w-7xl">
+    <div className="mx-auto max-w-7xl">
       {/* =====================================================
           HEADER
       ===================================================== */}
@@ -1145,7 +1144,6 @@ function ReceptionistRoomsPage() {
           </form>
         </div>
       )}
-      </div>
     </div>
   );
 }

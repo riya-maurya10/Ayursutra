@@ -242,16 +242,16 @@ const PatientDietPlanPage: React.FC = () => {
     switch (status?.toUpperCase()) {
       case "ACTIVE":
       case "IN_PROGRESS":
-        return "bg-[#E8F0E3] text-[#3F633B]";
+        return "border border-[#BFD3B5] bg-white text-[#1F3D2E]";
 
       case "COMPLETED":
-        return "bg-[#E6F0EA] text-[#245B43]";
+        return "border border-[#B7D3BF] bg-[#D7EBDD] text-[#173F32]";
 
       case "CANCELLED":
-        return "bg-[#F8EAE7] text-[#984D43]";
+        return "border border-[#E7B8B2] bg-[#FDF0ED] text-[#984D43]";
 
       default:
-        return "bg-[#F0F2EC] text-[#687665]";
+        return "border border-[#DCE2D4] bg-white text-[#526357]";
     }
   };
 
@@ -261,12 +261,23 @@ const PatientDietPlanPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F7F6F0] px-5 py-8 text-[#1F3D2E] sm:px-7 lg:px-8">
-        <div className="mx-auto max-w-6xl">
-          <div className="animate-pulse space-y-5">
-            <div className="h-8 w-56 rounded-lg bg-[#E5E9DF]" />
-            <div className="h-4 w-80 max-w-full rounded bg-[#E5E9DF]" />
-            <div className="h-64 rounded-2xl border border-[#E2E5DC] bg-white" />
+      <div className="min-h-full bg-[#F8F6F0] p-6 text-[#173F32] lg:p-8">
+        <div className="animate-pulse space-y-6">
+          <div className="space-y-2">
+            <div className="h-3 w-36 rounded bg-[#E1E5DA]" />
+            <div className="h-8 w-52 rounded-lg bg-[#E1E5DA]" />
+            <div className="h-4 w-80 max-w-full rounded bg-[#E1E5DA]" />
+          </div>
+          <div className="overflow-hidden rounded-2xl border border-[#E1E5DA] bg-[#FFFDF8]">
+            <div className="h-24 bg-[#EAF0E3]" />
+            <div className="grid gap-3.5 p-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="h-20 rounded-xl bg-[#F8F6F0]" />
+              <div className="h-20 rounded-xl bg-[#F8F6F0]" />
+              <div className="h-20 rounded-xl bg-[#F8F6F0]" />
+            </div>
+            <div className="px-6 pb-6">
+              <div className="h-44 rounded-2xl bg-[#F8F6F0]" />
+            </div>
           </div>
         </div>
       </div>
@@ -279,21 +290,19 @@ const PatientDietPlanPage: React.FC = () => {
 
   if (errorMessage) {
     return (
-      <div className="min-h-screen bg-[#F7F6F0] px-5 py-8 sm:px-7 lg:px-8">
-        <div className="mx-auto max-w-6xl">
-          <div className="rounded-2xl border border-[#E6D5D0] bg-white p-8 text-center shadow-sm">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-[#F9ECE9] text-[#984D43]">
-              <AlertCircle size={27} />
-            </div>
-
-            <h2 className="mt-4 text-xl font-bold text-[#1F3D2E]">
-              Unable to load diet plan
-            </h2>
-
-            <p className="mt-2 text-sm leading-6 text-[#65746A]">
-              {errorMessage}
-            </p>
+      <div className="min-h-full bg-[#F8F6F0] p-6 text-[#173F32] lg:p-8">
+        <div className="rounded-2xl border border-[#E6C7C1] bg-[#FFFDF8] p-10 text-center shadow-sm">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-[#E6C7C1] bg-[#FDF0ED] text-[#A44A3F]">
+            <AlertCircle size={24} />
           </div>
+
+          <h2 className="mt-4 text-lg font-semibold text-[#173F32]">
+            Unable to load diet plan
+          </h2>
+
+          <p className="mt-2 text-sm leading-6 text-[#526357]">
+            {errorMessage}
+          </p>
         </div>
       </div>
     );
@@ -305,32 +314,34 @@ const PatientDietPlanPage: React.FC = () => {
 
   if (dietPlans.length === 0) {
     return (
-      <div className="min-h-screen bg-[#F7F6F0] px-5 py-8 text-[#1F3D2E] sm:px-7 lg:px-8">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-7">
-            <h1 className="text-2xl font-bold tracking-tight text-[#1F3D2E] sm:text-3xl">
-              My Diet Plan
-            </h1>
+      <div className="min-h-full space-y-6 bg-[#F8F6F0] p-6 text-[#173F32] lg:p-8">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A46A4C]">
+            NUTRITION & WELLNESS
+          </p>
 
-            <p className="mt-2 text-sm leading-6 text-[#65746A]">
-              Your personalized Ayurvedic dietary recommendations.
-            </p>
+          <h1 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-[#1F3D2E] sm:text-[30px]">
+            My Diet Plan
+          </h1>
+
+          <p className="mt-1 text-sm text-[#526357]">
+            Your personalized Ayurvedic dietary recommendations.
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-[#E1E5DA] bg-[#FFFDF8] px-6 py-14 text-center shadow-sm">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#DCE7D5] bg-[#EAF0E3] text-[#1F3D2E]">
+            <Leaf size={26} />
           </div>
 
-          <div className="rounded-2xl border border-[#DDE3D8] bg-white px-6 py-14 text-center shadow-sm">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EAF0E4] text-[#587447]">
-              <Leaf size={30} />
-            </div>
+          <h2 className="mt-4 text-lg font-semibold text-[#173F32]">
+            No diet plan available
+          </h2>
 
-            <h2 className="mt-5 text-xl font-bold text-[#1F3D2E]">
-              No diet plan available
-            </h2>
-
-            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#65746A]">
-              Your doctor has not assigned a diet plan yet.
-              Once a plan is assigned, it will appear here.
-            </p>
-          </div>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#526357]">
+            Your doctor has not assigned a diet plan yet.
+            Once a plan is assigned, it will appear here.
+          </p>
         </div>
       </div>
     );
@@ -341,309 +352,334 @@ const PatientDietPlanPage: React.FC = () => {
   // ===================================================
 
   return (
-    <div className="min-h-screen bg-[#F7F6F0] text-[#1F3D2E]">
-      <div className="mx-auto max-w-6xl px-5 py-7 sm:px-7 lg:px-8 lg:py-9">
+    <div className="min-h-full space-y-6 bg-[#F8F6F0] p-6 text-[#173F32] lg:p-8">
 
-        {/* PAGE HEADER */}
+      {/* PAGE HEADER */}
 
-        <section className="mb-7">
-          <h1 className="text-2xl font-bold tracking-tight text-[#1F3D2E] sm:text-3xl">
+      <section className="flex items-center justify-between gap-4">
+        <div className="min-w-0">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A46A4C]">
+            NUTRITION & WELLNESS
+          </p>
+
+          <h1 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-[#1F3D2E] sm:text-[30px]">
             My Diet Plan
           </h1>
 
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#65746A]">
-            Follow your personalized dietary schedule during
-            your Panchakarma treatment.
+          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#526357]">
+            Follow your personalized dietary schedule during your Panchakarma treatment.
           </p>
-        </section>
+        </div>
 
-        {/* COLLAPSIBLE DIET PLANS */}
+        <div className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#DCE7D5] bg-[#EAF0E3] text-[#1F3D2E] sm:flex">
+          <Utensils size={18} />
+        </div>
+      </section>
 
-        <div className="space-y-4">
-          {dietPlans.map((plan: DietPlan, index: number) => (
-            <details
-              key={plan.id}
-              open={index === 0}
-              className="group overflow-hidden rounded-2xl border border-[#DDE3D8] bg-white shadow-[0_3px_16px_rgba(31,61,46,0.045)]"
-            >
+      {/* COLLAPSIBLE DIET PLANS */}
 
-              {/* DROPDOWN HEADER */}
+      <div className="space-y-4">
+        {dietPlans.map((plan: DietPlan, index: number) => (
+          <details
+            key={plan.id}
+            open={index === 0}
+            className="group overflow-hidden rounded-2xl border border-[#DCE7D5] bg-[#FFFDF8] shadow-sm"
+          >
 
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 bg-[#F0F4EB] px-5 py-5 transition hover:bg-[#EAF0E4] sm:px-6 [&::-webkit-details-marker]:hidden">
-                <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#587447]">
-                    <Leaf size={23} />
-                  </div>
+            {/* DROPDOWN HEADER */}
 
-                  <div className="min-w-0">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#71834F]">
-                      Diet Plan {index + 1}
-                    </p>
-
-                    <h2 className="mt-1 truncate text-base font-bold text-[#1F3D2E] sm:text-lg">
-                      {plan.planName}
-                    </h2>
-
-                    {plan.diagnosis && (
-                      <p className="mt-1 truncate text-xs text-[#65746A]">
-                        {plan.diagnosis}
-                      </p>
-                    )}
-                  </div>
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 border-l-4 border-l-[#1F3D2E] bg-[#EAF0E3] px-5 py-4 transition hover:bg-[#E1EAD9] group-open:border-b group-open:border-b-[#DCE7D5] sm:px-6 [&::-webkit-details-marker]:hidden">
+              <div className="flex min-w-0 items-center gap-3.5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1F3D2E] text-white shadow-2xs">
+                  <Leaf size={20} />
                 </div>
 
-                <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+                <div className="min-w-0">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A46A4C]">
+                    DIET PLAN {index + 1}
+                  </p>
+
+                  <h2 className="mt-0.5 truncate text-base font-semibold tracking-tight text-[#173F32] sm:text-lg">
+                    {plan.planName}
+                  </h2>
+
+                  {plan.diagnosis && (
+                    <p className="mt-0.5 truncate text-xs text-[#526357] sm:text-[13px]">
+                      {plan.diagnosis}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+                <span
+                  className={`hidden rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wider sm:inline-flex ${getStatusClasses(
+                    plan.status
+                  )}`}
+                >
+                  {plan.status?.replace(/_/g, " ")}
+                </span>
+
+                <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE7D5] bg-white text-[#1F3D2E] shadow-2xs transition-transform duration-200 group-open:rotate-180">
+                  <ChevronDown size={18} />
+                </div>
+              </div>
+            </summary>
+
+            {/* DROPDOWN CONTENT */}
+
+            <div>
+
+              {/* BASIC INFORMATION */}
+
+              <div className="border-b border-[#E1E5DA] bg-[#FFFDF8] p-5 sm:p-6">
+
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#526357]">
+                    Plan Information
+                  </p>
+
                   <span
-                    className={`hidden rounded-full px-3 py-1.5 text-[10px] font-semibold uppercase sm:inline-flex ${getStatusClasses(
+                    className={`rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wider sm:hidden ${getStatusClasses(
                       plan.status
                     )}`}
                   >
                     {plan.status?.replace(/_/g, " ")}
                   </span>
-
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#42633D] transition-transform duration-200 group-open:rotate-180">
-                    <ChevronDown size={19} />
-                  </div>
                 </div>
-              </summary>
 
-              {/* DROPDOWN CONTENT */}
+                <div className="mt-3.5 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
 
-              <div className="border-t border-[#E5EBDD]">
+                  {/* START DATE */}
 
-                {/* BASIC INFORMATION */}
+                  <div className="flex h-full items-center gap-3.5 rounded-xl border border-[#E1E5DA] bg-[#F8F6F0]/75 p-4">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF0E3] text-[#1F3D2E]">
+                      <CalendarDays size={18} />
+                    </div>
 
-                <div className="border-b border-[#E8EDE5] bg-[#FBFCF9] p-5 sm:p-6">
-
-                  <div className="flex items-center justify-between gap-3">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#71834F]">
-                      Plan Information
-                    </p>
-
-                    <span
-                      className={`rounded-full px-3 py-1.5 text-[10px] font-semibold uppercase sm:hidden ${getStatusClasses(
-                        plan.status
-                      )}`}
-                    >
-                      {plan.status?.replace(/_/g, " ")}
-                    </span>
-                  </div>
-
-                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-
-                    {/* START DATE */}
-
-                    <div className="rounded-xl border border-[#E8EDE5] bg-[#F5F7F1] p-4">
-                      <div className="flex items-center gap-2 text-sm font-medium text-[#68796C]">
-                        <CalendarDays size={17} className="text-[#71834F]" />
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#526357]">
                         Start Date
-                      </div>
+                      </p>
 
-                      <p className="mt-1.5 text-sm font-semibold text-[#244B35]">
+                      <p className="mt-0.5 text-sm font-semibold text-[#173F32] sm:text-[15px]">
                         {formatDate(plan.startDate)}
                       </p>
                     </div>
+                  </div>
 
-                    {/* END DATE */}
+                  {/* END DATE */}
 
-                    <div className="rounded-xl border border-[#E8EDE5] bg-[#F5F7F1] p-4">
-                      <div className="flex items-center gap-2 text-sm font-medium text-[#68796C]">
-                        <CalendarDays size={17} className="text-[#71834F]" />
+                  <div className="flex h-full items-center gap-3.5 rounded-xl border border-[#E1E5DA] bg-[#F8F6F0]/75 p-4">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF0E3] text-[#1F3D2E]">
+                      <CalendarDays size={18} />
+                    </div>
+
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#526357]">
                         End Date
-                      </div>
+                      </p>
 
-                      <p className="mt-1.5 text-sm font-semibold text-[#244B35]">
+                      <p className="mt-0.5 text-sm font-semibold text-[#173F32] sm:text-[15px]">
                         {formatDate(plan.endDate)}
                       </p>
                     </div>
+                  </div>
 
-                    {/* DOCTOR */}
+                  {/* DOCTOR */}
 
-                    <div className="rounded-xl border border-[#E8EDE5] bg-[#F5F7F1] p-4">
-                      <div className="flex items-center gap-2 text-sm font-medium text-[#68796C]">
-                        <UserRound size={17} className="text-[#71834F]" />
+                  <div className="flex h-full items-center gap-3.5 rounded-xl border border-[#E1E5DA] bg-[#F8F6F0]/75 p-4 sm:col-span-2 lg:col-span-1">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F5EAE2] text-[#A46A4C]">
+                      <UserRound size={18} />
+                    </div>
+
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#526357]">
                         Doctor
-                      </div>
+                      </p>
 
-                      <p className="mt-1.5 text-sm font-semibold text-[#244B35]">
+                      <p className="mt-0.5 truncate text-sm font-semibold text-[#173F32] sm:text-[15px]">
                         {doctorNames[plan.doctorId] || "Loading..."}
                       </p>
                     </div>
                   </div>
                 </div>
+              </div>
 
-                {/* DIET SCHEDULE */}
+              {/* DIET SCHEDULE */}
 
-                <div className="p-5 sm:p-6">
+              <div className="bg-white p-5 sm:p-6">
 
-                  {/* SCHEDULE HEADER */}
+                {/* SCHEDULE HEADER */}
 
-                  <div className="mb-5 flex items-center justify-between gap-3">
-                    <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#71834F]">
-                        Dietary Schedule
-                      </p>
+                <div className="mb-5 flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A46A4C]">
+                      YOUR DAILY NUTRITION
+                    </p>
 
-                      <h3 className="mt-1 text-lg font-bold text-[#1F3D2E] sm:text-xl">
-                        Daily Meals
-                      </h3>
-                    </div>
-
-                    <span className="shrink-0 rounded-full bg-[#EAF0E4] px-3.5 py-2 text-xs font-semibold text-[#42633D]">
-                      {plan.days?.length || 0} days
-                    </span>
+                    <h3 className="mt-1 text-lg font-semibold tracking-tight text-[#173F32] sm:text-xl">
+                      Daily Meals
+                    </h3>
                   </div>
 
-                  {/* DAY CARDS */}
-
-                  <div className="space-y-4">
-                    {plan.days
-                      ?.slice()
-                      .sort(
-                        (a: DietPlanDay, b: DietPlanDay) =>
-                          a.dayNumber - b.dayNumber
-                      )
-                      .map((day: DietPlanDay) => (
-                        <div
-                          key={`${plan.id}-${day.dayNumber}`}
-                          className="overflow-hidden rounded-xl border border-[#DDE5D9] bg-white"
-                        >
-
-                          {/* DAY HEADER */}
-
-                          <div className="flex items-center justify-between gap-3 border-b border-[#E5EBDD] bg-[#F0F4EB] px-4 py-4 sm:px-5">
-                            <div className="flex min-w-0 items-center gap-3">
-                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#DDE9D5] text-sm font-bold text-[#315C3C]">
-                                {day.dayNumber}
-                              </div>
-
-                              <div className="min-w-0">
-                                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#71834F]">
-                                  Day {day.dayNumber}
-                                </p>
-
-                                <p className="mt-0.5 text-sm font-semibold text-[#244B35]">
-                                  {formatDate(day.date)}
-                                </p>
-                              </div>
-                            </div>
-
-                            {day.phase && (
-                              <span className="max-w-[45%] shrink-0 rounded-full border border-[#D8E1D2] bg-white px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wide text-[#587447] sm:text-xs">
-                                {day.phase.replace(/_/g, " ")}
-                              </span>
-                            )}
-                          </div>
-
-                          {/* MEALS */}
-
-                          <div className="divide-y divide-[#E9EDE6]">
-                            {day.meals?.length ? (
-                              day.meals
-                                .slice()
-                                .sort(
-                                  (a: DietMeal, b: DietMeal) =>
-                                    (a.sequenceOrder ?? 0) -
-                                    (b.sequenceOrder ?? 0)
-                                )
-                                .map(
-                                  (meal: DietMeal, mealIndex: number) => (
-                                    <div
-                                      key={`${plan.id}-${day.dayNumber}-${mealIndex}`}
-                                      className="p-4 transition-colors hover:bg-[#FCFDFB] sm:p-5"
-                                    >
-                                      <div className="flex items-start gap-3 sm:gap-4">
-
-                                        {/* MEAL ICON */}
-
-                                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF0E4] text-[#587447]">
-                                          <Utensils size={18} />
-                                        </div>
-
-                                        {/* MEAL DETAILS */}
-
-                                        <div className="min-w-0 flex-1">
-                                          <div className="flex flex-wrap items-center gap-2.5">
-
-                                            <h4 className="text-sm font-bold uppercase tracking-wide text-[#244B35]">
-                                              {meal.mealType || "Meal"}
-                                            </h4>
-
-                                            {meal.mealTime && (
-                                              <span className="flex items-center gap-1.5 rounded-full bg-[#EDF3E9] px-2.5 py-1 text-xs font-semibold text-[#526D42]">
-                                                <Clock3 size={13} />
-                                                {meal.mealTime}
-                                              </span>
-                                            )}
-                                          </div>
-
-                                          {/* FOOD ITEMS */}
-
-                                          {meal.foodItems && (
-                                            <p className="mt-2 whitespace-pre-line text-sm font-medium leading-6 text-[#354B3D]">
-                                              {meal.foodItems}
-                                            </p>
-                                          )}
-
-                                          {/* INSTRUCTIONS */}
-
-                                          {meal.instructions && (
-                                            <div className="mt-3">
-                                              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#71834F]">
-                                                Instructions
-                                              </p>
-
-                                              <p className="mt-1 whitespace-pre-line text-sm leading-6 text-[#596B5E]">
-                                                {meal.instructions}
-                                              </p>
-                                            </div>
-                                          )}
-
-                                          {/* RESTRICTIONS */}
-
-                                          {meal.restrictions && (
-                                            <div className="mt-3 rounded-lg border border-[#F0E2D2] bg-[#FBF5ED] px-3.5 py-3 text-sm leading-5 text-[#805B3C]">
-                                              <strong className="font-semibold">
-                                                Restrictions:
-                                              </strong>{" "}
-                                              {meal.restrictions}
-                                            </div>
-                                          )}
-                                        </div>
-                                      </div>
-                                    </div>
-                                  )
-                                )
-                            ) : (
-                              <div className="px-5 py-7 text-center">
-                                <p className="text-sm text-[#718078]">
-                                  No meals specified for this day.
-                                </p>
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                  </div>
+                  <span className="shrink-0 rounded-full border border-[#DCE7D5] bg-[#EAF0E3] px-3.5 py-1.5 text-xs font-semibold text-[#1F3D2E]">
+                    {plan.days?.length || 0} days
+                  </span>
                 </div>
 
-                {/* DOCTOR'S NOTES */}
+                {/* DAY CARDS */}
 
-                {plan.notes && (
-                  <div className="border-t border-[#E5EBDD] bg-[#F8FAF6] px-5 py-5 sm:px-6">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#71834F]">
+                <div className="space-y-4">
+                  {plan.days
+                    ?.slice()
+                    .sort(
+                      (a: DietPlanDay, b: DietPlanDay) =>
+                        a.dayNumber - b.dayNumber
+                    )
+                    .map((day: DietPlanDay) => (
+                      <div
+                        key={`${plan.id}-${day.dayNumber}`}
+                        className="overflow-hidden rounded-2xl border border-[#DCE7D5] bg-[#FFFDF8] shadow-2xs"
+                      >
+
+                        {/* DAY HEADER */}
+
+                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DCE7D5] bg-[#EAF0E3]/80 px-4 py-3.5 sm:px-5">
+                          <div className="flex min-w-0 items-center gap-3">
+                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1F3D2E] text-sm font-semibold text-white">
+                              {day.dayNumber}
+                            </div>
+
+                            <div className="min-w-0">
+                              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#526357]">
+                                Day {day.dayNumber}
+                              </p>
+
+                              <p className="mt-0.5 text-sm font-semibold text-[#173F32]">
+                                {formatDate(day.date)}
+                              </p>
+                            </div>
+                          </div>
+
+                          {day.phase && (
+                            <span className="max-w-full shrink-0 rounded-full border border-[#DCE7D5] bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#1F3D2E]">
+                              {day.phase.replace(/_/g, " ")}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* MEALS */}
+
+                        <div className="divide-y divide-[#E8ECE3] bg-white">
+                          {day.meals?.length ? (
+                            day.meals
+                              .slice()
+                              .sort(
+                                (a: DietMeal, b: DietMeal) =>
+                                  (a.sequenceOrder ?? 0) -
+                                  (b.sequenceOrder ?? 0)
+                              )
+                              .map(
+                                (meal: DietMeal, mealIndex: number) => (
+                                  <div
+                                    key={`${plan.id}-${day.dayNumber}-${mealIndex}`}
+                                    className="p-4 transition-colors hover:bg-[#FAFBF8] sm:p-5"
+                                  >
+                                    <div className="flex items-start gap-3 sm:gap-4">
+
+                                      {/* MEAL ICON */}
+
+                                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EAF0E3] text-[#1F3D2E]">
+                                        <Utensils size={16} />
+                                      </div>
+
+                                      {/* MEAL DETAILS */}
+
+                                      <div className="min-w-0 flex-1">
+                                        <div className="flex flex-wrap items-center gap-2.5">
+
+                                          <h4 className="text-[15px] font-semibold capitalize text-[#173F32]">
+                                            {meal.mealType || "Meal"}
+                                          </h4>
+
+                                          {meal.mealTime && (
+                                            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E1E5DA] bg-[#F8F6F0] px-2.5 py-0.5 text-xs font-medium text-[#526357]">
+                                              <Clock3 size={12} className="text-[#A46A4C]" />
+                                              {meal.mealTime}
+                                            </span>
+                                          )}
+                                        </div>
+
+                                        {/* FOOD ITEMS */}
+
+                                        {meal.foodItems && (
+                                          <p className="mt-2 whitespace-pre-line break-words text-sm leading-6 text-[#173F32]">
+                                            {meal.foodItems}
+                                          </p>
+                                        )}
+
+                                        {/* INSTRUCTIONS */}
+
+                                        {meal.instructions && (
+                                          <div className="mt-3 rounded-lg bg-[#F8F6F0] px-3.5 py-2.5">
+                                            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#526357]">
+                                              Instructions
+                                            </p>
+
+                                            <p className="mt-1 whitespace-pre-line break-words text-xs leading-5 text-[#526357] sm:text-[13px]">
+                                              {meal.instructions}
+                                            </p>
+                                          </div>
+                                        )}
+
+                                        {/* RESTRICTIONS */}
+
+                                        {meal.restrictions && (
+                                          <div className="mt-2.5 rounded-lg border border-[#F0DDD0] bg-[#FDF5EE] px-3.5 py-2.5 text-xs leading-5 text-[#8F5334] sm:text-[13px]">
+                                            <strong className="font-semibold text-[#A46A4C]">
+                                              Restrictions:
+                                            </strong>{" "}
+                                            <span className="break-words">{meal.restrictions}</span>
+                                          </div>
+                                        )}
+                                      </div>
+                                    </div>
+                                  </div>
+                                )
+                              )
+                          ) : (
+                            <div className="px-5 py-7 text-center">
+                              <p className="text-sm text-[#526357]">
+                                No meals specified for this day.
+                              </p>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                </div>
+              </div>
+
+              {/* DOCTOR'S NOTES */}
+
+              {plan.notes && (
+                <div className="border-t border-[#E1E5DA] bg-[#F8F6F0]/80 px-5 py-4.5 sm:px-6">
+                  <div className="flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-[#A46A4C]" />
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A46A4C]">
                       Doctor's Notes
                     </p>
-
-                    <p className="mt-2 whitespace-pre-line text-sm leading-6 text-[#465D4C]">
-                      {plan.notes}
-                    </p>
                   </div>
-                )}
-              </div>
-            </details>
-          ))}
-        </div>
+
+                  <p className="mt-2 whitespace-pre-line break-words text-sm leading-6 text-[#526357]">
+                    {plan.notes}
+                  </p>
+                </div>
+              )}
+            </div>
+          </details>
+        ))}
       </div>
     </div>
   );

@@ -138,22 +138,44 @@ const getStatusLabel = (status?: string) => {
 const getStatusClasses = (status?: string) => {
   switch (status) {
     case "COMPLETED":
-      return "bg-emerald-50 text-emerald-700 border-emerald-100";
+      return "bg-[#EAF3EF] text-[#34765E] border-[#CFE4D9]";
 
     case "IN_PROGRESS":
-      return "bg-blue-50 text-blue-700 border-blue-100";
+      return "bg-[#EEF3FA] text-[#365F91] border-[#D5E1F0]";
 
     case "CANCELLED":
-      return "bg-red-50 text-red-700 border-red-100";
+      return "bg-[#FAEEEE] text-[#9A5145] border-[#EBD8D8]";
 
     case "SKIPPED":
-      return "bg-amber-50 text-amber-700 border-amber-100";
+      return "bg-[#FDF6E9] text-[#A66B43] border-[#E5C896]";
 
     case "PLANNED":
-      return "bg-gray-50 text-gray-700 border-gray-200";
+      return "bg-[#F5EFE5] text-[#7B6448] border-[#E9DCC8]";
 
     default:
-      return "bg-gray-50 text-gray-600 border-gray-200";
+      return "bg-[#EAF0E3] text-[#4C5C4E] border-[#D4E2D6]";
+  }
+};
+
+const getStatusDot = (status?: string) => {
+  switch (status) {
+    case "COMPLETED":
+      return "bg-[#34765E]";
+
+    case "IN_PROGRESS":
+      return "bg-[#365F91]";
+
+    case "CANCELLED":
+      return "bg-[#9A5145]";
+
+    case "SKIPPED":
+      return "bg-[#A66B43]";
+
+    case "PLANNED":
+      return "bg-[#936B43]";
+
+    default:
+      return "bg-[#7D8C72]";
   }
 };
 
@@ -231,6 +253,12 @@ export default function AdminTherapySessionsPage() {
 
   const getSessionRoom = (session: TherapySession) =>
     getRoomName(roomMap.get(session.roomId || ""));
+
+  const handleSelectStatCard = (targetStatus: FilterStatus) => {
+    setStatusFilter((current) =>
+      current === targetStatus ? "ALL" : targetStatus
+    );
+  };
 
   const filteredSessions = useMemo(() => {
     const searchValue = search.trim().toLowerCase();
@@ -310,21 +338,21 @@ export default function AdminTherapySessionsPage() {
           <div className="mb-7">
             <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
               <div>
-                <p className="mb-1 text-sm font-medium text-[#71806F]">
+                <p className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#A46A4C]">
                   Treatment Management
                 </p>
 
-                <h1 className="font-serif text-3xl font-semibold tracking-tight text-[#2F3A32]">
+                <h1 className="font-serif text-[30px] leading-tight font-semibold tracking-[-0.02em] text-[#1F3D2E] md:text-[32px]">
                   Therapy Sessions
                 </h1>
 
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-2 text-sm font-normal leading-relaxed text-[#6B7468]">
                   Monitor individual therapy sessions, schedules and treatment status.
                 </p>
               </div>
 
-              <div className="flex items-center gap-2 rounded-xl border border-[#E6E1D7] bg-white px-4 py-2.5 text-sm text-[#667164] shadow-sm">
-                <CalendarDays size={17} />
+              <div className="inline-flex items-center gap-2 rounded-xl border border-[#C8DCCB] bg-[#EAF0E3] px-4 py-2.5 text-sm font-medium text-[#1F3D2E] shadow-xs">
+                <CalendarDays size={17} className="text-[#34765E]" />
                 <span>{sessions.length} total sessions</span>
               </div>
             </div>
@@ -336,43 +364,58 @@ export default function AdminTherapySessionsPage() {
               icon={<CalendarDays size={19} />}
               label="Total Sessions"
               value={statistics.total}
+              tone="sage"
+              active={statusFilter === "ALL"}
+              onClick={() => handleSelectStatCard("ALL")}
             />
 
             <StatCard
               icon={<Clock3 size={19} />}
               label="Planned"
               value={statistics.planned}
+              tone="beige"
+              active={statusFilter === "PLANNED"}
+              onClick={() => handleSelectStatCard("PLANNED")}
             />
 
             <StatCard
               icon={<AlertCircle size={19} />}
               label="In Progress"
               value={statistics.inProgress}
+              tone="blue"
+              active={statusFilter === "IN_PROGRESS"}
+              onClick={() => handleSelectStatCard("IN_PROGRESS")}
             />
 
             <StatCard
               icon={<CheckCircle2 size={19} />}
               label="Completed"
               value={statistics.completed}
+              tone="green"
+              active={statusFilter === "COMPLETED"}
+              onClick={() => handleSelectStatCard("COMPLETED")}
             />
 
             <StatCard
               icon={<X size={19} />}
               label="Cancelled"
               value={statistics.cancelled}
+              tone="rose"
+              active={statusFilter === "CANCELLED"}
+              onClick={() => handleSelectStatCard("CANCELLED")}
             />
           </div>
 
           {/* Main Card */}
-          <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-2xl border border-[#E7E1D5] bg-white shadow-xs">
             {/* Filters */}
-            <div className="border-b border-gray-100 p-5">
+            <div className="border-b border-[#E7E1D5] bg-[#FAF8F2] p-5">
               <div className="flex flex-col gap-3 lg:flex-row">
                 {/* Search */}
                 <div className="relative flex-1">
                   <Search
                     size={18}
-                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"
+                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7D8C72]"
                   />
 
                   <input
@@ -380,7 +423,7 @@ export default function AdminTherapySessionsPage() {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search patient, therapy, therapist, room..."
-                    className="h-11 w-full rounded-xl border border-gray-200 bg-[#FCFBF8] pl-10 pr-4 text-sm text-gray-700 outline-none transition focus:border-[#81917D] focus:ring-2 focus:ring-[#81917D]/10"
+                    className="h-11 w-full rounded-xl border border-[#D4E2D6] bg-[#F7FAF4] pl-10 pr-4 text-sm text-[#1F3D2E] placeholder:text-[#8A948C] outline-none transition hover:border-[#B8CEBC] focus:border-[#1F3D2E] focus:bg-white focus:ring-2 focus:ring-[#8EAF95]/25"
                   />
                 </div>
 
@@ -388,14 +431,14 @@ export default function AdminTherapySessionsPage() {
                 <div className="relative">
                   <CalendarDays
                     size={17}
-                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"
+                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7D8C72]"
                   />
 
                   <input
                     type="date"
                     value={dateFilter}
                     onChange={(e) => setDateFilter(e.target.value)}
-                    className="h-11 rounded-xl border border-gray-200 bg-[#FCFBF8] pl-10 pr-4 text-sm text-gray-700 outline-none focus:border-[#81917D] focus:ring-2 focus:ring-[#81917D]/10"
+                    className="h-11 rounded-xl border border-[#D4E2D6] bg-[#F7FAF4] pl-10 pr-4 text-sm text-[#1F3D2E] outline-none transition hover:border-[#B8CEBC] focus:border-[#1F3D2E] focus:bg-white focus:ring-2 focus:ring-[#8EAF95]/25"
                   />
                 </div>
 
@@ -405,7 +448,7 @@ export default function AdminTherapySessionsPage() {
                   onChange={(e) =>
                     setStatusFilter(e.target.value as FilterStatus)
                   }
-                  className="h-11 rounded-xl border border-gray-200 bg-[#FCFBF8] px-4 text-sm text-gray-700 outline-none focus:border-[#81917D] focus:ring-2 focus:ring-[#81917D]/10"
+                  className="h-11 rounded-xl border border-[#D4E2D6] bg-[#F7FAF4] px-4 text-sm font-medium text-[#1F3D2E] outline-none transition hover:border-[#B8CEBC] focus:border-[#1F3D2E] focus:bg-white focus:ring-2 focus:ring-[#8EAF95]/25 cursor-pointer"
                 >
                   <option value="ALL">All Statuses</option>
                   <option value="PLANNED">Planned</option>
@@ -421,32 +464,32 @@ export default function AdminTherapySessionsPage() {
             <div className="overflow-x-auto">
               <table className="min-w-[1050px] w-full">
                 <thead>
-                  <tr className="border-b border-gray-100 bg-[#FCFBF8] text-left">
-                    <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                  <tr className="border-b border-[#E7E1D5] bg-[#EAF0E3]/65 text-left">
+                    <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4C5C4E]">
                       Patient
                     </th>
 
-                    <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                    <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4C5C4E]">
                       Therapy
                     </th>
 
-                    <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                    <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4C5C4E]">
                       Therapist
                     </th>
 
-                    <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                    <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4C5C4E]">
                       Room
                     </th>
 
-                    <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                    <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4C5C4E]">
                       Date / Time
                     </th>
 
-                    <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                    <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4C5C4E]">
                       Status
                     </th>
 
-                    <th className="px-5 py-4 text-right text-xs font-semibold uppercase tracking-wider text-gray-500">
+                    <th className="px-5 py-3.5 text-right text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4C5C4E]">
                       Action
                     </th>
                   </tr>
@@ -457,9 +500,19 @@ export default function AdminTherapySessionsPage() {
                     <tr>
                       <td
                         colSpan={7}
-                        className="px-5 py-16 text-center text-sm text-gray-500"
+                        className="px-5 py-16 text-center"
                       >
-                        Loading therapy sessions...
+                        <div className="mx-auto flex flex-col items-center">
+                          <div className="mb-3 h-8 w-8 animate-spin rounded-full border-2 border-[#1F3D2E] border-t-transparent" />
+
+                          <p className="text-sm font-medium text-[#1F3D2E]">
+                            Loading therapy sessions...
+                          </p>
+
+                          <p className="mt-1 text-xs text-[#6F7568]">
+                            Retrieving sessions, therapists, and room assignments.
+                          </p>
+                        </div>
                       </td>
                     </tr>
                   ) : filteredSessions.length === 0 ? (
@@ -469,16 +522,16 @@ export default function AdminTherapySessionsPage() {
                         className="px-5 py-16 text-center"
                       >
                         <div className="mx-auto flex max-w-sm flex-col items-center">
-                          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#F1F3ED] text-[#71806F]">
+                          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#D4E2D6] bg-[#EAF0E3] text-[#1F3D2E]">
                             <CalendarDays size={22} />
                           </div>
 
-                          <p className="text-sm font-medium text-gray-700">
+                          <p className="text-base font-semibold text-[#1F3D2E]">
                             No therapy sessions found
                           </p>
 
-                          <p className="mt-1 text-xs text-gray-400">
-                            Try changing your search or filters.
+                          <p className="mt-1 text-xs text-[#6F7568]">
+                            Try changing your search, date, or status filters.
                           </p>
                         </div>
                       </td>
@@ -487,22 +540,22 @@ export default function AdminTherapySessionsPage() {
                     filteredSessions.map((session) => (
                       <tr
                         key={session.id}
-                        className="border-b border-gray-50 transition hover:bg-[#FCFBF8]"
+                        className="border-b border-[#EFEBE0] transition-colors duration-150 hover:bg-[#FAF8F2]"
                       >
                         {/* Patient */}
                         <td className="px-5 py-4">
                           <div className="flex items-center gap-3">
-                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF2EC] text-[#647360]">
+                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#D4E2D6] bg-[#EAF0E3] text-[#1F3D2E]">
                               <UserRound size={16} />
                             </div>
 
                             <div>
-                              <p className="text-sm font-medium text-[#354038]">
+                              <p className="text-sm font-semibold text-[#1F3D2E]">
                                 {getSessionPatient(session)}
                               </p>
 
                               {session.patientId && (
-                                <p className="mt-0.5 text-xs text-gray-400">
+                                <p className="mt-0.5 text-[11px] text-[#8A948C]">
                                   Patient ID: {session.patientId.slice(-8)}
                                 </p>
                               )}
@@ -512,11 +565,11 @@ export default function AdminTherapySessionsPage() {
 
                         {/* Therapy */}
                         <td className="px-5 py-4">
-                          <p className="text-sm font-medium text-[#3E493F]">
+                          <p className="text-sm font-semibold text-[#1F3D2E]">
                             {session.therapyName || "Unnamed Therapy"}
                           </p>
 
-                          <p className="mt-0.5 text-xs text-gray-400">
+                          <p className="mt-0.5 text-xs text-[#6F7568]">
                             {session.dayNumber
                               ? `Day ${session.dayNumber}`
                               : "Session"}
@@ -528,35 +581,33 @@ export default function AdminTherapySessionsPage() {
 
                         {/* Therapist */}
                         <td className="px-5 py-4">
-                          <div className="flex items-center gap-2 text-sm text-gray-600">
-                            <Stethoscope
-                              size={16}
-                              className="text-[#82907D]"
-                            />
+                          <div className="flex items-center gap-2.5 text-sm font-medium text-[#1F3D2E]">
+                            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#DCECE3] text-[#34765E]">
+                              <Stethoscope size={14} />
+                            </div>
 
-                            {getSessionTherapist(session)}
+                            <span>{getSessionTherapist(session)}</span>
                           </div>
                         </td>
 
                         {/* Room */}
                         <td className="px-5 py-4">
-                          <div className="flex items-center gap-2 text-sm text-gray-600">
-                            <DoorOpen
-                              size={16}
-                              className="text-[#82907D]"
-                            />
+                          <div className="flex items-center gap-2.5 text-sm font-medium text-[#1F3D2E]">
+                            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#EDE1CF] text-[#936B43]">
+                              <DoorOpen size={14} />
+                            </div>
 
-                            {getSessionRoom(session)}
+                            <span>{getSessionRoom(session)}</span>
                           </div>
                         </td>
 
                         {/* Date / Time */}
                         <td className="px-5 py-4">
-                          <p className="text-sm font-medium text-[#3E493F]">
+                          <p className="text-sm font-medium text-[#1F3D2E]">
                             {formatDate(session.sessionDate)}
                           </p>
 
-                          <p className="mt-0.5 text-xs text-gray-400">
+                          <p className="mt-0.5 text-xs text-[#6F7568] tabular-nums">
                             {formatTime(session.startTime)}
                             {session.endTime
                               ? ` – ${formatTime(session.endTime)}`
@@ -567,10 +618,15 @@ export default function AdminTherapySessionsPage() {
                         {/* Status */}
                         <td className="px-5 py-4">
                           <span
-                            className={`inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-medium ${getStatusClasses(
+                            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${getStatusClasses(
                               session.status
                             )}`}
                           >
+                            <span
+                              className={`h-1.5 w-1.5 rounded-full ${getStatusDot(
+                                session.status
+                              )}`}
+                            />
                             {getStatusLabel(session.status)}
                           </span>
                         </td>
@@ -580,10 +636,11 @@ export default function AdminTherapySessionsPage() {
                           <button
                             type="button"
                             onClick={() => setSelectedSession(session)}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-medium text-[#536052] transition hover:border-[#B6C1B0] hover:bg-[#F5F7F3]"
+                            title="View Details"
+                            aria-label="View Details"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#C8DCCB] bg-[#EAF0E3]/80 text-[#1F3D2E] transition duration-150 hover:border-[#1F3D2E] hover:bg-[#1F3D2E] hover:text-white cursor-pointer"
                           >
                             <Eye size={15} />
-                            View
                           </button>
                         </td>
                       </tr>
@@ -595,14 +652,14 @@ export default function AdminTherapySessionsPage() {
 
             {/* Footer */}
             {!loading && filteredSessions.length > 0 && (
-              <div className="border-t border-gray-100 px-5 py-4">
-                <p className="text-xs text-gray-400">
+              <div className="border-t border-[#E7E1D5] bg-[#FAF8F2] px-5 py-3.5">
+                <p className="text-xs text-[#6F7568]">
                   Showing{" "}
-                  <span className="font-medium text-gray-600">
+                  <span className="font-semibold text-[#1F3D2E]">
                     {filteredSessions.length}
                   </span>{" "}
                   of{" "}
-                  <span className="font-medium text-gray-600">
+                  <span className="font-semibold text-[#1F3D2E]">
                     {sessions.length}
                   </span>{" "}
                   therapy sessions
@@ -615,16 +672,16 @@ export default function AdminTherapySessionsPage() {
 
       {/* View Session Modal */}
       {selectedSession && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4 backdrop-blur-[2px]">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F3D2E]/45 p-4 backdrop-blur-xs">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#E7E1D5] bg-white shadow-2xl">
             {/* Modal Header */}
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-gray-100 bg-white px-6 py-5">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E7E1D5] bg-[#F8F6F0] px-6 py-5">
               <div>
-                <p className="text-xs font-medium uppercase tracking-wider text-[#82907D]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A46A4C]">
                   Therapy Session
                 </p>
 
-                <h2 className="mt-1 font-serif text-2xl font-semibold text-[#2F3A32]">
+                <h2 className="mt-1 font-serif text-2xl font-semibold text-[#1F3D2E]">
                   Session Details
                 </h2>
               </div>
@@ -632,7 +689,7 @@ export default function AdminTherapySessionsPage() {
               <button
                 type="button"
                 onClick={() => setSelectedSession(null)}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-50 text-gray-500 transition hover:bg-gray-100 hover:text-gray-700"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#D4E2D6] bg-white text-[#6F7568] transition hover:bg-[#EAF0E3] hover:text-[#1F3D2E] cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -640,27 +697,32 @@ export default function AdminTherapySessionsPage() {
 
             <div className="space-y-6 p-6">
               {/* Status */}
-              <div className="flex items-center justify-between rounded-xl border border-gray-100 bg-[#FCFBF8] p-4">
+              <div className="flex items-center justify-between rounded-2xl border border-[#E7E1D5] bg-[#FAF8F2] p-4">
                 <div>
-                  <p className="text-xs text-gray-400">Current Status</p>
+                  <p className="text-xs font-medium text-[#7D8C72]">Current Status</p>
 
-                  <p className="mt-1 text-sm font-medium text-[#3E493F]">
+                  <p className="mt-1 text-sm font-semibold text-[#1F3D2E]">
                     {getStatusLabel(selectedSession.status)}
                   </p>
                 </div>
 
                 <span
-                  className={`inline-flex items-center rounded-full border px-3 py-1.5 text-xs font-medium ${getStatusClasses(
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${getStatusClasses(
                     selectedSession.status
                   )}`}
                 >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${getStatusDot(
+                      selectedSession.status
+                    )}`}
+                  />
                   {getStatusLabel(selectedSession.status)}
                 </span>
               </div>
 
               {/* Patient / Therapy */}
               <div>
-                <h3 className="mb-3 text-sm font-semibold text-[#465047]">
+                <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#7D8C72]">
                   Session Information
                 </h3>
 
@@ -669,31 +731,35 @@ export default function AdminTherapySessionsPage() {
                     label="Patient"
                     value={getSessionPatient(selectedSession)}
                     icon={<UserRound size={16} />}
+                    tone="blue"
                   />
 
                   <InfoItem
                     label="Therapy"
                     value={selectedSession.therapyName || "—"}
                     icon={<Stethoscope size={16} />}
+                    tone="sage"
                   />
 
                   <InfoItem
                     label="Therapist"
                     value={getSessionTherapist(selectedSession)}
                     icon={<UserRound size={16} />}
+                    tone="green"
                   />
 
                   <InfoItem
                     label="Room"
                     value={getSessionRoom(selectedSession)}
                     icon={<DoorOpen size={16} />}
+                    tone="beige"
                   />
                 </div>
               </div>
 
               {/* Schedule */}
               <div>
-                <h3 className="mb-3 text-sm font-semibold text-[#465047]">
+                <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#7D8C72]">
                   Schedule
                 </h3>
 
@@ -736,7 +802,7 @@ export default function AdminTherapySessionsPage() {
 
               {/* Duration */}
               <div>
-                <h3 className="mb-3 text-sm font-semibold text-[#465047]">
+                <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#7D8C72]">
                   Duration
                 </h3>
 
@@ -765,7 +831,7 @@ export default function AdminTherapySessionsPage() {
 
               {/* IDs */}
               <div>
-                <h3 className="mb-3 text-sm font-semibold text-[#465047]">
+                <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#7D8C72]">
                   References
                 </h3>
 
@@ -795,12 +861,12 @@ export default function AdminTherapySessionsPage() {
               {/* Notes */}
               {selectedSession.notes && (
                 <div>
-                  <h3 className="mb-3 text-sm font-semibold text-[#465047]">
+                  <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#7D8C72]">
                     Notes
                   </h3>
 
-                  <div className="rounded-xl border border-gray-100 bg-[#FCFBF8] p-4">
-                    <p className="whitespace-pre-wrap text-sm leading-6 text-gray-600">
+                  <div className="rounded-2xl border border-[#E7E1D5] bg-[#FAF8F2] p-4">
+                    <p className="whitespace-pre-wrap text-sm leading-6 text-[#4C5C4E]">
                       {selectedSession.notes}
                     </p>
                   </div>
@@ -809,11 +875,11 @@ export default function AdminTherapySessionsPage() {
             </div>
 
             {/* Modal Footer */}
-            <div className="border-t border-gray-100 bg-[#FCFBF8] px-6 py-4 text-right">
+            <div className="border-t border-[#E7E1D5] bg-[#F8F6F0] px-6 py-4 text-right">
               <button
                 type="button"
                 onClick={() => setSelectedSession(null)}
-                className="rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-600 transition hover:bg-gray-50"
+                className="rounded-xl bg-[#1F3D2E] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#173F32] cursor-pointer"
               >
                 Close
               </button>
@@ -825,50 +891,141 @@ export default function AdminTherapySessionsPage() {
   );
 }
 
+const STAT_CARD_TONES = {
+  sage: {
+    card: "border-[#C8DCCB] bg-[#EAF0E3] hover:border-[#9EB9A4]",
+    activeCard: "border-[#1F3D2E] bg-[#EAF0E3] ring-2 ring-[#1F3D2E]/25 shadow-md",
+    iconBox: "bg-[#DCE7D2] text-[#1F3D2E]",
+    text: "text-[#1F3D2E]",
+    label: "text-[#4C5C4E]",
+  },
+  beige: {
+    card: "border-[#E9DCC8] bg-[#F5EFE5] hover:border-[#D5BC96]",
+    activeCard: "border-[#936B43] bg-[#F5EFE5] ring-2 ring-[#936B43]/25 shadow-md",
+    iconBox: "bg-[#EDE1CF] text-[#936B43]",
+    text: "text-[#936B43]",
+    label: "text-[#936B43]",
+  },
+  blue: {
+    card: "border-[#D5E1F0] bg-[#EEF3FA] hover:border-[#ABC3E0]",
+    activeCard: "border-[#365F91] bg-[#EEF3FA] ring-2 ring-[#365F91]/25 shadow-md",
+    iconBox: "bg-[#DCE8F5] text-[#365F91]",
+    text: "text-[#365F91]",
+    label: "text-[#365F91]",
+  },
+  green: {
+    card: "border-[#CFE4D9] bg-[#EAF3EF] hover:border-[#9ECBB4]",
+    activeCard: "border-[#34765E] bg-[#EAF3EF] ring-2 ring-[#34765E]/25 shadow-md",
+    iconBox: "bg-[#DCECE3] text-[#34765E]",
+    text: "text-[#34765E]",
+    label: "text-[#34765E]",
+  },
+  rose: {
+    card: "border-[#EBD8D8] bg-[#FAEEEE] hover:border-[#D9B1B1]",
+    activeCard: "border-[#9A5145] bg-[#FAEEEE] ring-2 ring-[#9A5145]/25 shadow-md",
+    iconBox: "bg-[#F3DFDF] text-[#9A5145]",
+    text: "text-[#9A5145]",
+    label: "text-[#9A5145]",
+  },
+} as const;
+
+type StatCardTone = keyof typeof STAT_CARD_TONES;
+
 function StatCard({
   icon,
   label,
   value,
+  tone,
+  active,
+  onClick,
 }: {
   icon: React.ReactNode;
   label: string;
   value: number;
+  tone: StatCardTone;
+  active: boolean;
+  onClick: () => void;
 }) {
+  const styles = STAT_CARD_TONES[tone];
+
   return (
-    <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={`w-full rounded-2xl border p-4 text-left shadow-sm transition duration-200 cursor-pointer hover:-translate-y-0.5 hover:shadow-md ${
+        active ? styles.activeCard : styles.card
+      }`}
+    >
       <div className="flex items-center justify-between">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F0F3ED] text-[#687765]">
+        <div
+          className={`flex h-10 w-10 items-center justify-center rounded-xl ${styles.iconBox}`}
+        >
           {icon}
         </div>
 
-        <span className="text-2xl font-semibold text-[#344037]">
+        <span className={`text-2xl font-semibold tracking-tight tabular-nums ${styles.text}`}>
           {value}
         </span>
       </div>
 
-      <p className="mt-3 text-xs font-medium text-gray-500">
+      <p className={`mt-3 text-xs font-semibold uppercase tracking-wider ${styles.label}`}>
         {label}
       </p>
-    </div>
+    </button>
   );
 }
+
+const INFO_ITEM_TONES = {
+  cream: {
+    card: "border-[#E7E1D5] bg-[#FAF8F2]",
+    icon: "text-[#7D8C72]",
+    label: "text-[#7D8C72]",
+  },
+  blue: {
+    card: "border-[#D5E1F0] bg-[#EEF3FA]/75",
+    icon: "text-[#365F91]",
+    label: "text-[#365F91]",
+  },
+  sage: {
+    card: "border-[#D4E2D6] bg-[#EAF0E3]/75",
+    icon: "text-[#1F3D2E]",
+    label: "text-[#4C5C4E]",
+  },
+  green: {
+    card: "border-[#CFE4D9] bg-[#EAF3EF]/75",
+    icon: "text-[#34765E]",
+    label: "text-[#34765E]",
+  },
+  beige: {
+    card: "border-[#E9DCC8] bg-[#F5EFE5]/75",
+    icon: "text-[#936B43]",
+    label: "text-[#936B43]",
+  },
+} as const;
+
+type InfoItemTone = keyof typeof INFO_ITEM_TONES;
 
 function InfoItem({
   label,
   value,
   icon,
+  tone = "cream",
 }: {
   label: string;
   value: string;
   icon?: React.ReactNode;
+  tone?: InfoItemTone;
 }) {
-  return (
-    <div className="rounded-xl border border-gray-100 bg-[#FCFBF8] p-4">
-      <p className="text-xs text-gray-400">{label}</p>
+  const styles = INFO_ITEM_TONES[tone];
 
-      <div className="mt-1.5 flex items-center gap-2 text-sm font-medium text-[#3E493F]">
+  return (
+    <div className={`rounded-xl border p-4 ${styles.card}`}>
+      <p className={`text-xs font-medium ${styles.label}`}>{label}</p>
+
+      <div className="mt-1.5 flex items-center gap-2 text-sm font-semibold text-[#1F3D2E]">
         {icon && (
-          <span className="text-[#82907D]">
+          <span className={styles.icon}>
             {icon}
           </span>
         )}
@@ -887,10 +1044,12 @@ function ReferenceItem({
   value?: string;
 }) {
   return (
-    <div className="rounded-xl border border-gray-100 bg-[#FCFBF8] p-3">
-      <p className="text-[11px] text-gray-400">{label}</p>
+    <div className="rounded-xl border border-[#E7E1D5] bg-[#FAF8F2] p-3.5">
+      <p className="text-[11px] font-medium uppercase tracking-wide text-[#7D8C72]">
+        {label}
+      </p>
 
-      <p className="mt-1 break-all font-mono text-xs text-gray-600">
+      <p className="mt-1 break-all font-mono text-xs text-[#1F3D2E]">
         {value || "—"}
       </p>
     </div>

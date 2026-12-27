@@ -483,11 +483,11 @@ export default function AdminPatientsPage() {
           {/* Header */}
           <div className="mb-7 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <h1 className="font-serif text-3xl font-semibold text-[#1F3D2E]">
+              <h1 className="font-serif text-[30px] leading-tight font-semibold tracking-[-0.02em] text-[#1F3D2E] md:text-[32px]">
                 Patients
               </h1>
 
-              <p className="mt-1 text-sm text-[#6F7568]">
+              <p className="mt-2 text-sm font-normal leading-relaxed text-[#6B7468]">
                 Manage patient profiles and account status
               </p>
             </div>

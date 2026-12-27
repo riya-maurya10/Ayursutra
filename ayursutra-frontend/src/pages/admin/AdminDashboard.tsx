@@ -423,7 +423,7 @@ function AdminDashboard() {
 
               <div>
 
-                <h2 className="font-serif text-3xl font-medium tracking-tight text-[#1F3D2E] md:text-4xl">
+                <h2 className="font-serif text-[30px] leading-tight font-semibold tracking-[-0.02em] text-[#1F3D2E] md:text-[32px]">
                   Welcome back, {user?.fullName}
                 </h2>
 
