@@ -2,6 +2,7 @@ package com.ayursutra.config;
 
 import com.ayursutra.security.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
@@ -17,12 +18,21 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import java.util.Arrays;
+import java.util.List;
+
 @Configuration
 @EnableMethodSecurity
 @RequiredArgsConstructor
 public class SecurityConfig {
 
+    private static final List<String> DEFAULT_ALLOWED_ORIGINS =
+            List.of("http://localhost:5173", "http://localhost:5174");
+
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
+    @Value("${app.cors.allowed-origins:${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:5174}}")
+    private String allowedOriginsConfig = "http://localhost:5173,http://localhost:5174";
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http)
@@ -65,15 +75,24 @@ public class SecurityConfig {
         return configuration.getAuthenticationManager();
     }
 
+    private List<String> resolveAllowedOrigins() {
+        if (allowedOriginsConfig == null || allowedOriginsConfig.isBlank()) {
+            return DEFAULT_ALLOWED_ORIGINS;
+        }
+        List<String> origins = Arrays.stream(allowedOriginsConfig.split(","))
+                .map(String::trim)
+                .map(origin -> origin.replaceAll("/+$", ""))
+                .filter(origin -> !origin.isEmpty() && !"*".equals(origin))
+                .toList();
+        return origins.isEmpty() ? DEFAULT_ALLOWED_ORIGINS : origins;
+    }
+
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(
-                java.util.List.of("http://localhost:5173",
-                        "http://localhost:5174")
-        );
+        configuration.setAllowedOrigins(resolveAllowedOrigins());
 
         configuration.setAllowedMethods(
                 java.util.List.of(

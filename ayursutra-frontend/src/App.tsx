@@ -12,6 +12,7 @@ import LoginPage from "./pages/auth/LoginPage";
 import TermsAndConditionsPage from "./pages/public/TermsAndConditionsPage";
 
 import HomePage from "./pages/public/HomePage";
+import ContactPage from "./pages/public/ContactPage";
 import RegisterPage from "./pages/public/RegisterPage";
 import StaffRegisterPage from "./pages/public/StaffRegisterPage";
 import PrivacyPolicyPage from "./pages/public/PrivacyPolicyPage";
@@ -127,6 +128,10 @@ function App() {
       <Route
         path="/"
         element={<HomePage />}
+      />
+      <Route
+        path="/contact"
+        element={<ContactPage />}
       />
 
       {/* =====================================================

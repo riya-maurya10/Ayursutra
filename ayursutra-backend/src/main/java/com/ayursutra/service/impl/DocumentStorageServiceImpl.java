@@ -1,6 +1,7 @@
 package com.ayursutra.service.impl;
 
 import com.ayursutra.service.DocumentStorageService;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Service;
@@ -18,7 +19,20 @@ import java.util.UUID;
 @Service
 public class DocumentStorageServiceImpl implements DocumentStorageService {
 
+    private static final String DEFAULT_BACKEND_URL = "http://localhost:9999";
+
     private final Path fileStorageLocation;
+
+    @Value("${app.backend-url:${BACKEND_URL:${RENDER_EXTERNAL_URL:" + DEFAULT_BACKEND_URL + "}}}")
+    private String backendUrl = DEFAULT_BACKEND_URL;
+
+    private String resolveBackendBaseUrl() {
+        if (backendUrl == null || backendUrl.isBlank()) {
+            return DEFAULT_BACKEND_URL;
+        }
+        String normalized = backendUrl.trim().replaceAll("/+$", "");
+        return normalized.isEmpty() ? DEFAULT_BACKEND_URL : normalized;
+    }
 
     public DocumentStorageServiceImpl() {
         this.fileStorageLocation = Paths.get("uploads/staff-documents").toAbsolutePath().normalize();
@@ -52,7 +66,7 @@ public class DocumentStorageServiceImpl implements DocumentStorageService {
             Path targetLocation = this.fileStorageLocation.resolve(secureFileName);
             Files.copy(file.getInputStream(), targetLocation, StandardCopyOption.REPLACE_EXISTING);
 
-            return "http://localhost:9999/api/documents/download/" + secureFileName;
+            return resolveBackendBaseUrl() + "/api/documents/download/" + secureFileName;
         } catch (IOException ex) {
             throw new RuntimeException("Could not store file " + secureFileName + ". Please try again!", ex);
         }

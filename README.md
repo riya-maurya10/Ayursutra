@@ -1,7 +1,7 @@
 # AyurSutra
 ### An Intelligent Patient Management and Therapy Scheduling System for Panchakarma Centres
 
-AyurSutra is a web-based patient management and therapy scheduling system designed for Panchakarma centres. It aims to digitise clinical workflows, simplify patient and staff management, organise therapy schedules, and support structured clinical documentation and healthcare compliance.
+AyurSutra is a web-based patient management and therapy scheduling system designed for Panchakarma centres. It aims to digitise clinical workflows, simplify patient and staff management, organise therapy schedules, and support structured clinical documentation.
 
 ## 1. Key Features
 
@@ -12,7 +12,6 @@ AyurSutra is a web-based patient management and therapy scheduling system design
 - **Therapy Management:** Organise therapy plans and treatment sessions.
 - **Therapy Scheduling:** Support scheduling workflows and help identify therapist, room, and time-slot conflicts.
 - **Appointments:** Manage patient appointments.
-- **NABH/AYUSH Compliance:** Structured compliance chapters and related documentation.
 - **Notifications:** Support application notifications and communication workflows.
 - **Staff Management:** Role-based staff administration.
 - **Dashboard:** Role-oriented dashboards for different users.

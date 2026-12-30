@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   KeyRound,
   Mail,
@@ -24,6 +24,7 @@ function LoginPage() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -259,12 +260,26 @@ function LoginPage() {
 
   const handleLogin = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setLoading(true);
     setMessage("");
+
+    const trimmedEmail = email.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!trimmedEmail || !emailRegex.test(trimmedEmail)) {
+      setMessage("Please enter a valid email address.");
+      return;
+    }
+
+    if (!password) {
+      setMessage("Please enter your password.");
+      return;
+    }
+
+    setLoading(true);
 
     try {
       const data = await login({
-        email: email.trim(),
+        email: trimmedEmail,
         password,
       });
 
@@ -314,8 +329,10 @@ function LoginPage() {
         onClick={() => navigate("/")}
         className="
           absolute
-          left-8
-          top-8
+          left-6
+          top-6
+          sm:left-8
+          sm:top-8
           z-20
           inline-flex
           items-center
@@ -447,31 +464,42 @@ function LoginPage() {
                 Password
               </label>
 
-              <input
-                id="password"
-                type="password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                required
-                placeholder="Enter your password"
-                className="
-                  w-full
-                  rounded-xl
-                  border
-                  border-[#B8C4B4]
-                  bg-white
-                  px-4
-                  py-3
-                  text-[#173D2D]
-                  placeholder:text-[#9AA49C]
-                  outline-none
-                  transition
-                  duration-200
-                  focus:border-[#71834F]
-                  focus:ring-2
-                  focus:ring-[#71834F]/20
-                "
-              />
+              <div className="relative">
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  required
+                  placeholder="Enter your password"
+                  className="
+                    w-full
+                    rounded-xl
+                    border
+                    border-[#B8C4B4]
+                    bg-white
+                    px-4
+                    py-3
+                    pr-11
+                    text-[#173D2D]
+                    placeholder:text-[#9AA49C]
+                    outline-none
+                    transition
+                    duration-200
+                    focus:border-[#71834F]
+                    focus:ring-2
+                    focus:ring-[#71834F]/20
+                  "
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#71834F] hover:text-[#173D2D] transition-colors"
+                >
+                  {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                </button>
+              </div>
 
               {/* SINGLE FORGOT PASSWORD LINK (BELOW PASSWORD, RIGHT-ALIGNED) */}
               <div className="mt-2 flex justify-end">
@@ -538,6 +566,16 @@ function LoginPage() {
               {message}
             </div>
           )}
+
+          <div className="mt-6 text-center text-sm text-[#5A4A3A]">
+            New to AyurSutra?{" "}
+            <Link
+              to="/register"
+              className="font-semibold text-[#173D2D] underline-offset-4 hover:underline"
+            >
+              Create Patient Account
+            </Link>
+          </div>
         </div>
       </div>
 

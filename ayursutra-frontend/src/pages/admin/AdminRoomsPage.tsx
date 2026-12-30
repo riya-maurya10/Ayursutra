@@ -13,7 +13,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import Topbar from "../../components/dashboard/Topbar";
 import Sidebar from "../../components/dashboard/Sidebar";
-import axios from "axios";
+import apiClient from "../../services/api/client";
 
 interface Room {
     id: string;
@@ -30,8 +30,6 @@ interface Room {
     description?: string;
     active: boolean;
 }
-
-const API_BASE_URL = "http://localhost:9999/api";
 
 const roomTypeLabels: Record<Room["type"], string> = {
     THERAPY_ROOM: "Therapy Room",
@@ -59,18 +57,7 @@ function AdminRoomsPage() {
             setLoading(true);
             setError("");
 
-            const token = localStorage.getItem("accessToken");
-
-            const response = await axios.get(
-                `${API_BASE_URL}/rooms`,
-                {
-                    headers: {
-                        Authorization: token
-                            ? `Bearer ${token}`
-                            : "",
-                    },
-                }
-            );
+            const response = await apiClient.get("/rooms");
 
             const data = response.data?.data ?? response.data;
 

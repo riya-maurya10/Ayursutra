@@ -1,0 +1,41 @@
+# Local/secret Spring configuration (keep application-prod.yml included)
+src/main/resources/application.yml
+**/application.yml
+src/main/resources/application-local.yml
+**/application-local.yml
+
+# Environment files and credentials
+.env
+.env.*
+**/.env
+**/.env.*
+*.pem
+*.p12
+*.jks
+*.keystore
+
+# Local uploads
+uploads/
+**/uploads/
+
+# Build artifacts
+target/
+build/
+
+# Version control and IDE / OS files
+.git/
+.gitignore
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+*.iml
+*.iws
+*.ipr
+misc.xml
+workspace.xml
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

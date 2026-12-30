@@ -35,6 +35,8 @@ export interface DoctorProfile {
   additionalCertificatesUrl?: string;
   clinicId?: string;
   available: boolean;
+  enabled?: boolean;
+  verificationStatus?: string;
   profilePictureUrl?: string;
   gender?: string;
   dateOfBirth?: string;
@@ -57,6 +59,8 @@ export interface TherapistProfile {
   address?: string;
   clinicId?: string;
   available: boolean;
+  enabled?: boolean;
+  verificationStatus?: string;
   profilePictureUrl?: string;
   gender?: string;
   dateOfBirth?: string;
@@ -72,6 +76,8 @@ export interface ReceptionistProfile {
   idProofDocumentUrl?: string;
   clinicId?: string;
   available: boolean;
+  enabled?: boolean;
+  verificationStatus?: string;
   profilePictureUrl?: string;
   gender?: string;
   dateOfBirth?: string;

@@ -187,7 +187,6 @@ export function printAyurvedicPrescription(data: PrintPrescriptionData) {
             <p>Centre of Excellence in Classical Panchakarma & Integrative Ayurveda</p>
           </div>
           <div class="clinic-info">
-            <div>NABH Accredited & AYUSH Certified</div>
             <div>Registry No: AYUR-IND-2026/894</div>
             <div>Helpline: +91 (800) 298-7887</div>
           </div>

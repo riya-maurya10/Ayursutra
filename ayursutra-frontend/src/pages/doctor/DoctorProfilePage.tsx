@@ -3,36 +3,34 @@ import {
   AlertCircle,
   Calendar,
   CheckCircle2,
-  Edit3,
   ExternalLink,
   FileText,
-  IdCard,
   Loader2,
-  Lock,
   MapPin,
   Phone,
   Save,
-  Shield,
-  ShieldCheck,
   Stethoscope,
+  UserRound,
   X,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import Sidebar from "../../components/dashboard/Sidebar";
 import Topbar from "../../components/dashboard/Topbar";
 import ProfileHeaderCard from "../../components/profile/ProfileHeaderCard";
-import ChangePasswordModal from "../../components/profile/ChangePasswordModal";
+import AccountSecurityCard from "../../components/profile/AccountSecurityCard";
 import {
   getMyDoctorProfile,
   updateMyDoctorProfile,
 } from "../../services/profile/profileService";
 import { resolveDocumentUrl } from "../../services/admin/staffInvitationService";
-import type { DoctorProfile, UpdateDoctorProfileRequest } from "../../types/profile";
+import type {
+  DoctorProfile,
+  UpdateDoctorProfileRequest,
+} from "../../types/profile";
 
 export default function DoctorProfilePage() {
   const { user, updateUserSession } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -43,7 +41,6 @@ export default function DoctorProfilePage() {
 
   const [profile, setProfile] = useState<DoctorProfile | null>(null);
 
-  // Form State
   const [formData, setFormData] = useState<UpdateDoctorProfileRequest>({
     fullName: "",
     phone: "",
@@ -81,8 +78,8 @@ export default function DoctorProfilePage() {
       }
     } catch (err: unknown) {
       const msg =
-        (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
-        "Failed to load clinical doctor profile.";
+        (err as { response?: { data?: { message?: string } } })?.response?.data
+          ?.message || "Failed to load clinical doctor profile.";
       setError(msg);
     } finally {
       setLoading(false);
@@ -109,8 +106,8 @@ export default function DoctorProfilePage() {
       setTimeout(() => setSuccess(null), 3000);
     } catch (err: unknown) {
       const msg =
-        (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
-        "Failed to save uploaded profile picture.";
+        (err as { response?: { data?: { message?: string } } })?.response?.data
+          ?.message || "Failed to save uploaded profile picture.";
       setError(msg);
     }
   };
@@ -179,586 +176,520 @@ export default function DoctorProfilePage() {
       setTimeout(() => setSuccess(null), 3000);
     } catch (err: unknown) {
       const msg =
-        (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
-        "Failed to update profile. Please verify all fields.";
+        (err as { response?: { data?: { message?: string } } })?.response?.data
+          ?.message || "Failed to update profile. Please verify all fields.";
       setError(msg);
     } finally {
       setSaving(false);
     }
   };
 
+  const inputClasses =
+    "w-full rounded-xl border border-[#D9DDCE] bg-white px-3.5 py-2.5 text-sm text-[#1F3D2E] transition focus:border-[#1F3D2E] focus:outline-none focus:ring-2 focus:ring-[#1F3D2E]/15";
+
+  const accountStatusLabel = profile
+    ? profile.enabled === false
+      ? "Disabled"
+      : profile.verificationStatus && profile.verificationStatus !== "APPROVED"
+      ? profile.verificationStatus.replace(/_/g, " ")
+      : "Active Account"
+    : undefined;
+
+  const verificationDocs = profile
+    ? [
+        profile.degreeCertificateUrl && {
+          label: "Degree Certificate (BAMS/MD)",
+          url: profile.degreeCertificateUrl,
+        },
+        profile.registrationCertificateUrl && {
+          label: "Medical Registration Certificate",
+          url: profile.registrationCertificateUrl,
+        },
+        profile.additionalCertificatesUrl && {
+          label: "Additional Clinical Qualifications",
+          url: profile.additionalCertificatesUrl,
+        },
+      ].filter((d): d is { label: string; url: string } => Boolean(d))
+    : [];
+
   return (
     <div className="flex min-h-screen bg-[#F8F6F0]">
-      {/* Sidebar */}
       <Sidebar
         role="DOCTOR"
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
       />
 
-      {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col lg:ml-72">
         <Topbar
           title="Doctor Profile"
-          subtitle="Clinical credentials, consulting specialization, and professional practice details"
+          subtitle="Manage your personal information, clinical credentials, and account security"
           userName={user?.fullName}
           role={user?.role}
           userEmail={user?.email}
           onMenuClick={() => setSidebarOpen(true)}
         />
 
-        <main className="flex-1 p-5 md:p-8">
+        <main className="flex-1 p-5 sm:p-6 lg:p-8">
           {loading ? (
-            <div className="bg-white rounded-2xl border border-[#E5E7EB] p-16 flex flex-col items-center justify-center text-center">
-              <Loader2 size={36} className="animate-spin text-[#1F3D2E] mb-3" />
-              <p className="text-sm font-medium text-[#4D5C4B]">Loading doctor profile...</p>
+            <div className="flex min-h-[380px] flex-col items-center justify-center rounded-2xl border border-[#E5E2D9] bg-[#FFFDF9] p-12 text-center shadow-xs">
+              <Loader2 size={32} className="mb-3 animate-spin text-[#1F3D2E]" />
+              <p className="text-sm font-medium text-[#4D5C4B]">
+                Loading doctor profile...
+              </p>
             </div>
           ) : profile ? (
-            <div className="max-w-6xl mx-auto space-y-6">
-              {/* Profile Header Banner */}
+            <div className="w-full space-y-5">
+              {/* 1. Profile Header */}
               <ProfileHeaderCard
                 fullName={profile.fullName}
                 email={profile.email}
-                phone={profile.phone}
                 role="DOCTOR"
-                status="APPROVED"
+                roleLabel="Doctor"
+                statusLabel={accountStatusLabel}
+                statusActive={profile.enabled !== false}
                 profilePictureUrl={profile.profilePictureUrl}
                 onPictureUploaded={handlePictureUploaded}
-                metadataChips={[
-                  {
-                    label: "Clinical Role",
-                    value: "Consulting Physician",
-                    icon: Stethoscope,
-                  },
-                  {
-                    label: "Specialization",
-                    value: profile.specialization || "Ayurvedic Medicine",
-                    icon: ShieldCheck,
-                  },
-                  {
-                    label: "Medical Reg No",
-                    value: profile.licenseNumber || "Verified License",
-                    icon: IdCard,
-                  },
-                  {
-                    label: "Clinical Experience",
-                    value: `${profile.experienceYears ?? 0} Years Practice`,
-                    icon: Calendar,
-                  },
-                ]}
+                isEditing={isEditing}
+                saving={saving}
+                onEditClick={() => {
+                  setError(null);
+                  setIsEditing(true);
+                }}
+                onSaveClick={handleSubmit}
+                onCancelClick={handleCancel}
               />
 
-              {/* Status Notifications */}
               {error && (
-                <div className="flex items-start gap-2.5 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs">
+                <div className="flex items-start gap-2.5 rounded-xl border border-[#E8C5BF] bg-[#FDF1EF] px-4 py-3 text-xs font-medium text-[#9B4237] sm:text-sm">
                   <AlertCircle size={16} className="mt-0.5 shrink-0" />
                   <span>{error}</span>
                 </div>
               )}
 
               {success && (
-                <div className="flex items-start gap-2.5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs">
+                <div className="flex items-start gap-2.5 rounded-xl border border-[#CDE0D3] bg-[#EEF6F0] px-4 py-3 text-xs font-medium text-[#285E42] sm:text-sm">
                   <CheckCircle2 size={16} className="mt-0.5 shrink-0" />
                   <span>{success}</span>
                 </div>
               )}
 
-              {/* Main Profile Grid */}
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                {/* Left 2 Cols: Clinical & Personal Information */}
-                <div className="lg:col-span-2 space-y-6">
-                  {/* Clinical & Personal Details Card */}
-                  <div className="bg-white rounded-2xl border border-[#E5E7EB] shadow-xs p-6 md:p-7">
-                    <div className="flex items-center justify-between pb-4 border-b border-[#F0F2EB] mb-6">
-                      <div className="flex items-center gap-2.5">
-                        <div className="p-2 rounded-xl bg-[#1F3D2E]/10 text-[#1F3D2E]">
-                          <Stethoscope size={18} />
-                        </div>
-                        <div>
-                          <h3 className="text-base font-semibold text-[#1F3D2E]">
-                            Clinical & Personal Profile
-                          </h3>
-                          <p className="text-xs text-[#7A806F]">
-                            Medical qualifications, clinical specialization and contact information
-                          </p>
-                        </div>
+              <form onSubmit={handleSubmit} className="space-y-5">
+                {/* 2. Personal Information */}
+                <section className="rounded-2xl border border-[#E5E2D9] bg-[#FFFDF9] p-5 shadow-xs sm:p-6">
+                  <div className="mb-5 flex items-center gap-3 border-b border-[#EFEDE6] pb-4">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF0E3] text-[#1F3D2E]">
+                      <UserRound size={18} />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-semibold text-[#1F3D2E]">
+                        Personal Information
+                      </h3>
+                      <p className="text-xs text-[#6B7468]">
+                        Basic identity, contact details, and address
+                      </p>
+                    </div>
+                  </div>
+
+                  {!isEditing ? (
+                    <div className="grid grid-cols-1 gap-x-8 gap-y-5 text-sm sm:grid-cols-2">
+                      <div>
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7A806F]">
+                          Full Name
+                        </p>
+                        <p className="mt-1 font-semibold text-[#1F3D2E]">
+                          {profile.fullName || "—"}
+                        </p>
                       </div>
 
-                      {!isEditing ? (
-                        <button
-                          type="button"
-                          onClick={() => setIsEditing(true)}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#D9DDCE] text-xs font-semibold text-[#1F3D2E] hover:bg-[#F8F6F0] transition shadow-2xs cursor-pointer"
-                        >
-                          <Edit3 size={14} />
-                          <span>Edit Details</span>
-                        </button>
-                      ) : (
-                        <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={handleCancel}
-                            disabled={saving}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[#D9DDCE] text-xs font-medium text-[#4D5C4B] hover:text-[#1F3D2E] hover:bg-[#F8F6F0] transition cursor-pointer"
-                          >
-                            <X size={13} />
-                            <span>Cancel</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={handleSubmit}
-                            disabled={saving}
-                            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[#1F3D2E] text-white text-xs font-semibold hover:bg-[#173D2D] transition shadow-2xs disabled:opacity-50 cursor-pointer"
-                          >
-                            {saving ? (
-                              <>
-                                <Loader2 size={13} className="animate-spin" />
-                                <span>Saving...</span>
-                              </>
-                            ) : (
-                              <>
-                                <Save size={13} />
-                                <span>Save Changes</span>
-                              </>
-                            )}
-                          </button>
-                        </div>
-                      )}
+                      <div>
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7A806F]">
+                          Email Address
+                        </p>
+                        <p className="mt-1 break-all font-medium text-[#1F3D2E]">
+                          {profile.email || "—"}
+                        </p>
+                      </div>
+
+                      <div>
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7A806F]">
+                          Phone Number
+                        </p>
+                        <p className="mt-1 flex items-center gap-1.5 font-medium text-[#1F3D2E]">
+                          <Phone size={14} className="text-[#A46A4C]" />
+                          <span>{profile.phone || "—"}</span>
+                        </p>
+                      </div>
+
+                      <div>
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7A806F]">
+                          Gender
+                        </p>
+                        <p className="mt-1 font-medium capitalize text-[#1F3D2E]">
+                          {profile.gender || "Not specified"}
+                        </p>
+                      </div>
+
+                      <div>
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7A806F]">
+                          Date of Birth
+                        </p>
+                        <p className="mt-1 flex items-center gap-1.5 font-medium text-[#1F3D2E]">
+                          <Calendar size={14} className="text-[#A46A4C]" />
+                          <span>{profile.dateOfBirth || "Not specified"}</span>
+                        </p>
+                      </div>
+
+                      <div className="border-t border-[#F2EFE8] pt-4 sm:col-span-2">
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7A806F]">
+                          Clinic / Residential Address
+                        </p>
+                        <p className="mt-1 flex items-start gap-1.5 font-medium text-[#1F3D2E]">
+                          <MapPin
+                            size={15}
+                            className="mt-0.5 shrink-0 text-[#A46A4C]"
+                          />
+                          <span>{profile.address || "Not specified"}</span>
+                        </p>
+                      </div>
                     </div>
+                  ) : (
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div>
+                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#4D5C4B]">
+                          Full Name <span className="text-[#A24136]">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          value={formData.fullName}
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              fullName: e.target.value,
+                            })
+                          }
+                          className={inputClasses}
+                          required
+                        />
+                      </div>
 
-                    {!isEditing ? (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-5 gap-x-6 text-sm">
-                        <div>
-                          <p className="text-xs font-semibold uppercase tracking-wider text-[#7A806F] mb-1">
-                            Full Name
-                          </p>
-                          <p className="font-semibold text-[#1F3D2E]">
-                            {profile.fullName || "—"}
-                          </p>
-                        </div>
+                      <div>
+                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#4D5C4B]">
+                          Phone Number <span className="text-[#A24136]">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          value={formData.phone}
+                          onChange={(e) =>
+                            setFormData({ ...formData, phone: e.target.value })
+                          }
+                          className={inputClasses}
+                          required
+                        />
+                      </div>
 
-                        <div>
-                          <p className="text-xs font-semibold uppercase tracking-wider text-[#7A806F] mb-1">
-                            Phone Number
-                          </p>
-                          <p className="font-semibold text-[#1F3D2E] flex items-center gap-1.5">
-                            <Phone size={14} className="text-[#7A806F]" />
-                            {profile.phone || "—"}
-                          </p>
-                        </div>
+                      <div>
+                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#4D5C4B]">
+                          Gender
+                        </label>
+                        <select
+                          value={formData.gender || ""}
+                          onChange={(e) =>
+                            setFormData({ ...formData, gender: e.target.value })
+                          }
+                          className={inputClasses}
+                        >
+                          <option value="">Select Gender</option>
+                          <option value="Male">Male</option>
+                          <option value="Female">Female</option>
+                          <option value="Other">Other</option>
+                        </select>
+                      </div>
 
-                        <div>
-                          <p className="text-xs font-semibold uppercase tracking-wider text-[#7A806F] mb-1">
-                            Medical Qualification
-                          </p>
-                          <p className="font-semibold text-[#1F3D2E]">
-                            {profile.qualification || "—"}
-                          </p>
-                        </div>
+                      <div>
+                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#4D5C4B]">
+                          Date of Birth
+                        </label>
+                        <input
+                          type="date"
+                          value={formData.dateOfBirth || ""}
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              dateOfBirth: e.target.value,
+                            })
+                          }
+                          className={inputClasses}
+                        />
+                      </div>
 
+                      <div className="sm:col-span-2">
+                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#4D5C4B]">
+                          Clinic / Residential Address
+                        </label>
+                        <textarea
+                          rows={2}
+                          value={formData.address || ""}
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              address: e.target.value,
+                            })
+                          }
+                          placeholder="Clinical or residential address"
+                          className={inputClasses}
+                        />
+                      </div>
+                    </div>
+                  )}
+                </section>
+
+                {/* 3. Professional & Clinical Information */}
+                <section className="rounded-2xl border border-[#E5E2D9] bg-[#FFFDF9] p-5 shadow-xs sm:p-6">
+                  <div className="mb-5 flex items-center gap-3 border-b border-[#EFEDE6] pb-4">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F7ECE4] text-[#A46A4C]">
+                      <Stethoscope size={18} />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-semibold text-[#1F3D2E]">
+                        Professional &amp; Clinical Details
+                      </h3>
+                      <p className="text-xs text-[#6B7468]">
+                        Specialization, medical qualifications, experience, and credentials
+                      </p>
+                    </div>
+                  </div>
+
+                  {!isEditing ? (
+                    <div className="space-y-5 text-sm">
+                      <div className="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
                         <div>
-                          <p className="text-xs font-semibold uppercase tracking-wider text-[#7A806F] mb-1">
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7A806F]">
                             Clinical Specialization
                           </p>
-                          <p className="font-semibold text-[#1F3D2E]">
+                          <p className="mt-1 font-semibold text-[#1F3D2E]">
                             {profile.specialization || "—"}
                           </p>
                         </div>
 
                         <div>
-                          <p className="text-xs font-semibold uppercase tracking-wider text-[#7A806F] mb-1">
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7A806F]">
+                            Medical Qualification
+                          </p>
+                          <p className="mt-1 font-semibold text-[#1F3D2E]">
+                            {profile.qualification || "—"}
+                          </p>
+                        </div>
+
+                        <div>
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7A806F]">
                             Clinical Experience
                           </p>
-                          <p className="font-medium text-[#1F3D2E]">
+                          <p className="mt-1 font-medium text-[#1F3D2E]">
                             {profile.experienceYears ?? 0} Years
                           </p>
                         </div>
 
                         <div>
-                          <p className="text-xs font-semibold uppercase tracking-wider text-[#7A806F] mb-1">
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7A806F]">
                             Consulting Availability
                           </p>
                           <span
-                            className={`inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border ${
+                            className={`mt-1 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${
                               profile.available
-                                ? "bg-emerald-50 text-emerald-800 border-emerald-200"
-                                : "bg-amber-50 text-amber-800 border-amber-200"
+                                ? "border-[#CFE2D5] bg-[#EAF3EE] text-[#285E42]"
+                                : "border-[#E9DFC9] bg-[#FAF4E6] text-[#8F682A]"
                             }`}
                           >
                             <span
-                              className={`w-1.5 h-1.5 rounded-full ${
-                                profile.available ? "bg-emerald-600" : "bg-amber-600"
+                              className={`h-1.5 w-1.5 rounded-full ${
+                                profile.available
+                                  ? "bg-[#285E42]"
+                                  : "bg-[#8F682A]"
                               }`}
                             />
-                            {profile.available ? "Available for Consultations" : "Currently Away / On Leave"}
+                            {profile.available
+                              ? "Available for Consultations"
+                              : "Currently Away / On Leave"}
                           </span>
                         </div>
 
-                        <div>
-                          <p className="text-xs font-semibold uppercase tracking-wider text-[#7A806F] mb-1">
-                            Gender
-                          </p>
-                          <p className="font-medium text-[#1F3D2E] capitalize">
-                            {profile.gender || "Not specified"}
-                          </p>
-                        </div>
-
-                        <div>
-                          <p className="text-xs font-semibold uppercase tracking-wider text-[#7A806F] mb-1">
-                            Date of Birth
-                          </p>
-                          <p className="font-medium text-[#1F3D2E] flex items-center gap-1.5">
-                            <Calendar size={14} className="text-[#7A806F]" />
-                            {profile.dateOfBirth || "Not specified"}
-                          </p>
-                        </div>
-
-                        <div className="sm:col-span-2 pt-2 border-t border-[#F0F2EB]">
-                          <p className="text-xs font-semibold uppercase tracking-wider text-[#7A806F] mb-1">
-                            Clinic / Residential Address
-                          </p>
-                          <p className="font-medium text-[#1F3D2E] flex items-start gap-1.5">
-                            <MapPin size={15} className="text-[#7A806F] shrink-0 mt-0.5" />
-                            <span>{profile.address || "Not specified"}</span>
-                          </p>
-                        </div>
-                      </div>
-                    ) : (
-                      <form onSubmit={handleSubmit} className="space-y-4">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        {profile.licenseNumber && (
                           <div>
-                            <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D5C4B] mb-1.5">
-                              Full Name <span className="text-red-500">*</span>
-                            </label>
-                            <input
-                              type="text"
-                              value={formData.fullName}
-                              onChange={(e) =>
-                                setFormData({ ...formData, fullName: e.target.value })
-                              }
-                              className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#D9DDCE] focus:outline-none focus:ring-2 focus:ring-[#1F3D2E]/20 focus:border-[#1F3D2E] transition"
-                              required
-                            />
+                            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7A806F]">
+                              Medical Registration No.
+                            </p>
+                            <p className="mt-1 font-mono text-xs font-semibold text-[#1F3D2E]">
+                              {profile.licenseNumber}
+                            </p>
                           </div>
-
-                          <div>
-                            <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D5C4B] mb-1.5">
-                              Phone Number <span className="text-red-500">*</span>
-                            </label>
-                            <input
-                              type="text"
-                              value={formData.phone}
-                              onChange={(e) =>
-                                setFormData({ ...formData, phone: e.target.value })
-                              }
-                              className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#D9DDCE] focus:outline-none focus:ring-2 focus:ring-[#1F3D2E]/20 focus:border-[#1F3D2E] transition"
-                              required
-                            />
-                          </div>
-
-                          <div>
-                            <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D5C4B] mb-1.5">
-                              Medical Qualification <span className="text-red-500">*</span>
-                            </label>
-                            <input
-                              type="text"
-                              value={formData.qualification}
-                              onChange={(e) =>
-                                setFormData({ ...formData, qualification: e.target.value })
-                              }
-                              placeholder="e.g. BAMS, MD (Ayurveda)"
-                              className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#D9DDCE] focus:outline-none focus:ring-2 focus:ring-[#1F3D2E]/20 focus:border-[#1F3D2E] transition"
-                              required
-                            />
-                          </div>
-
-                          <div>
-                            <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D5C4B] mb-1.5">
-                              Clinical Specialization <span className="text-red-500">*</span>
-                            </label>
-                            <input
-                              type="text"
-                              value={formData.specialization}
-                              onChange={(e) =>
-                                setFormData({ ...formData, specialization: e.target.value })
-                              }
-                              placeholder="e.g. Panchakarma & Kayachikitsa"
-                              className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#D9DDCE] focus:outline-none focus:ring-2 focus:ring-[#1F3D2E]/20 focus:border-[#1F3D2E] transition"
-                              required
-                            />
-                          </div>
-
-                          <div>
-                            <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D5C4B] mb-1.5">
-                              Years of Experience
-                            </label>
-                            <input
-                              type="number"
-                              min={0}
-                              max={60}
-                              value={formData.experienceYears ?? 0}
-                              onChange={(e) =>
-                                setFormData({
-                                  ...formData,
-                                  experienceYears: parseInt(e.target.value, 10) || 0,
-                                })
-                              }
-                              className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#D9DDCE] focus:outline-none focus:ring-2 focus:ring-[#1F3D2E]/20 focus:border-[#1F3D2E] transition"
-                            />
-                          </div>
-
-                          <div>
-                            <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D5C4B] mb-1.5">
-                              Availability Status
-                            </label>
-                            <select
-                              value={formData.available ? "true" : "false"}
-                              onChange={(e) =>
-                                setFormData({
-                                  ...formData,
-                                  available: e.target.value === "true",
-                                })
-                              }
-                              className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#D9DDCE] bg-white focus:outline-none focus:ring-2 focus:ring-[#1F3D2E]/20 focus:border-[#1F3D2E] transition"
-                            >
-                              <option value="true">Available for Consultations</option>
-                              <option value="false">Currently Away / Unavailable</option>
-                            </select>
-                          </div>
-
-                          <div>
-                            <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D5C4B] mb-1.5">
-                              Gender
-                            </label>
-                            <select
-                              value={formData.gender || ""}
-                              onChange={(e) =>
-                                setFormData({ ...formData, gender: e.target.value })
-                              }
-                              className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#D9DDCE] bg-white focus:outline-none focus:ring-2 focus:ring-[#1F3D2E]/20 focus:border-[#1F3D2E] transition"
-                            >
-                              <option value="">Select Gender</option>
-                              <option value="Male">Male</option>
-                              <option value="Female">Female</option>
-                              <option value="Other">Other</option>
-                            </select>
-                          </div>
-
-                          <div>
-                            <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D5C4B] mb-1.5">
-                              Date of Birth
-                            </label>
-                            <input
-                              type="date"
-                              value={formData.dateOfBirth || ""}
-                              onChange={(e) =>
-                                setFormData({ ...formData, dateOfBirth: e.target.value })
-                              }
-                              className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#D9DDCE] focus:outline-none focus:ring-2 focus:ring-[#1F3D2E]/20 focus:border-[#1F3D2E] transition"
-                            />
-                          </div>
-
-                          <div className="sm:col-span-2">
-                            <label className="block text-xs font-semibold uppercase tracking-wider text-[#4D5C4B] mb-1.5">
-                              Address
-                            </label>
-                            <textarea
-                              rows={2}
-                              value={formData.address || ""}
-                              onChange={(e) =>
-                                setFormData({ ...formData, address: e.target.value })
-                              }
-                              placeholder="Clinical or residential address"
-                              className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#D9DDCE] focus:outline-none focus:ring-2 focus:ring-[#1F3D2E]/20 focus:border-[#1F3D2E] transition"
-                            />
-                          </div>
-                        </div>
-                      </form>
-                    )}
-                  </div>
-
-                  {/* Submitted Verification Documents */}
-                  <div className="bg-white rounded-2xl border border-[#E5E7EB] shadow-xs p-6">
-                    <div className="flex items-center gap-2.5 pb-4 border-b border-[#F0F2EB] mb-4">
-                      <div className="p-2 rounded-xl bg-[#1F3D2E]/10 text-[#1F3D2E]">
-                        <FileText size={18} />
-                      </div>
-                      <div>
-                        <h3 className="text-sm font-semibold text-[#1F3D2E]">
-                          Medical Certificates & Onboarding Documents
-                        </h3>
-                        <p className="text-[11px] text-[#7A806F]">
-                          Official verification credentials submitted during clinic onboarding
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="space-y-2.5">
-                      {profile.degreeCertificateUrl ? (
-                        <div className="p-3 rounded-xl border border-stone-200 bg-stone-50 flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <FileText className="w-4 h-4 text-[#1F3D2E]" />
-                            <span className="font-semibold text-stone-800 text-xs">Degree Certificate (BAMS/MD)</span>
-                          </div>
-                          <a
-                            href={resolveDocumentUrl(profile.degreeCertificateUrl)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#1F3D2E] text-white text-xs hover:bg-[#173D2D] font-medium transition"
-                          >
-                            <ExternalLink size={13} />
-                            <span>View Document</span>
-                          </a>
-                        </div>
-                      ) : null}
-
-                      {profile.registrationCertificateUrl ? (
-                        <div className="p-3 rounded-xl border border-stone-200 bg-stone-50 flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <FileText className="w-4 h-4 text-[#1F3D2E]" />
-                            <span className="font-semibold text-stone-800 text-xs">Medical Registration Certificate</span>
-                          </div>
-                          <a
-                            href={resolveDocumentUrl(profile.registrationCertificateUrl)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#1F3D2E] text-white text-xs hover:bg-[#173D2D] font-medium transition"
-                          >
-                            <ExternalLink size={13} />
-                            <span>View Document</span>
-                          </a>
-                        </div>
-                      ) : null}
-
-                      {profile.additionalCertificatesUrl ? (
-                        <div className="p-3 rounded-xl border border-stone-200 bg-stone-50 flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <FileText className="w-4 h-4 text-[#1F3D2E]" />
-                            <span className="font-semibold text-stone-800 text-xs">Additional Clinical Qualifications</span>
-                          </div>
-                          <a
-                            href={resolveDocumentUrl(profile.additionalCertificatesUrl)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#1F3D2E] text-white text-xs hover:bg-[#173D2D] font-medium transition"
-                          >
-                            <ExternalLink size={13} />
-                            <span>View Document</span>
-                          </a>
-                        </div>
-                      ) : null}
-
-                      {!profile.degreeCertificateUrl &&
-                        !profile.registrationCertificateUrl &&
-                        !profile.additionalCertificatesUrl && (
-                          <p className="text-xs text-stone-400 italic py-2">
-                            No verification documents attached to this doctor profile.
-                          </p>
                         )}
+
+                        {profile.stateCouncil && (
+                          <div>
+                            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7A806F]">
+                              State Medical Council
+                            </p>
+                            <p className="mt-1 font-medium text-[#1F3D2E]">
+                              {profile.stateCouncil}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+
+                      {verificationDocs.length > 0 && (
+                        <div className="border-t border-[#F2EFE8] pt-4">
+                          <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#7A806F]">
+                            Verification Documents
+                          </p>
+                          <div className="flex flex-wrap gap-2.5">
+                            {verificationDocs.map((doc) => (
+                              <a
+                                key={doc.label}
+                                href={resolveDocumentUrl(doc.url)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 rounded-xl border border-[#E5E2D9] bg-[#F8F6F0] px-3.5 py-2 text-xs font-medium text-[#1F3D2E] transition hover:border-[#1F3D2E] hover:bg-[#EAF0E3]"
+                              >
+                                <FileText size={14} className="text-[#A46A4C]" />
+                                <span>{doc.label}</span>
+                                <ExternalLink size={12} className="text-[#6B7468]" />
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
-                  </div>
-                </div>
+                  ) : (
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div>
+                          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#4D5C4B]">
+                            Medical Qualification{" "}
+                            <span className="text-[#A24136]">*</span>
+                          </label>
+                          <input
+                            type="text"
+                            value={formData.qualification || ""}
+                            onChange={(e) =>
+                              setFormData({
+                                ...formData,
+                                qualification: e.target.value,
+                              })
+                            }
+                            placeholder="e.g. BAMS, MD (Ayurveda)"
+                            className={inputClasses}
+                            required
+                          />
+                        </div>
 
-                {/* Right Col: Read-Only Medical License & Security */}
-                <div className="space-y-6">
-                  {/* Medical Registration License Card */}
-                  <div className="bg-white rounded-2xl border border-[#E5E7EB] shadow-xs p-6">
-                    <div className="flex items-center gap-2.5 pb-4 border-b border-[#F0F2EB] mb-5">
-                      <div className="p-2 rounded-xl bg-blue-100 text-blue-800">
-                        <IdCard size={18} />
+                        <div>
+                          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#4D5C4B]">
+                            Clinical Specialization{" "}
+                            <span className="text-[#A24136]">*</span>
+                          </label>
+                          <input
+                            type="text"
+                            value={formData.specialization || ""}
+                            onChange={(e) =>
+                              setFormData({
+                                ...formData,
+                                specialization: e.target.value,
+                              })
+                            }
+                            placeholder="e.g. Panchakarma & Kayachikitsa"
+                            className={inputClasses}
+                            required
+                          />
+                        </div>
+
+                        <div>
+                          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#4D5C4B]">
+                            Years of Experience
+                          </label>
+                          <input
+                            type="number"
+                            min={0}
+                            max={60}
+                            value={formData.experienceYears ?? 0}
+                            onChange={(e) =>
+                              setFormData({
+                                ...formData,
+                                experienceYears:
+                                  parseInt(e.target.value, 10) || 0,
+                              })
+                            }
+                            className={inputClasses}
+                          />
+                        </div>
+
+                        <div>
+                          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#4D5C4B]">
+                            Availability Status
+                          </label>
+                          <select
+                            value={formData.available ? "true" : "false"}
+                            onChange={(e) =>
+                              setFormData({
+                                ...formData,
+                                available: e.target.value === "true",
+                              })
+                            }
+                            className={inputClasses}
+                          >
+                            <option value="true">
+                              Available for Consultations
+                            </option>
+                            <option value="false">
+                              Currently Away / Unavailable
+                            </option>
+                          </select>
+                        </div>
                       </div>
-                      <div>
-                        <h3 className="text-sm font-semibold text-[#1F3D2E]">
-                          Medical Council License
-                        </h3>
-                        <p className="text-[11px] text-[#7A806F]">
-                          State Council registration & legal identifier
-                        </p>
+
+                      <div className="flex flex-wrap justify-end gap-2.5 border-t border-[#EFEDE6] pt-4">
+                        <button
+                          type="button"
+                          onClick={handleCancel}
+                          disabled={saving}
+                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#D9DDCE] bg-white px-4 py-2 text-xs font-medium text-[#4D5C4B] transition hover:bg-[#F8F6F0] hover:text-[#1F3D2E] disabled:opacity-50"
+                        >
+                          <X size={14} />
+                          <span>Cancel</span>
+                        </button>
+                        <button
+                          type="submit"
+                          disabled={saving}
+                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#1F3D2E] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#173D2D] disabled:opacity-50"
+                        >
+                          {saving ? (
+                            <>
+                              <Loader2 size={14} className="animate-spin" />
+                              <span>Saving...</span>
+                            </>
+                          ) : (
+                            <>
+                              <Save size={14} />
+                              <span>Save Changes</span>
+                            </>
+                          )}
+                        </button>
                       </div>
                     </div>
+                  )}
+                </section>
+              </form>
 
-                    <div className="space-y-3.5 text-xs">
-                      <div className="flex justify-between items-center py-1.5 border-b border-[#F0F2EB]">
-                        <span className="text-[#7A806F]">Medical Reg No</span>
-                        <span className="font-mono font-bold text-[#1F3D2E] bg-blue-50 text-blue-900 px-2 py-0.5 rounded-md border border-blue-200 text-[11px]">
-                          {profile.licenseNumber || "REG-PENDING"}
-                        </span>
-                      </div>
-
-                      <div className="flex justify-between items-center py-1.5 border-b border-[#F0F2EB]">
-                        <span className="text-[#7A806F]">State Council</span>
-                        <span className="font-semibold text-[#1F3D2E]">
-                          {profile.stateCouncil || "Ayurvedic Medical Board"}
-                        </span>
-                      </div>
-
-                      <div className="flex justify-between items-center py-1.5 border-b border-[#F0F2EB]">
-                        <span className="text-[#7A806F]">Doctor Profile ID</span>
-                        <span className="font-mono text-[#7A806F] text-[11px]">
-                          {profile.id}
-                        </span>
-                      </div>
-
-                      <div className="flex justify-between items-center py-1.5 border-b border-[#F0F2EB]">
-                        <span className="text-[#7A806F]">User Account ID</span>
-                        <span className="font-mono text-[#7A806F] text-[11px]">
-                          {profile.userId}
-                        </span>
-                      </div>
-
-                      <div className="flex justify-between items-center py-1.5 border-b border-[#F0F2EB]">
-                        <span className="text-[#7A806F]">Clinic ID</span>
-                        <span className="font-semibold text-[#1F3D2E]">
-                          {profile.clinicId || "CLINIC-MAIN"}
-                        </span>
-                      </div>
-
-                      <div className="flex justify-between items-center py-1.5">
-                        <span className="text-[#7A806F]">Account Role</span>
-                        <span className="font-bold text-[#1F3D2E] bg-emerald-50 text-emerald-800 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                          DOCTOR
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="mt-5 pt-4 border-t border-[#F0F2EB]">
-                      <button
-                        type="button"
-                        onClick={() => setIsPasswordModalOpen(true)}
-                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#D9DDCE] text-xs font-semibold text-[#1F3D2E] hover:bg-[#F8F6F0] hover:border-[#1F3D2E] transition shadow-2xs cursor-pointer"
-                      >
-                        <Lock size={14} className="text-[#1F3D2E]" />
-                        <span>Change Account Password</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Medical Credentials Protection Notice */}
-                  <div className="p-4 rounded-2xl bg-[#1F3D2E]/5 border border-[#1F3D2E]/10 text-xs text-[#1F3D2E] space-y-1.5">
-                    <div className="flex items-center gap-1.5 font-bold">
-                      <Shield size={14} />
-                      <span>Protected Medical Credentials</span>
-                    </div>
-                    <p className="text-[11px] leading-relaxed text-[#4D5C4B]">
-                      Medical license registration numbers, issuing council credentials and clinic associations are locked following administrator verification. To update legal registration records, please contact the clinic administrator.
-                    </p>
-                  </div>
-                </div>
-              </div>
+              {/* 4. Account Security */}
+              <AccountSecurityCard />
             </div>
           ) : (
-            <div className="bg-white rounded-2xl border border-[#E5E7EB] p-12 text-center text-sm text-[#7A806F]">
+            <div className="rounded-2xl border border-[#E5E2D9] bg-[#FFFDF9] p-12 text-center text-sm text-[#6B7468]">
               No doctor profile records could be retrieved.
             </div>
           )}
         </main>
       </div>
-
-      {/* Change Password Modal */}
-      <ChangePasswordModal
-        isOpen={isPasswordModalOpen}
-        onClose={() => setIsPasswordModalOpen(false)}
-      />
     </div>
   );
 }

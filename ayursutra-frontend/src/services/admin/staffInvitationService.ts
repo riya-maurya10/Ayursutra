@@ -240,6 +240,12 @@ export const uploadDocument = async (file: File): Promise<string> => {
   return res.data.data.documentUrl;
 };
 
+const getBackendOrigin = (): string => {
+  const apiBase =
+    import.meta.env.VITE_API_BASE_URL || "http://localhost:9999/api";
+  return apiBase.replace(/\/+$/, "").replace(/\/api$/, "");
+};
+
 export const resolveDocumentUrl = (url: string | null | undefined): string => {
   if (!url) return "#";
   if (url.startsWith("http://") || url.startsWith("https://")) {
@@ -249,5 +255,5 @@ export const resolveDocumentUrl = (url: string | null | undefined): string => {
   if (!cleanPath.startsWith("/api/")) {
     cleanPath = `/api${cleanPath}`;
   }
-  return `http://localhost:9999${cleanPath}`;
+  return `${getBackendOrigin()}${cleanPath}`;
 };

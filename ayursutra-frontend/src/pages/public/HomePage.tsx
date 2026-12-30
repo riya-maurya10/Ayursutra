@@ -60,6 +60,17 @@ function HomePage() {
     setMobileMenuOpen(false);
   };
 
+  const scrollToSection = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) => {
+    event.preventDefault();
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#F7F6F0] text-[#173D2D]">
 
@@ -343,7 +354,7 @@ function HomePage() {
 
         <section
           id="panchakarma"
-          className="px-6 py-24 lg:px-10 lg:py-32"
+          className="scroll-mt-20 px-6 py-24 lg:px-10 lg:py-32"
         >
 
           <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-2 lg:items-center">
@@ -433,7 +444,7 @@ function HomePage() {
 
         <section
           id="therapies"
-          className="bg-[#EDEFE5] px-6 py-24 lg:px-10 lg:py-32"
+          className="scroll-mt-20 bg-[#EDEFE5] px-6 py-24 lg:px-10 lg:py-32"
         >
 
           <div className="mx-auto max-w-7xl">
@@ -656,7 +667,7 @@ function HomePage() {
 
         <section
           id="about"
-          className="px-6 py-24 lg:px-10 lg:py-32"
+          className="scroll-mt-20 px-6 py-24 lg:px-10 lg:py-32"
         >
 
           <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
@@ -1098,6 +1109,7 @@ function HomePage() {
 
               <a
                 href="#panchakarma"
+                onClick={(e) => scrollToSection(e, "panchakarma")}
                 className="hover:text-[#71834F]"
               >
                 Panchakarma
@@ -1105,6 +1117,7 @@ function HomePage() {
 
               <a
                 href="#therapies"
+                onClick={(e) => scrollToSection(e, "therapies")}
                 className="hover:text-[#71834F]"
               >
                 Therapies
@@ -1112,17 +1125,18 @@ function HomePage() {
 
               <a
                 href="#about"
+                onClick={(e) => scrollToSection(e, "about")}
                 className="hover:text-[#71834F]"
               >
                 About AyurSutra
               </a>
 
-              <a
-                href="#contact"
+              <Link
+                to="/contact"
                 className="hover:text-[#71834F]"
               >
                 Contact
-              </a>
+              </Link>
 
             </div>
 

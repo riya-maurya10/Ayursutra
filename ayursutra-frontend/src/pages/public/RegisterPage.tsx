@@ -52,18 +52,20 @@ const RegisterPage: React.FC = () => {
     // FRONTEND VALIDATION
     // -----------------------------
 
-    if (!formData.fullName.trim()) {
-      setError("Please enter your full name.");
+    if (formData.fullName.trim().length < 2) {
+      setError("Please enter your full name (at least 2 characters).");
       return;
     }
 
-    if (!formData.email.trim()) {
-      setError("Please enter your email address.");
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email.trim())) {
+      setError("Please enter a valid email address.");
       return;
     }
 
-    if (!formData.phone.trim()) {
-      setError("Please enter your phone number.");
+    const phoneDigits = formData.phone.replace(/\D/g, "");
+    if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+      setError("Please enter a valid phone number (10 to 15 digits).");
       return;
     }
 
@@ -165,18 +167,22 @@ const RegisterPage: React.FC = () => {
       onClick={() => navigate("/")}
       className="
         absolute
-        left-8
-        top-7
+        left-6
+        top-6
+        lg:left-8
+        lg:top-7
         z-30
         inline-flex
         items-center
         gap-2
         text-sm
         font-medium
-        text-white
+        text-[#173D2D]
         transition
         duration-200
-        hover:text-[#e8e4b0]
+        hover:text-[#71834F]
+        lg:text-white
+        lg:hover:text-[#e8e4b0]
       "
     >
       <span className="text-lg leading-none">←</span>
@@ -266,7 +272,7 @@ const RegisterPage: React.FC = () => {
         {/* RIGHT — REGISTRATION FORM */}
         {/* ===================================================== */}
 
-        <div className="flex min-h-screen items-center justify-center px-6 py-12 sm:px-10 lg:px-14 xl:px-20">
+        <div className="flex min-h-screen items-center justify-center px-6 pb-12 pt-16 sm:px-10 lg:px-14 lg:py-12 xl:px-20">
 
           <div className="w-full max-w-lg">
 
